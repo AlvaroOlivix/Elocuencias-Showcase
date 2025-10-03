@@ -1,0 +1,67 @@
+package org.dpg.flow_elocuencias_app.channel.presentation
+
+import android.os.Bundle
+import android.util.Log
+import android.view.LayoutInflater
+import android.view.View
+import android.view.ViewGroup
+import androidx.fragment.app.Fragment
+import androidx.fragment.app.viewModels
+import androidx.lifecycle.Observer
+import androidx.recyclerview.widget.GridLayoutManager
+import org.dpg.flow_elocuencias_app.R
+import org.dpg.flow_elocuencias_app.channel.presentation.adapter.ChannelAdapter
+import org.dpg.flow_elocuencias_app.databinding.ChannelsFragmentBinding
+
+class ChannelFragmentList() : Fragment() {
+
+    private var _binding: ChannelsFragmentBinding? = null
+    private val binding get() = _binding!!
+
+    private val viewModel: ChannelViewModelList by viewModels()
+    private lateinit var adapter: ChannelAdapter
+
+    override fun onCreateView(
+        inflater: LayoutInflater,
+        container: ViewGroup?,
+        savedInstanceState: Bundle?
+    ): View? {
+        _binding = ChannelsFragmentBinding.inflate(inflater, container, false)
+        return binding.root
+
+    }
+
+    override fun onViewCreated(view: View, savedInstanceState: Bundle?) {
+        super.onViewCreated(view, savedInstanceState)
+        adapter = ChannelAdapter()
+        stUpRecycler()
+        setUpToolbar()
+        setUpObserver()
+        viewModel.loadChannels()
+    }
+
+    fun stUpRecycler() {
+        binding.rvChannels.layoutManager = GridLayoutManager(requireContext(), 2)
+        binding.rvChannels.adapter = adapter
+    }
+
+    fun setUpObserver() {
+        val observer = Observer<ChannelViewModelList.UiState> { uiState ->
+            uiState.channels.let { adapter.submitList(it) }
+            Log.d("ChannelV", "Adapter submitted ${uiState.channels.size} channels")
+        }
+        viewModel.uiState.observe(viewLifecycleOwner, observer)
+    }
+
+    fun setUpToolbar() {
+        binding.topBar.mainToolbar.title = "Canales"
+        binding.topBar.mainToolbar.setNavigationIcon(R.drawable.ic_home)
+
+    }
+
+    override fun onDestroyView() {
+        super.onDestroyView()
+        _binding = null
+    }
+
+}

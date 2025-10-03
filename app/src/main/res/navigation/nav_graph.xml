@@ -1,0 +1,53 @@
+<?xml version="1.0" encoding="utf-8"?>
+<navigation xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    xmlns:tools="http://schemas.android.com/tools"
+    android:id="@+id/nav_graph"
+    app:startDestination="@id/fragmentPodcastList">
+
+    <fragment
+        android:id="@+id/fragmentPodcastList"
+        android:name="org.dpg.flow_elocuencias_app.podcast.presentation.FragmentPodcastList"
+        android:label="FragmentPodcastList"
+        tools:layout="@layout/podcast_fragment" />
+    <fragment
+        android:id="@+id/fragment2"
+        android:name="org.dpg.flow_elocuencias_app.Fragment2"
+        android:label="Fragment2" />
+    <fragment
+        android:id="@+id/fragmentProfile"
+        android:name="org.dpg.flow_elocuencias_app.user.presentation.UserFragment"
+        android:label="Fragment3"
+        tools:layout="@layout/fragment_user">
+        <action
+            android:id="@+id/action_profileFragment_to_userAccountDetailFragment"
+            app:destination="@id/userAccountDetailFragment" />
+        <action
+            android:id="@+id/action_profileFragment_to_userHelpFragment"
+            app:destination="@id/userHelpFragment" />
+        <action
+            android:id="@+id/action_profileFragment_to_userLogOutFragment"
+            app:destination="@id/userLogOutFragment" />
+    </fragment>
+
+    <dialog
+        android:id="@+id/userAccountDetailFragment"
+        android:name="org.dpg.flow_elocuencias_app.user.presentation.UserAccountDetailFragment"
+        android:label="UserAccountDetailFragment"
+        tools:layout="@layout/fragment_user_account_detail" />
+    <dialog
+        android:id="@+id/userHelpFragment"
+        android:name="org.dpg.flow_elocuencias_app.user.presentation.UserHelpFragment"
+        android:label="UserHelpFragment"
+        tools:layout="@layout/fragment_user_help" />
+    <dialog
+        android:id="@+id/userLogOutFragment"
+        android:name="org.dpg.flow_elocuencias_app.user.presentation.UserLogOutFragment"
+        android:label="UserLogOutFragment"
+        tools:layout="@layout/fragment_user_log_out" />
+    <fragment
+        android:id="@+id/fragmentChannelList"
+        android:name="org.dpg.flow_elocuencias_app.channel.presentation.ChannelFragmentList"
+        android:label="ChannelFragmentList" />
+
+</navigation>
