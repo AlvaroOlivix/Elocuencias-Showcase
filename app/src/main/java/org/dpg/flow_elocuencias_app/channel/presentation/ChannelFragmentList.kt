@@ -6,19 +6,19 @@ import android.view.LayoutInflater
 import android.view.View
 import android.view.ViewGroup
 import androidx.fragment.app.Fragment
-import androidx.fragment.app.viewModels
 import androidx.lifecycle.Observer
 import androidx.recyclerview.widget.GridLayoutManager
 import org.dpg.flow_elocuencias_app.R
 import org.dpg.flow_elocuencias_app.channel.presentation.adapter.ChannelAdapter
 import org.dpg.flow_elocuencias_app.databinding.ChannelsFragmentBinding
+import org.koin.androidx.viewmodel.ext.android.viewModel
 
 class ChannelFragmentList() : Fragment() {
 
     private var _binding: ChannelsFragmentBinding? = null
     private val binding get() = _binding!!
 
-    private val viewModel: ChannelViewModelList by viewModels()
+    private val viewModel: ChannelViewModelList by viewModel()
     private lateinit var adapter: ChannelAdapter
 
     override fun onCreateView(

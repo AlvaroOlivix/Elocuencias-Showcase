@@ -6,7 +6,8 @@ import androidx.recyclerview.widget.ListAdapter
 import org.dpg.flow_elocuencias_app.databinding.ItemPodcastBinding
 import org.dpg.flow_elocuencias_app.podcast.domain.Podcast
 
-class PodcastAdapter : ListAdapter<Podcast, PodcastViewHolder>(PodcastDiffCallback()) {
+class PodcastAdapter(val setOnClickListener: (Podcast) -> Unit) :
+    ListAdapter<Podcast, PodcastViewHolder>(PodcastDiffCallback()) {
     override fun onCreateViewHolder(
         parent: ViewGroup,
         viewType: Int
@@ -20,6 +21,6 @@ class PodcastAdapter : ListAdapter<Podcast, PodcastViewHolder>(PodcastDiffCallba
         position: Int
     ) {
         val podcast = getItem(position)
-        holder.bind(podcast)
+        holder.bind(podcast, setOnClickListener)
     }
 }

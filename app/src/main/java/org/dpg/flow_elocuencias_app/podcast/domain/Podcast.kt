@@ -10,10 +10,14 @@ data class Podcast(
     val audioUrl: String?,
     val imageUrl: String?,
     val authorName: String?,
+    val coAuthors: List<String> = listOf(),
     val publishDate: String,
     val modifiedDate: String,
     val embedded: Embedded?
-
 )
 
-data class Rendered(val rendered: String)
+data class User(
+    val id: Int,
+    val name: String
+)
+

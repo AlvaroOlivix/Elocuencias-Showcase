@@ -7,13 +7,12 @@ import org.dpg.flow_elocuencias_app.databinding.ItemPodcastBinding
 import org.dpg.flow_elocuencias_app.podcast.domain.Podcast
 
 class PodcastViewHolder(private val binding: ItemPodcastBinding): RecyclerView.ViewHolder(binding.root) {
-    fun bind(podcast: Podcast){
+    fun bind(podcast: Podcast, setOnClickListener: (Podcast) -> Unit){
         binding.apply {
             tvTitle.text = podcast.title
-            tvDate.text = podcast.publishDate
             tvDescription.text = HtmlCompat.fromHtml(podcast.description, HtmlCompat.FROM_HTML_MODE_LEGACY)
-
             imgPodcast.loadUrl(podcast.imageUrl)
+            root.setOnClickListener { setOnClickListener(podcast) }
         }
     }
 }

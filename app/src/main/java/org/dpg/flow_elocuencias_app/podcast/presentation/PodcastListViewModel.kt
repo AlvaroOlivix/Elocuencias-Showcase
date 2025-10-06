@@ -12,11 +12,12 @@ import org.dpg.flow_elocuencias_app.podcast.domain.Podcast
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.delay
 import kotlinx.coroutines.launch
+import org.koin.android.annotation.KoinViewModel
 
-class PodcastListViewModel() : ViewModel() {
 
-    private val repository = PodcastDataRepository(PodcastDataSource)
-    private val getPodcastListUseCase = GetPodcastListUseCase(repository)
+@KoinViewModel
+class PodcastListViewModel(val getPodcastListUseCase: GetPodcastListUseCase) : ViewModel() {
+
 
     private val _uiState = MutableLiveData(UiState())
     val uiState: LiveData<UiState> get() = _uiState
@@ -26,7 +27,6 @@ class PodcastListViewModel() : ViewModel() {
         _uiState.value = UiState(isLoading = true)
 
         viewModelScope.launch(Dispatchers.IO) {
-            delay(1000)
             try {
                 val (podcasts, totalPages) = getPodcastListUseCase(page)
 

@@ -7,9 +7,13 @@
 
     <fragment
         android:id="@+id/fragmentPodcastList"
-        android:name="org.dpg.flow_elocuencias_app.podcast.presentation.FragmentPodcastList"
+        android:name="org.dpg.flow_elocuencias_app.podcast.presentation.PodcastFragmentList"
         android:label="FragmentPodcastList"
-        tools:layout="@layout/podcast_fragment" />
+        tools:layout="@layout/podcast_fragment">
+        <action
+            android:id="@+id/action_fragmentPodcastList_to_fragmentPodcastDetail"
+            app:destination="@id/fragmentPodcastDetail" />
+    </fragment>
     <fragment
         android:id="@+id/fragment2"
         android:name="org.dpg.flow_elocuencias_app.Fragment2"
@@ -49,5 +53,13 @@
         android:id="@+id/fragmentChannelList"
         android:name="org.dpg.flow_elocuencias_app.channel.presentation.ChannelFragmentList"
         android:label="ChannelFragmentList" />
+    <fragment
+        android:id="@+id/fragmentPodcastDetail"
+        android:name="org.dpg.flow_elocuencias_app.podcast.presentation.PodcastDetailFragment"
+        android:label="FragmentPodcastDetail">
+        <argument
+            android:name="podcastId"
+            app:argType="integer" />
+    </fragment>
 
 </navigation>

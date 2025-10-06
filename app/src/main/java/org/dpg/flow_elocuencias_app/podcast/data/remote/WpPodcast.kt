@@ -2,7 +2,6 @@ package org.dpg.flow_elocuencias_app.podcast.data.remote
 
 import com.google.gson.JsonElement
 import com.google.gson.annotations.SerializedName
-import org.dpg.flow_elocuencias_app.podcast.domain.Rendered
 
 data class WpPodcast(
     val id: Int,
@@ -21,5 +20,16 @@ data class Embedded(
     val author: List<Author>?,
     @SerializedName("wp:featuredmedia") val wpFeaturedmedia: List<FeaturedMedia>?
 )
-data class Author(val name: String)
+data class Author(
+    val id: Int,
+    val name: String,
+    val url: String? = null,
+    val description: String? = null,
+    val link: String? = null,
+    val slug: String? = null,
+    val acf: Map<String, Any>? = null
+)
+
 data class FeaturedMedia(@SerializedName("source_url") val sourceUrl: String)
+
+data class Rendered(val rendered: String)

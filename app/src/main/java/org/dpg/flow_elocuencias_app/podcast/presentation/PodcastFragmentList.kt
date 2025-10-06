@@ -5,17 +5,18 @@ import android.view.LayoutInflater
 import android.view.View
 import android.view.ViewGroup
 import androidx.fragment.app.Fragment
-import androidx.fragment.app.viewModels
 import androidx.lifecycle.Observer
+import androidx.navigation.fragment.findNavController
 import androidx.recyclerview.widget.LinearLayoutManager
 import org.dpg.flow_elocuencias_app.databinding.PodcastFragmentBinding
 import org.dpg.flow_elocuencias_app.podcast.presentation.adapter.PodcastAdapter
+import org.koin.androidx.viewmodel.ext.android.viewModel
 
-class FragmentPodcastList : Fragment() {
+class PodcastFragmentList : Fragment() {
     private var _binding: PodcastFragmentBinding? = null
     private val binding get() = _binding!!
 
-    private val viewModel: PodcastListViewModel by viewModels()
+    private val viewModel: PodcastListViewModel by viewModel()
     private lateinit var podcastAdapter: PodcastAdapter
 
     override fun onCreateView(
@@ -31,7 +32,9 @@ class FragmentPodcastList : Fragment() {
     override fun onViewCreated(view: View, savedInstanceState: Bundle?) {
         super.onViewCreated(view, savedInstanceState)
 
-        podcastAdapter = PodcastAdapter()
+        podcastAdapter = PodcastAdapter { podcast ->
+            navigateToPodcastDetail(podcast.id)
+        }
         setUpObserver()
         setUpRecycler()
         setUpTopBar()
@@ -67,6 +70,14 @@ class FragmentPodcastList : Fragment() {
                 searchView.show()
             }
         }
+    }
+
+    private fun navigateToPodcastDetail(podcastId: Int) {
+        findNavController().navigate(
+            PodcastFragmentListDirections.actionFragmentPodcastListToFragmentPodcastDetail(
+                podcastId
+            )
+        )
     }
 
 

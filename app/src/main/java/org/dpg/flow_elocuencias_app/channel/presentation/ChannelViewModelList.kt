@@ -10,10 +10,12 @@ import kotlinx.coroutines.launch
 import org.dpg.flow_elocuencias_app.channel.data.ChannelDataRepository
 import org.dpg.flow_elocuencias_app.channel.data.remote.ChannelRemoteDataSource
 import org.dpg.flow_elocuencias_app.channel.domain.Channel
+import org.dpg.flow_elocuencias_app.channel.domain.GetChannelListUseCase
+import org.koin.android.annotation.KoinViewModel
 
-class ChannelViewModelList : ViewModel() {
 
-    private val repository = ChannelDataRepository(ChannelRemoteDataSource) // tu fuente de datos
+@KoinViewModel
+class ChannelViewModelList( val getChannelListUseCase: GetChannelListUseCase): ViewModel() {
 
     private val _uiState = MutableLiveData(UiState())
     val uiState: LiveData<UiState> get() = _uiState
@@ -25,7 +27,7 @@ class ChannelViewModelList : ViewModel() {
         viewModelScope.launch(Dispatchers.IO) {
             try {
 
-                val channels = repository.getChannels(pa) // List<Channel>
+                val channels = getChannelListUseCase(pa) // List<Channel>
                 channels.forEach { channel ->
                     Log.d("ChannelVM", "Channel ${channel.id} logotipo_canal: '${channel.acf.logotipoCanalId}'")
                 }
