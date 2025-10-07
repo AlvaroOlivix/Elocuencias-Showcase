@@ -6,11 +6,10 @@ import org.koin.core.annotation.Single
 
 @Single
 class PodcastDataSource(private val podcastApi: WordPressApi) {
-    suspend fun fetchPodcasts(page: Int = 1, perPage: Int = 15): Pair<List<Podcast>, Int> {
-        val response = podcastApi.getPodcasts(perPage, page, order = "desc")
+    suspend fun fetchPodcasts(page: Int, pageSize: Int): List<Podcast> {
+        val response = podcastApi.getPodcasts(page, pageSize)
         val podcasts = response.body()?.map { it.toPodcast() } ?: emptyList()
-        val totalPages = response.headers()["X-WP-TotalPages"]?.toIntOrNull() ?: 1
-        return Pair(podcasts, totalPages)
+        return podcasts
     }
 
     suspend fun fetchPodcastById(id: Int): Podcast {

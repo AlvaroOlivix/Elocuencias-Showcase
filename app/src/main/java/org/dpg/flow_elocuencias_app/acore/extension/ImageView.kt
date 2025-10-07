@@ -1,4 +1,4 @@
-package org.dpg.flow_elocuencias_app.core.extension
+package org.dpg.flow_elocuencias_app.acore.extension
 
 import android.widget.ImageView
 import coil.load

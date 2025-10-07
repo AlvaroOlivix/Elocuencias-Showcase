@@ -1,5 +1,7 @@
-package org.dpg.flow_elocuencias_app.core.di
+package org.dpg.flow_elocuencias_app.acore.di
 
+import android.content.Context
+import org.dpg.flow_elocuencias_app.acore.db.ElocuenciasDataBase
 import org.dpg.flow_elocuencias_app.channel.data.remote.WordPressApiChannel
 import org.dpg.flow_elocuencias_app.podcast.data.remote.WordPressApi
 import org.koin.core.annotation.ComponentScan
@@ -24,4 +26,11 @@ class AppModule {
     fun provideWordPressChannelAPi(retrofit: Retrofit): WordPressApiChannel {
         return RetrofitProvider.provideWordPressChannelAPi(retrofit)
     }
+
+    @Single
+    fun provideDb(context: Context): ElocuenciasDataBase {
+        return DataBaseProvider.provideDB(context)
+    }
+    @Single
+    fun providePodcastDao(db: ElocuenciasDataBase) = db.podcastDao()
 }

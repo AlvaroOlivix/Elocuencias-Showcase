@@ -7,27 +7,31 @@ data class WpPodcast(
     val id: Int,
     val title: Rendered,
     val content: Rendered,
-    val excerpt: Rendered?,
     val date: String,
-    val modified: String,
     @SerializedName("featured_media") val featuredMedia: Int?,
     val author: Int,
     @SerializedName("_embedded") val embedded: Embedded?,
-    @SerializedName("acf") val acf: JsonElement?
+    @SerializedName("acf") val acf: AcfPodcast?
 )
 
 data class Embedded(
     val author: List<Author>?,
     @SerializedName("wp:featuredmedia") val wpFeaturedmedia: List<FeaturedMedia>?
 )
+
 data class Author(
     val id: Int,
-    val name: String,
-    val url: String? = null,
-    val description: String? = null,
-    val link: String? = null,
-    val slug: String? = null,
-    val acf: Map<String, Any>? = null
+    val name: String
+)
+
+data class AcfPodcast(
+    val nombre: String?,
+    @SerializedName("Descripcion") val descripcion: String?,
+    val audio: String?,
+    @SerializedName("media_id") val mediaId: String?,
+    @SerializedName("thumbail_id") val thumbnailId: String?,
+    val propietario: JsonElement,
+    val fecha: String?
 )
 
 data class FeaturedMedia(@SerializedName("source_url") val sourceUrl: String)

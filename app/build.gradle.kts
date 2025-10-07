@@ -79,6 +79,9 @@ dependencies {
     implementation(libs.dotsindicator)
 
     implementation(libs.material)
+    implementation (libs.jsoup)
+
+
 
 
     //Tests

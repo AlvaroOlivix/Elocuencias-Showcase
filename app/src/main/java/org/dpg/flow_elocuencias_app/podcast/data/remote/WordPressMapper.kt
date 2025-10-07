@@ -1,34 +1,37 @@
 package org.dpg.flow_elocuencias_app.podcast.data.remote
+
+import org.dpg.flow_elocuencias_app.acore.extension.extractAudioUrlJsoup
 import org.dpg.flow_elocuencias_app.podcast.domain.Podcast
 
-suspend fun WpPodcast.toPodcast(): Podcast {
+ fun WpPodcast.toPodcast(): Podcast {
     // Autor principal: solo del campo oficial _embedded.author
     val mainAuthor = embedded?.author?.firstOrNull()?.name ?: "Desconocido"
 
-    // Audio limpio: extraer solo la URL del audio del acf
-    val rawAudio = acf?.asJsonObject?.get("audio")?.asString
-        ?: acf?.asJsonObject?.get("media_id")?.asString
-        ?: ""
-    val audioUrl = Regex("""https?://[^\s"']+\.mp3""").find(rawAudio)?.value ?: rawAudio
 
-    // Imagen
+     val rawAudio = acf?.audio ?: acf?.mediaId
+     val audioUrl = rawAudio?.extractAudioUrlJsoup() ?: rawAudio
+// Imagen
     val imageUrl = embedded?.wpFeaturedmedia?.firstOrNull()?.sourceUrl ?: ""
-
     // Descripción limpia: quitar etiquetas HTML
     val description = content.rendered.replace(Regex("<[^>]*>"), "").trim()
+     val propietarios: List<Int> = when {
+         acf?.propietario?.isJsonArray == true ->
+             acf.propietario.asJsonArray.mapNotNull { it.asInt }
+         acf?.propietario?.isJsonPrimitive == true && acf.propietario.asJsonPrimitive.isNumber ->
+             listOf(acf.propietario.asInt)
+         else -> emptyList()
+     }
+
 
     return Podcast(
         id = id,
         title = title.rendered,
-        description = description,
-        excerpt = excerpt?.rendered?.replace(Regex("<[^>]*>"), "")?.trim(),
+        content = description,
         audioUrl = audioUrl,
         imageUrl = imageUrl,
         authorName = mainAuthor,
-        coAuthors = emptyList(),
-        publishDate = date,
-        modifiedDate = modified,
-        embedded = embedded
+        date = date,
+        propietarios = propietarios
     )
 }
 

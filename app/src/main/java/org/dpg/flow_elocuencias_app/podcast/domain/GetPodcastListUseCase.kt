@@ -4,7 +4,7 @@ import org.koin.core.annotation.Single
 
 @Single
 class GetPodcastListUseCase(private val repository: PodcastRepository) {
-    suspend operator fun invoke(page: Int = 1): Pair<List<Podcast>, Int> {
-        return repository.getPodcasts(page)
+    suspend operator fun invoke(page: Int): List<Podcast> {
+        return repository.getPodcastsByPage(page)
     }
 }
