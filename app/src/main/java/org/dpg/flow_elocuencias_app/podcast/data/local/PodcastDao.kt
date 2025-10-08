@@ -9,10 +9,6 @@ import androidx.room.Query
 interface PodcastDao {
     @Query("SELECT * FROM podcast_table ORDER BY date DESC")
     suspend fun getAllPodcasts(): List<PodcastEntity>
-
-    @Query("SELECT * FROM podcast_table WHERE pageNumber = :page ORDER BY date DESC")
-    suspend fun getPodcastsByPage(page: Int): List<PodcastEntity>
-
     @Query("SELECT * FROM podcast_table WHERE id = :id")
     suspend fun getPodcastById(id: Int): PodcastEntity?
 

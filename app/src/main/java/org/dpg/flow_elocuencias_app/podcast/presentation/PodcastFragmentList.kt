@@ -4,10 +4,14 @@ import android.os.Bundle
 import android.view.LayoutInflater
 import android.view.View
 import android.view.ViewGroup
+import android.widget.Toast
 import androidx.fragment.app.Fragment
 import androidx.lifecycle.Observer
 import androidx.navigation.fragment.findNavController
+import androidx.recyclerview.widget.GridLayoutManager
 import androidx.recyclerview.widget.LinearLayoutManager
+import com.google.android.material.tabs.TabLayout
+import org.dpg.flow_elocuencias_app.categoria.presetation.CategoryAdapter
 import org.dpg.flow_elocuencias_app.databinding.PodcastFragmentBinding
 import org.dpg.flow_elocuencias_app.podcast.presentation.adapter.PodcastAdapter
 import org.koin.androidx.viewmodel.ext.android.viewModel
@@ -18,6 +22,7 @@ class PodcastFragmentList : Fragment() {
 
     private val viewModel: PodcastListViewModel by viewModel()
     private lateinit var podcastAdapter: PodcastAdapter
+    private lateinit var categoriesAdapter: CategoryAdapter
 
     override fun onCreateView(
         inflater: LayoutInflater,
@@ -35,10 +40,16 @@ class PodcastFragmentList : Fragment() {
         podcastAdapter = PodcastAdapter { podcast ->
             navigateToPodcastDetail(podcast.id)
         }
+        categoriesAdapter = CategoryAdapter { category ->
+            Toast.makeText(requireContext(), "Categoría seleccionada: ${category.name}", Toast.LENGTH_SHORT).show()
+            //filterPodcastsByCategory(category.id)
+        }
+
         setUpObserver()
         setUpRecycler()
         setUpTopBar()
-
+        setupTabs()
+        viewModel.loadCategories()
         viewModel.loadPodcasts()
     }
 
@@ -48,13 +59,18 @@ class PodcastFragmentList : Fragment() {
                 LinearLayoutManager(requireContext(), LinearLayoutManager.VERTICAL, false)
             adapter = podcastAdapter
         }
+        binding.recyclerViewCats.apply {
+            layoutManager =
+                GridLayoutManager(requireContext(), 2)
+            adapter = categoriesAdapter
+        }
     }
 
     private fun setUpObserver() {
         val observer = Observer<PodcastListViewModel.UiState>() { uiState ->
-            uiState.podcasts.let {
-                podcastAdapter.submitList(it)
-            }
+            podcastAdapter.submitList(uiState.podcasts)
+            categoriesAdapter.submitList(uiState.categories)
+
             if (uiState.isLoading) {
                 binding.loadingIndicator.visibility = View.VISIBLE
             } else {
@@ -62,6 +78,31 @@ class PodcastFragmentList : Fragment() {
             }
         }
         viewModel.uiState.observe(viewLifecycleOwner, observer)
+    }
+
+    private fun setupTabs() {
+        binding.tab.addOnTabSelectedListener(object : TabLayout.OnTabSelectedListener {
+            override fun onTabSelected(tab: TabLayout.Tab) {
+                when (tab.position) {
+                    0 -> { // Categorías
+                        binding.recyclerViewCats.visibility = View.VISIBLE
+                        binding.recyclerViewPodcast.visibility = View.GONE
+                    }
+                    1 -> { // Recientes
+                        binding.recyclerViewCats.visibility = View.GONE
+                        binding.recyclerViewPodcast.visibility = View.VISIBLE
+                    }
+                    2 -> { // Recomendados
+                        binding.recyclerViewCats.visibility = View.GONE
+                        binding.recyclerViewPodcast.visibility = View.VISIBLE
+                        // viewModel.loadRecommendedPodcasts()
+                    }
+                }
+            }
+
+            override fun onTabUnselected(tab: TabLayout.Tab) {}
+            override fun onTabReselected(tab: TabLayout.Tab) {}
+        })
     }
 
     private fun setUpTopBar() {
@@ -79,7 +120,6 @@ class PodcastFragmentList : Fragment() {
             )
         )
     }
-
 
     override fun onDestroyView() {
         super.onDestroyView()

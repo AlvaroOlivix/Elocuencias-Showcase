@@ -1,26 +1,32 @@
 package org.dpg.flow_elocuencias_app.podcast.data.remote
 
 import org.dpg.flow_elocuencias_app.acore.extension.extractAudioUrlJsoup
+import org.dpg.flow_elocuencias_app.categoria.domain.Category
 import org.dpg.flow_elocuencias_app.podcast.domain.Podcast
 
- fun WpPodcast.toPodcast(): Podcast {
+fun WpPodcast.toPodcast(): Podcast {
     // Autor principal: solo del campo oficial _embedded.author
     val mainAuthor = embedded?.author?.firstOrNull()?.name ?: "Desconocido"
 
 
-     val rawAudio = acf?.audio ?: acf?.mediaId
-     val audioUrl = rawAudio?.extractAudioUrlJsoup() ?: rawAudio
-// Imagen
+    val rawAudio = acf?.audio ?: acf?.mediaId
+    val audioUrl = rawAudio?.extractAudioUrlJsoup() ?: rawAudio
     val imageUrl = embedded?.wpFeaturedmedia?.firstOrNull()?.sourceUrl ?: ""
-    // Descripción limpia: quitar etiquetas HTML
     val description = content.rendered.replace(Regex("<[^>]*>"), "").trim()
-     val propietarios: List<Int> = when {
-         acf?.propietario?.isJsonArray == true ->
-             acf.propietario.asJsonArray.mapNotNull { it.asInt }
-         acf?.propietario?.isJsonPrimitive == true && acf.propietario.asJsonPrimitive.isNumber ->
-             listOf(acf.propietario.asInt)
-         else -> emptyList()
-     }
+    val propietarios: List<Int> = when {
+        acf?.propietario?.isJsonArray == true ->
+            acf.propietario.asJsonArray.mapNotNull { it.asInt }
+
+        acf?.propietario?.isJsonPrimitive == true && acf.propietario.asJsonPrimitive.isNumber ->
+            listOf(acf.propietario.asInt)
+
+        else -> emptyList()
+    }
+    val categories: List<Category> = embedded?.wpTerm
+        ?.flatten()
+        ?.map { Category(it.id, it.name,it.count ) }
+        ?: emptyList()
+
 
 
     return Podcast(
@@ -31,7 +37,8 @@ import org.dpg.flow_elocuencias_app.podcast.domain.Podcast
         imageUrl = imageUrl,
         authorName = mainAuthor,
         date = date,
-        propietarios = propietarios
+        propietarios = propietarios,
+        categories = categories
     )
 }
 

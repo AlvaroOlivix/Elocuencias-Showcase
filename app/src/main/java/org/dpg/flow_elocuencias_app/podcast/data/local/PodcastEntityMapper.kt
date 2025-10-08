@@ -3,7 +3,7 @@ package org.dpg.flow_elocuencias_app.podcast.data.local
 import com.google.gson.Gson
 import org.dpg.flow_elocuencias_app.podcast.domain.Podcast
 
-fun Podcast.toEntity(lastUpdated: Long, pageNumber: Int) = PodcastEntity(
+fun Podcast.toEntity() = PodcastEntity(
     id = id,
     title = title,
     content = content,
@@ -12,8 +12,7 @@ fun Podcast.toEntity(lastUpdated: Long, pageNumber: Int) = PodcastEntity(
     audioUrl = audioUrl,
     imageUrl = imageUrl,
     propietarios = Gson().toJson(propietarios),
-    lastUpdated = lastUpdated,
-    pageNumber = pageNumber
+    categories = categories
 )
 
 fun PodcastEntity.toDomain() = Podcast(
@@ -24,5 +23,6 @@ fun PodcastEntity.toDomain() = Podcast(
     authorName = authorName,
     audioUrl = audioUrl,
     imageUrl = imageUrl,
-    propietarios = Gson().fromJson(propietarios, Array<Int>::class.java).toList()
+    propietarios = Gson().fromJson(propietarios, Array<Int>::class.java).toList(),
+    categories = categories
 )

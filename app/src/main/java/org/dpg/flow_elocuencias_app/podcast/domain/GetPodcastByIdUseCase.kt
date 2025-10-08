@@ -7,7 +7,6 @@ import org.koin.core.annotation.Single
 class GetPodcastByIdUseCase(val podcastRepository: PodcastRepository) {
 
     suspend operator fun invoke(id: Int): Podcast {
-
         return podcastRepository.getPodcastById(id)
     }
 }
