@@ -1,26 +1,22 @@
 <resources>
     <style name="TextAppearance.MiFuente" parent="TextAppearance.Material3.BodyLarge">
-        <item name="fontFamily">@font/etna_free_font</item>
+        <item name="fontFamily">@font/etna_sans_serif_font</item>
     </style>
     <style name="AppTheme" parent="Theme.Material3.Light.NoActionBar">
-        <item name="android:fontFamily">@font/etna_free_font</item>
-        <!-- TextAppearances globales -->
+        <item name="android:fontFamily">@font/etna_sans_serif_font</item>
+
         <item name="textAppearanceDisplayLarge">@style/TextAppearance.MiFuente</item>
         <item name="textAppearanceDisplayMedium">@style/TextAppearance.MiFuente</item>
         <item name="textAppearanceDisplaySmall">@style/TextAppearance.MiFuente</item>
-
         <item name="textAppearanceHeadlineLarge">@style/TextAppearance.MiFuente</item>
         <item name="textAppearanceHeadlineMedium">@style/TextAppearance.MiFuente</item>
         <item name="textAppearanceHeadlineSmall">@style/TextAppearance.MiFuente</item>
-
         <item name="textAppearanceTitleLarge">@style/TextAppearance.MiFuente</item>
         <item name="textAppearanceTitleMedium">@style/TextAppearance.MiFuente</item>
         <item name="textAppearanceTitleSmall">@style/TextAppearance.MiFuente</item>
-
         <item name="textAppearanceBodyLarge">@style/TextAppearance.MiFuente</item>
         <item name="textAppearanceBodyMedium">@style/TextAppearance.MiFuente</item>
         <item name="textAppearanceBodySmall">@style/TextAppearance.MiFuente</item>
-
         <item name="textAppearanceLabelLarge">@style/TextAppearance.MiFuente</item>
         <item name="textAppearanceLabelMedium">@style/TextAppearance.MiFuente</item>
         <item name="textAppearanceLabelSmall">@style/TextAppearance.MiFuente</item>
