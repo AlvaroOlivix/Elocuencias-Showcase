@@ -7,8 +7,8 @@ import org.koin.core.annotation.Single
 @Single
 class PodcastDataSource(private val podcastApi: WordPressApi) {
 
-    suspend fun fetchAllPodcasts(): List<Podcast> {
-        val response = podcastApi.getAllPodcasts()
+    suspend fun fetchAllPodcasts(page: Int = 1, perPage: Int = 100): List<Podcast> {
+        val response = podcastApi.getAllPodcasts(page = page, perPage = perPage)
         if (response.isSuccessful) {
             return response.body()?.map { it.toPodcast() } ?: emptyList()
         } else {

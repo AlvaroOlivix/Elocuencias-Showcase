@@ -6,31 +6,10 @@
     android:layout_height="match_parent">
 
     <!-- AppBar con SearchBar Expressive -->
-    <com.google.android.material.appbar.AppBarLayout
-        android:id="@+id/appBar"
-        android:layout_width="match_parent"
-        android:layout_height="wrap_content"
-        app:layout_constraintStart_toStartOf="parent"
-        app:layout_constraintTop_toTopOf="parent">
 
-
-        <com.google.android.material.search.SearchBar
-            android:id="@+id/search_bar"
-            android:layout_width="match_parent"
-            android:layout_height="wrap_content"
-            android:hint="Search Podcast..." />
-
-    </com.google.android.material.appbar.AppBarLayout>
-
-    <com.google.android.material.search.SearchView
-        android:id="@+id/searchView"
-        android:layout_width="match_parent"
-        android:layout_height="match_parent"
-        android:hint="Search..."
-        android:pointerIcon="arrow"
-        app:goIcon="@drawable/ic_filter">
-
-    </com.google.android.material.search.SearchView>
+    <include
+        android:id="@id/topBar"
+        layout="@layout/top_app_bar" />
 
     <com.google.android.material.tabs.TabLayout
         android:id="@+id/tab"
@@ -38,7 +17,7 @@
         android:layout_height="wrap_content"
         app:layout_constraintEnd_toEndOf="parent"
         app:layout_constraintStart_toStartOf="parent"
-        app:layout_constraintTop_toBottomOf="@id/appBar"
+        app:layout_constraintTop_toBottomOf="@id/topBar"
         app:tabGravity="center"
         app:tabMode="scrollable"
         app:tabRippleColor="@null">
@@ -46,17 +25,17 @@
         <com.google.android.material.tabs.TabItem
             android:layout_width="wrap_content"
             android:layout_height="wrap_content"
-            android:text="CATEGORIAS" />
+            android:text="@string/categorias" />
 
         <com.google.android.material.tabs.TabItem
             android:layout_width="wrap_content"
             android:layout_height="wrap_content"
-            android:text="RECOMENDADOS" />
+            android:text="@string/recomendados" />
 
         <com.google.android.material.tabs.TabItem
             android:layout_width="wrap_content"
             android:layout_height="wrap_content"
-            android:text="RECIENTES" />
+            android:text="@string/recientes" />
 
 
     </com.google.android.material.tabs.TabLayout>
@@ -65,10 +44,10 @@
         android:id="@+id/recyclerViewCats"
         android:layout_width="match_parent"
         android:layout_height="0dp"
-        android:clipToPadding="false"
         android:layout_margin="@dimen/spacing_l"
-        app:layout_constraintTop_toBottomOf="@id/tab"
+        android:clipToPadding="false"
         app:layout_constraintBottom_toBottomOf="parent"
+        app:layout_constraintTop_toBottomOf="@id/tab"
         tools:listitem="@layout/item_category" />
 
     <androidx.recyclerview.widget.RecyclerView
@@ -77,19 +56,9 @@
         android:layout_height="0dp"
         android:clipToPadding="false"
         android:visibility="gone"
-        app:layout_constraintTop_toBottomOf="@id/tab"
         app:layout_constraintBottom_toBottomOf="parent"
+        app:layout_constraintTop_toBottomOf="@id/tab"
         tools:listitem="@layout/item_podcast" />
 
-    <com.google.android.material.loadingindicator.LoadingIndicator
-        android:id="@+id/loadingIndicator"
-        android:layout_width="wrap_content"
-        android:layout_height="wrap_content"
-        android:visibility="gone"
-        app:indicatorSize="60dp"
-        app:layout_constraintBottom_toBottomOf="parent"
-        app:layout_constraintEnd_toEndOf="parent"
-        app:layout_constraintStart_toStartOf="parent"
-        app:layout_constraintTop_toTopOf="parent" />
 
 </androidx.constraintlayout.widget.ConstraintLayout>

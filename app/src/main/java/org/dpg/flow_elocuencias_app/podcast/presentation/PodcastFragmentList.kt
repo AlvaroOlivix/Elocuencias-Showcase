@@ -41,7 +41,11 @@ class PodcastFragmentList : Fragment() {
             navigateToPodcastDetail(podcast.id)
         }
         categoriesAdapter = CategoryAdapter { category ->
-            Toast.makeText(requireContext(), "Categoría seleccionada: ${category.name}", Toast.LENGTH_SHORT).show()
+            Toast.makeText(
+                requireContext(),
+                "Categoría seleccionada: ${category.name}",
+                Toast.LENGTH_SHORT
+            ).show()
             //filterPodcastsByCategory(category.id)
         }
 
@@ -50,7 +54,6 @@ class PodcastFragmentList : Fragment() {
         setUpTopBar()
         setupTabs()
         viewModel.loadCategories()
-        viewModel.loadPodcasts()
     }
 
     private fun setUpRecycler() {
@@ -68,14 +71,16 @@ class PodcastFragmentList : Fragment() {
 
     private fun setUpObserver() {
         val observer = Observer<PodcastListViewModel.UiState>() { uiState ->
-            podcastAdapter.submitList(uiState.podcasts)
-            categoriesAdapter.submitList(uiState.categories)
-
             if (uiState.isLoading) {
-                binding.loadingIndicator.visibility = View.VISIBLE
-            } else {
-                binding.loadingIndicator.visibility = View.GONE
+                //Loading
             }
+            if (uiState.error != null) {
+                //Error
+            }
+            podcastAdapter.submitList(uiState.podcasts.toList()) {
+                binding.recyclerViewPodcast.scrollToPosition(0)
+            }
+            categoriesAdapter.submitList(uiState.categories)
         }
         viewModel.uiState.observe(viewLifecycleOwner, observer)
     }
@@ -85,17 +90,30 @@ class PodcastFragmentList : Fragment() {
             override fun onTabSelected(tab: TabLayout.Tab) {
                 when (tab.position) {
                     0 -> { // Categorías
-                        binding.recyclerViewCats.visibility = View.VISIBLE
-                        binding.recyclerViewPodcast.visibility = View.GONE
+                        binding.apply {
+                            viewModel.loadCategories()
+                            recyclerViewCats.visibility = View.VISIBLE
+                            recyclerViewPodcast.visibility = View.GONE
+                        }
                     }
-                    1 -> { // Recientes
-                        binding.recyclerViewCats.visibility = View.GONE
-                        binding.recyclerViewPodcast.visibility = View.VISIBLE
+
+                    1 -> { // Recomendados
+                        binding.apply {
+                            viewModel.loadRecommended()
+                            recyclerViewCats.visibility = View.GONE
+                            recyclerViewPodcast.visibility = View.VISIBLE
+                            recyclerViewPodcast.scrollToPosition(0)
+                        }
                     }
-                    2 -> { // Recomendados
-                        binding.recyclerViewCats.visibility = View.GONE
-                        binding.recyclerViewPodcast.visibility = View.VISIBLE
-                        // viewModel.loadRecommendedPodcasts()
+
+                    2 -> { // RECIENTES
+
+                        binding.apply {
+                            viewModel.loadRecents()
+                            recyclerViewCats.visibility = View.GONE
+                            recyclerViewPodcast.visibility = View.VISIBLE
+                            recyclerViewPodcast.scrollToPosition(0)
+                        }
                     }
                 }
             }
@@ -107,9 +125,8 @@ class PodcastFragmentList : Fragment() {
 
     private fun setUpTopBar() {
         binding.apply {
-            searchBar.setOnClickListener {
-                searchView.show()
-            }
+            topBar.mainToolbar.title = "elocuencias"
+
         }
     }
 

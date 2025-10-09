@@ -15,6 +15,9 @@ interface PodcastDao {
     @Insert(onConflict = OnConflictStrategy.REPLACE)
     suspend fun insertAll(vararg podcasts: PodcastEntity)
 
-
+    @Query("SELECT * FROM podcast_table WHERE isRecommended = 1")
+    suspend fun getRecommendedPodcasts(): List<PodcastEntity>
+    @Query("UPDATE podcast_table SET isRecommended = 1 WHERE id IN (:ids)")
+    suspend fun markAsRecommended(ids: List<Int>)
 
 }

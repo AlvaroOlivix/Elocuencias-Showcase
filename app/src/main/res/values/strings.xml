@@ -1,4 +1,7 @@
 <resources>
     <string name="app_name">flow_elocuencias_app</string>
     <string name="fragment_1_podcast">PODCASTS</string>
+    <string name="categorias">CATEGORIAS</string>
+    <string name="recomendados">RECOMENDADOS</string>
+    <string name="recientes">RECIENTES</string>
 </resources>

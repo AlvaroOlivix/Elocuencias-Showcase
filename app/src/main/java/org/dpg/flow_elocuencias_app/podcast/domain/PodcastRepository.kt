@@ -9,4 +9,5 @@ interface PodcastRepository {
     suspend fun getPodcastById(id: Int): Podcast
     suspend fun updateRecentPodcasts(limit: Int = 30)
 
+    suspend fun getRecommendedPodcasts(): List<Podcast>
 }
