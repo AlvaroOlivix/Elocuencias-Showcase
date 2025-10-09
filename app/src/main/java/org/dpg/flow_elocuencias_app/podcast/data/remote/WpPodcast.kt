@@ -11,12 +11,22 @@ data class WpPodcast(
     @SerializedName("featured_media") val featuredMedia: Int?,
     val author: Int,
     @SerializedName("_embedded") val embedded: Embedded?,
-    @SerializedName("acf") val acf: AcfPodcast?
+    @SerializedName("acf") val acf: AcfPodcast?,
+    @SerializedName("categoria")
+    val category: List<Int> = emptyList()
+)
+
+data class Term(
+    val id: Int,
+    val name: String,
+    val count: Int
 )
 
 data class Embedded(
     val author: List<Author>?,
-    @SerializedName("wp:featuredmedia") val wpFeaturedmedia: List<FeaturedMedia>?
+    @SerializedName("wp:featuredmedia") val wpFeaturedmedia: List<FeaturedMedia>?,
+    @SerializedName("wp:term") val wpTerm: List<List<Term>>?
+
 )
 
 data class Author(

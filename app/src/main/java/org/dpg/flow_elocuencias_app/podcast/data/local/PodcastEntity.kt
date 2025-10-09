@@ -3,10 +3,12 @@ package org.dpg.flow_elocuencias_app.podcast.data.local
 import androidx.room.ColumnInfo
 import androidx.room.Entity
 import androidx.room.PrimaryKey
+import org.dpg.flow_elocuencias_app.categoria.domain.Category
 
 const val TABLE_NAME = "podcast_table"
 
-@Entity(tableName = TABLE_NAME
+@Entity(
+    tableName = TABLE_NAME
 )
 data class PodcastEntity(
     @PrimaryKey @ColumnInfo(name = "id") val id: Int,
@@ -17,6 +19,6 @@ data class PodcastEntity(
     @ColumnInfo(name = "audioUrl") val audioUrl: String?,
     @ColumnInfo(name = "imageUrl") val imageUrl: String?,
     @ColumnInfo(name = "propietarios") val propietarios: String,
-    val pageNumber: Int,
-    val lastUpdated: Long
+    val categories: List<Category>,
+    val isRecommended: Boolean = false
 )

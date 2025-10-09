@@ -7,16 +7,23 @@ import retrofit2.http.Query
 
 
 interface WordPressApi {
+
     @GET("wp-json/wp/v2/podcast")
-    suspend fun getPodcasts(
-        @Query("page") page: Int,
-        @Query("per_page") perPage: Int,
+    suspend fun getAllPodcasts(
+        @Query("per_page") perPage: Int = 100,
+        @Query("page") page: Int = 1,
         @Query("_embed") embed: Boolean = true
     ): Response<List<WpPodcast>>
 
+    @GET("wp-json/wp/v2/podcast")
+    suspend fun getLatestPodcasts(
+        @Query("per_page") limit: Int = 30,
+        @Query("_embed") embed: Boolean = true
+    ): Response<List<WpPodcast>>
 
-    @GET("wp-json/wp/v2/podcast/{id}?_embed")
-    suspend fun getPodcastById(@Path("id") id: Int): Response<WpPodcast>
-
-
+    @GET("wp-json/wp/v2/podcast/{id}")
+    suspend fun getPodcastById(
+        @Path("id") id: Int,
+        @Query("_embed") embed: Boolean = true
+    ): Response<WpPodcast>
 }

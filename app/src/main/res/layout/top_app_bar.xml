@@ -1,17 +1,17 @@
 <?xml version="1.0" encoding="utf-8"?>
 <com.google.android.material.appbar.AppBarLayout xmlns:android="http://schemas.android.com/apk/res/android"
-    android:layout_width="match_parent"
-    android:layout_height="@dimen/tool_bar_height"
     xmlns:app="http://schemas.android.com/apk/res-auto"
     xmlns:tools="http://schemas.android.com/tools"
-    android:background="@color/design_default_color_surface">
+    android:layout_width="match_parent"
+    android:layout_height="wrap_content">
+
     <com.google.android.material.appbar.MaterialToolbar
         android:id="@+id/main_toolbar"
+        app:titleTextAppearance="@style/TextAppearance.MiFuente"
         android:layout_width="match_parent"
-        tools:title="@string/app_name"
+        android:layout_height="64dp"
         app:titleCentered="true"
-        android:layout_height="wrap_content"
-        >
+        tools:title="TOOLBAR">
 
     </com.google.android.material.appbar.MaterialToolbar>
 </com.google.android.material.appbar.AppBarLayout>

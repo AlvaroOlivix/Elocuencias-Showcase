@@ -1,20 +1,24 @@
 package org.dpg.flow_elocuencias_app.podcast.data.local
 
 
+import org.dpg.flow_elocuencias_app.podcast.domain.Podcast
 import org.koin.core.annotation.Single
 
 @Single
 class DbPodcastDataSource(private val podcastDao: PodcastDao) {
-
-
-    suspend fun getAllByPage(page: Int): List<PodcastEntity>{
-        return podcastDao.getPodcastsByPage(page)
+    suspend fun getAll(): List<Podcast> {
+        return podcastDao.getAllPodcasts().map { it.toDomain() }
     }
-
-    suspend fun saveAll(podcasts: List<PodcastEntity>) {
-        podcastDao.insertAll(*podcasts.toTypedArray())
+    suspend fun saveAll(podcasts: List<Podcast>) {
+        podcastDao.insertAll(*podcasts.map { it.toEntity() }.toTypedArray())
     }
-    suspend fun getPodcastById(id: Int): PodcastEntity? {
-        return podcastDao.getPodcastById(id)
+    suspend fun getPodcastById(id: Int): Podcast? {
+        return podcastDao.getPodcastById(id)?.toDomain()
+    }
+    suspend fun getRecommendedPodcasts(): List<Podcast> {
+        return podcastDao.getRecommendedPodcasts().map { it.toDomain() }
+    }
+    suspend fun markAsRecommended(ids: List<Int>){
+        podcastDao.markAsRecommended(ids)
     }
 }

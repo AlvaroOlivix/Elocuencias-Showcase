@@ -1,0 +1,15 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+
+    <style name="TextAppearance.MiFuente" parent="">
+        <item name="fontFamily">@font/etna_sans_serif_font</item>
+        <item name="android:textSize">30sp</item>
+    </style>
+
+    <style name="CardColored" parent="">
+        <item name="cardBackgroundColor">@color/md_theme_primaryContainer_mediumContrast</item>
+    </style>
+    <style name="CardColored2" parent="">
+        <item name="cardBackgroundColor">@color/md_theme_outlineVariant</item>
+    </style>
+</resources>
