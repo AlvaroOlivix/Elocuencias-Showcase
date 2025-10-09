@@ -1,0 +1,24 @@
+package org.dpg.flow_elocuencias_app.podcast.data.local
+
+import androidx.room.ColumnInfo
+import androidx.room.Entity
+import androidx.room.PrimaryKey
+import org.dpg.flow_elocuencias_app.categoria.domain.Category
+
+const val TABLE_NAME = "podcast_table"
+
+@Entity(
+    tableName = TABLE_NAME
+)
+data class PodcastEntity(
+    @PrimaryKey @ColumnInfo(name = "id") val id: Int,
+    @ColumnInfo(name = "title") val title: String,
+    @ColumnInfo(name = "content") val content: String,
+    @ColumnInfo(name = "date") val date: String,
+    @ColumnInfo(name = "authorName") val authorName: String?,
+    @ColumnInfo(name = "audioUrl") val audioUrl: String?,
+    @ColumnInfo(name = "imageUrl") val imageUrl: String?,
+    @ColumnInfo(name = "propietarios") val propietarios: String,
+    val categories: List<Category>,
+    val isRecommended: Boolean = false
+)

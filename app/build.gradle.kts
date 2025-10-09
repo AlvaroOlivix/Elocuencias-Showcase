@@ -48,7 +48,6 @@ dependencies {
 
     implementation(libs.androidx.core.ktx)
     implementation(libs.androidx.appcompat)
-    implementation(libs.material)
     implementation(libs.androidx.activity)
     implementation(libs.androidx.constraintlayout)
     implementation(libs.androidx.navigation.fragment.ktx)
@@ -69,6 +68,8 @@ dependencies {
     implementation(libs.gson)
     implementation(libs.coil)
 
+    implementation(libs.retrofit)
+    implementation(libs.converter.gson)
     implementation(libs.annotations)
 
     configurations.all {
@@ -76,6 +77,11 @@ dependencies {
     }
     implementation(libs.androidx.swiperefreshlayout)
     implementation(libs.dotsindicator)
+
+    implementation(libs.material)
+    implementation (libs.jsoup)
+
+
 
 
     //Tests

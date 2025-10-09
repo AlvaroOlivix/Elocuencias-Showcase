@@ -2,6 +2,7 @@
 agp = "8.11.1"
 coil = "2.7.0"
 dotsindicator = "5.1.0"
+jsoup = "1.21.2"
 koinAndroidxNavigation = "4.1.1"
 kotlin = "2.2.20"
 coreKtx = "1.16.0"
@@ -9,8 +10,8 @@ junit = "4.13.2"
 junitVersion = "1.2.1"
 espressoCore = "3.6.1"
 appcompat = "1.7.1"
-material = "1.13.0"
 constraintlayout = "2.2.1"
+material = "1.14.0-alpha05"
 navigationFragmentKtx = "2.9.2"
 kspVersion = "2.2.20-2.0.3"
 navigationUiKtx = "2.9.2"
@@ -22,19 +23,23 @@ navArgs = "2.9.2"
 skeletonlayoutVersion = "6.0.0"
 activity = "1.10.1"
 swiperefreshlayout = "1.1.0"
+retrofit = "3.0.0"
 
 [libraries]
 androidx-core-ktx = { group = "androidx.core", name = "core-ktx", version.ref = "coreKtx" }
 androidx-swiperefreshlayout = { module = "androidx.swiperefreshlayout:swiperefreshlayout", version.ref = "swiperefreshlayout" }
 annotations = { module = "org.jetbrains:annotations", version.ref = "koinAnnotations" }
 dotsindicator = { module = "com.tbuonomo:dotsindicator", version.ref = "dotsindicator" }
+jsoup = { module = "org.jsoup:jsoup", version.ref = "jsoup" }
 junit = { group = "junit", name = "junit", version.ref = "junit" }
 androidx-junit = { group = "androidx.test.ext", name = "junit", version.ref = "junitVersion" }
 androidx-espresso-core = { group = "androidx.test.espresso", name = "espresso-core", version.ref = "espressoCore" }
 androidx-appcompat = { group = "androidx.appcompat", name = "appcompat", version.ref = "appcompat" }
 androidx-activity = { group = "androidx.activity", name = "activity", version.ref = "activity" }
 androidx-constraintlayout = { group = "androidx.constraintlayout", name = "constraintlayout", version.ref = "constraintlayout" }
-
+material = { module = "com.google.android.material:material", version.ref = "material" }
+retrofit = { module = "com.squareup.retrofit2:retrofit", version.ref = "retrofit" }
+converter-gson = { module = "com.squareup.retrofit2:converter-gson", version.ref = "retrofit" }
 koin-androidx-navigation = { module = "io.insert-koin:koin-androidx-navigation", version.ref = "koinAndroidxNavigation" }
 androidx-navigation-fragment-ktx = { group = "androidx.navigation", name = "navigation-fragment-ktx", version.ref = "navigationFragmentKtx" }
 androidx-navigation-ui-ktx = { group = "androidx.navigation", name = "navigation-ui-ktx", version.ref = "navigationUiKtx" }
@@ -48,10 +53,7 @@ androidx-room-ktx = { module = "androidx.room:room-ktx", version.ref = "roomRunt
 androidx-room-runtime = { module = "androidx.room:room-runtime", version.ref = "roomRuntime" }
 skeletonlayout = { module = "com.faltenreich:skeletonlayout", version.ref = "skeletonlayoutVersion" }
 gson = { module = "com.google.code.gson:gson", version.ref = "gsonVersion" }
-material = { group = "com.google.android.material", name = "material", version.ref = "material" }
 coil = { module = "io.coil-kt:coil", version.ref = "coil" }
-
-
 
 [plugins]
 android-application = { id = "com.android.application", version.ref = "agp" }
