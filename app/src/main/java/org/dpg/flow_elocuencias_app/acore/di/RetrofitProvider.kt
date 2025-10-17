@@ -1,8 +1,9 @@
 package org.dpg.flow_elocuencias_app.acore.di
 
-import org.dpg.flow_elocuencias_app.categoria.data.remote.CategoryApi
+import org.dpg.flow_elocuencias_app.feature.category.data.remote.CategoryApi
 import org.dpg.flow_elocuencias_app.channel.data.remote.WordPressApiChannel
 import org.dpg.flow_elocuencias_app.podcast.data.remote.WordPressApi
+import org.dpg.flow_elocuencias_app.feature.user.data.AuthService
 import retrofit2.Retrofit
 import retrofit2.converter.gson.GsonConverterFactory
 
@@ -25,5 +26,7 @@ object RetrofitProvider {
         return retrofit.create(CategoryApi::class.java)
     }
 
-
+    fun provideAuthService(retrofit: Retrofit): AuthService {
+        return retrofit.create(AuthService::class.java)
+    }
 }

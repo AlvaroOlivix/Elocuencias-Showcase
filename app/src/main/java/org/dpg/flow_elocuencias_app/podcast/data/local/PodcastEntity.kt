@@ -3,7 +3,7 @@ package org.dpg.flow_elocuencias_app.podcast.data.local
 import androidx.room.ColumnInfo
 import androidx.room.Entity
 import androidx.room.PrimaryKey
-import org.dpg.flow_elocuencias_app.categoria.domain.Category
+import org.dpg.flow_elocuencias_app.feature.category.domain.Category
 
 const val TABLE_NAME = "podcast_table"
 

@@ -7,9 +7,27 @@
     </style>
 
     <style name="CardColored" parent="">
-        <item name="cardBackgroundColor">@color/md_theme_primaryContainer_mediumContrast</item>
+        <item name="cardBackgroundColor">@color/primary</item>
     </style>
     <style name="CardColored2" parent="">
         <item name="cardBackgroundColor">@color/md_theme_outlineVariant</item>
     </style>
+    
+    <style name="BorderButton">
+        <item name="cornerRadius">10dp</item>
+    </style>
+    <style name="ButtonOutlined" parent="BorderButton">
+        <item name="android:textColor">@color/md_theme_onBackground</item>
+        <item name="backgroundTint">@color/md_theme_background</item>
+        <item name="strokeColor">@color/md_theme_onPrimaryFixedVariant</item>
+        <item name="strokeWidth">1dp</item>
+
+    </style>
+    <style name="ButtonDeffault" parent="BorderButton">
+        <item name="android:textColor">@color/md_theme_onBackground</item>
+        <item name="backgroundTint">@color/md_theme_primaryContainer</item>
+        <item name="strokeColor">@color/md_theme_onPrimaryFixedVariant</item>
+        <item name="strokeWidth">1dp</item>
+    </style>
+    
 </resources>

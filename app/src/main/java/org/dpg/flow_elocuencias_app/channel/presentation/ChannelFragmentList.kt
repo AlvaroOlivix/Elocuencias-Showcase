@@ -54,9 +54,11 @@ class ChannelFragmentList() : Fragment() {
     }
 
     fun setUpToolbar() {
-        binding.topBar.mainToolbar.title = "Canales"
-        binding.topBar.mainToolbar.setNavigationIcon(R.drawable.ic_home)
-
+        binding.topBar.mainToolbar.apply {
+            title = "CANALES"
+            logo = null
+            setNavigationIcon(R.drawable.ic_home)
+        }
     }
 
     override fun onDestroyView() {

@@ -26,7 +26,6 @@ data class Embedded(
     val author: List<Author>?,
     @SerializedName("wp:featuredmedia") val wpFeaturedmedia: List<FeaturedMedia>?,
     @SerializedName("wp:term") val wpTerm: List<List<Term>>?
-
 )
 
 data class Author(

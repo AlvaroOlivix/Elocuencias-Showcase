@@ -11,6 +11,8 @@
         android:layout_width="match_parent"
         android:layout_height="64dp"
         app:titleCentered="true"
+        app:menu="@menu/options_menu"
+        app:logo="@drawable/logo_xl_dark_new_size"
         tools:title="TOOLBAR">
 
     </com.google.android.material.appbar.MaterialToolbar>

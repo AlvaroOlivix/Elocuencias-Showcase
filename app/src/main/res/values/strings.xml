@@ -4,4 +4,9 @@
     <string name="categorias">CATEGORIAS</string>
     <string name="recomendados">RECOMENDADOS</string>
     <string name="recientes">RECIENTES</string>
+    <string name="e_learning">E-Learning</string>
+    <string name="menu_profile">Perfil</string>
+    <string name="menu_podcast">Podcasts</string>
+    <string name="settings">Settings</string>
+    <string name="menu_canales">Canales</string>
 </resources>

@@ -2,7 +2,7 @@ package org.dpg.flow_elocuencias_app.acore.di
 
 import android.content.Context
 import org.dpg.flow_elocuencias_app.acore.db.ElocuenciasDataBase
-import org.dpg.flow_elocuencias_app.categoria.data.remote.CategoryApi
+import org.dpg.flow_elocuencias_app.feature.category.data.remote.CategoryApi
 import org.dpg.flow_elocuencias_app.channel.data.remote.WordPressApiChannel
 import org.dpg.flow_elocuencias_app.podcast.data.remote.WordPressApi
 import org.koin.core.annotation.ComponentScan

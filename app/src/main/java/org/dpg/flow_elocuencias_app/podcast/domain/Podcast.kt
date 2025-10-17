@@ -1,6 +1,6 @@
 package org.dpg.flow_elocuencias_app.podcast.domain
 
-import org.dpg.flow_elocuencias_app.categoria.domain.Category
+import org.dpg.flow_elocuencias_app.feature.category.domain.Category
 
 
 data class Podcast(
