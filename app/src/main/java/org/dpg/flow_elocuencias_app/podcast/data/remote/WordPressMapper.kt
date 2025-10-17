@@ -1,7 +1,7 @@
 package org.dpg.flow_elocuencias_app.podcast.data.remote
 
 import org.dpg.flow_elocuencias_app.acore.extension.extractAudioUrlJsoup
-import org.dpg.flow_elocuencias_app.categoria.domain.Category
+import org.dpg.flow_elocuencias_app.feature.category.domain.Category
 import org.dpg.flow_elocuencias_app.podcast.domain.Podcast
 
 fun WpPodcast.toPodcast(): Podcast {

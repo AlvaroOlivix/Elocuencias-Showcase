@@ -2,7 +2,7 @@ package org.dpg.flow_elocuencias_app.acore.db
 
 import androidx.room.TypeConverter
 import com.google.gson.Gson
-import org.dpg.flow_elocuencias_app.categoria.domain.Category
+import org.dpg.flow_elocuencias_app.feature.category.domain.Category
 
 class Converters {
     private val gson = Gson()

@@ -5,25 +5,25 @@
         android:id="@id/fragmentChannelList"
         android:enabled="true"
         android:icon="@drawable/ic_channel"
-        android:title="menu_about"
+        android:title="@string/menu_canales"
         app:showAsAction="ifRoom" />
     <item
         android:id="@id/fragmentPodcastList"
         android:enabled="true"
         android:icon="@drawable/ic_podcasts"
-        android:title="menu_podcast"
+        android:title="@string/menu_podcast"
         app:showAsAction="ifRoom" />
     <item
         android:id="@id/fragment2"
         android:enabled="true"
-        android:icon="@drawable/ic_search"
-        android:title="menu_exit"
+        android:icon="@drawable/ic_school"
+        android:title="@string/e_learning"
         app:showAsAction="ifRoom" />
     <item
         android:id="@id/fragmentProfile"
         android:enabled="true"
         android:icon="@drawable/ic_person"
-        android:title="menu_settings"
+        android:title="@string/menu_profile"
         app:showAsAction="ifRoom" />
 
 </menu>

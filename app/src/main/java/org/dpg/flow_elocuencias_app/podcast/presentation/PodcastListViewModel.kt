@@ -7,8 +7,8 @@ import androidx.lifecycle.ViewModel
 import androidx.lifecycle.viewModelScope
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.launch
-import org.dpg.flow_elocuencias_app.categoria.domain.Category
-import org.dpg.flow_elocuencias_app.categoria.domain.GetCategoriesListUseCase
+import org.dpg.flow_elocuencias_app.feature.category.domain.Category
+import org.dpg.flow_elocuencias_app.feature.category.domain.GetCategoriesListUseCase
 import org.dpg.flow_elocuencias_app.podcast.domain.GetLatestPodcastUseCase
 import org.dpg.flow_elocuencias_app.podcast.domain.GetPodcastListUseCase
 import org.dpg.flow_elocuencias_app.podcast.domain.GetRecommendedPodcastUseCase
@@ -51,7 +51,10 @@ class PodcastListViewModel(
             }
         }
     }
+
     fun loadRecents() {
+        _uiState.value = _uiState.value?.copy(isLoading = true)
+
         viewModelScope.launch(Dispatchers.IO) {
             try {
                 val recents = getLatestPodcastUseCase()
@@ -71,7 +74,10 @@ class PodcastListViewModel(
             }
         }
     }
+
     fun loadRecommended() {
+        _uiState.value = _uiState.value?.copy(isLoading = true)
+
         viewModelScope.launch(Dispatchers.IO) {
             try {
                 val recommended = getRecommendedUseCase()
@@ -91,6 +97,7 @@ class PodcastListViewModel(
             }
         }
     }
+
     fun loadCategories() {
         _uiState.value = _uiState.value?.copy(isLoadingCategories = true)
 
