@@ -1,4 +1,4 @@
-package org.dpg.flow_elocuencias_app.acore.extension
+package org.dpg.flow_elocuencias_app.core.extension
 
 fun String.extractAudioUrlJsoup(): String? {
     return try {

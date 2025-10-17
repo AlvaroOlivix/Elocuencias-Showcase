@@ -3,7 +3,9 @@ package org.dpg.flow_elocuencias_app.feature.user.data
 import android.content.Context
 import com.google.gson.Gson
 import androidx.core.content.edit
+import org.koin.core.annotation.Single
 
+@Single
 class UserLocalManage(context: Context) {
 
     private val prefs = context.getSharedPreferences("user_prefs", Context.MODE_PRIVATE)

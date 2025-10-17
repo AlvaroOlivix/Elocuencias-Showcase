@@ -1,6 +1,9 @@
 package org.dpg.flow_elocuencias_app.podcast.data
 
 import android.util.Log
+import kotlinx.coroutines.CoroutineScope
+import kotlinx.coroutines.Dispatchers
+import kotlinx.coroutines.launch
 import org.dpg.flow_elocuencias_app.podcast.data.local.DbPodcastDataSource
 import org.dpg.flow_elocuencias_app.podcast.data.local.cache.CacheInfo
 import org.dpg.flow_elocuencias_app.podcast.data.local.cache.CacheInfoDataSource
@@ -33,75 +36,89 @@ class PodcastDataRepository(
         if (now - lastUpdate > threeDaysMillis) {
             Log.d("PodcastRepository", "Cache expired, fetching from remote")
             try {
-                val allFetched = mutableListOf<Podcast>()
-                var page = 1
-                var hasMore = true
-
-                while (hasMore && allFetched.size < MAX_PODCASTS) {
-                    val fetched =
-                        remoteDataSource.fetchAllPodcasts(page = page, perPage = PAGE_SIZE)
-                    if (fetched.isEmpty()) {
-                        hasMore = false
-                    } else {
-                        allFetched.addAll(fetched)
-                        page++
-                    }
-                }
-                // Filtra solo los podcasts que no estén ya en local
-                val newPodcasts =
-                    allFetched.filter { fetched -> local.none { it.id == fetched.id } }
-
+                val fetched = remoteDataSource.fetchAllPodcasts(page = 1, perPage = PAGE_SIZE)
+                val localIds = local.map { it.id }.toSet()
+                val newPodcasts = fetched.filter { !localIds.contains(it.id) }
                 if (newPodcasts.isNotEmpty()) {
-                    cachedPodcasts = (newPodcasts + local).take(MAX_PODCASTS)
                     localDataSource.saveAll(newPodcasts)
+                    cachedPodcasts = (newPodcasts + local).take(MAX_PODCASTS)
                     cacheInfoDataSource.insertCacheInfo(CacheInfo("podcast_list", now))
-                    Log.d("PodcastRepository", "Saved ${newPodcasts.size} new podcasts to local DB")
                 }
+                preloadRemainingPodcastsAsync()
+                } catch (e: Exception) {
+                    Log.e("PodcastRepository", "Error fetching podcasts from remote", e)
+                }
+            } else {
+                Log.d("PodcastRepository", "Cache is still valid, using local podcasts")
+            }
+            return cachedPodcasts
+        }
+
+    private fun preloadRemainingPodcastsAsync() {
+        CoroutineScope(Dispatchers.IO).launch {
+            try {
+                Log.d("PodcastRepository", "Preloading remaining podcasts...")
+                val local = localDataSource.getAll()
+                val localIds = local.map { it.id }.toSet()
+
+                for (page in 2..(MAX_PODCASTS / PAGE_SIZE)) {
+                    val fetched = remoteDataSource.fetchAllPodcasts(page, PAGE_SIZE)
+                    val newItems = fetched.filter { it.id !in localIds }
+                    if (newItems.isEmpty()) break
+
+                    localDataSource.saveAll(newItems)
+                    Log.d("PodcastRepository", "Saved ${newItems.size} podcasts from page $page")
+                }
+
+                cacheInfoDataSource.insertCacheInfo(
+                    CacheInfo("podcast_list", System.currentTimeMillis())
+                )
+
+                Log.d("PodcastRepository", "Finished preloading all podcasts")
 
             } catch (e: Exception) {
-                Log.e("PodcastRepository", "Error fetching podcasts from remote", e)
+                Log.e("PodcastRepository", "Error preloading podcasts", e)
             }
-        } else {
-            Log.d("PodcastRepository", "Cache is still valid, using local podcasts")
         }
-        return cachedPodcasts
     }
+
 
     override suspend fun getRecentPodcasts(limit: Int): List<Podcast> {
-        val all = getAllPodcasts()
-        return all.sortedByDescending { it.date }.take(limit)
-    }
+            val all = getAllPodcasts()
+            return all.sortedByDescending { it.date }.take(limit)
+        }
 
-    override suspend fun getPodcastById(id: Int): Podcast {
-        cachedPodcasts.firstOrNull { it.id == id }?.let { return it }
-        localDataSource.getPodcastById(id)?.let { return it }
-        return remoteDataSource.fetchPodcastById(id)
-    }
+        override suspend fun getPodcastById(id: Int): Podcast {
+            cachedPodcasts.firstOrNull { it.id == id }?.let { return it }
+            localDataSource.getPodcastById(id)?.let { return it }
+            return remoteDataSource.fetchPodcastById(id)
+        }
 
-    override suspend fun updateRecentPodcasts(limit: Int) {
-        try {
-            val latest = remoteDataSource.fetchLatestPodcasts(limit)
-            val local = localDataSource.getAll()
+        override suspend fun updateRecentPodcasts(limit: Int) {
+            try {
+                val latest = remoteDataSource.fetchLatestPodcasts(limit)
+                val local = localDataSource.getAll()
 
-            val newPodcasts = latest.filter { fetched ->
-                local.none { it.id == fetched.id }
+                val newPodcasts = latest.filter { fetched ->
+                    local.none { it.id == fetched.id }
+                }
+                if (newPodcasts.isNotEmpty()) {
+                    cachedPodcasts = (newPodcasts + local).take(1000)
+                    localDataSource.saveAll(newPodcasts)
+                }
+            } catch (e: Exception) {
+                Log.e("PodcastRepository", "Error updating recent podcasts", e)
             }
-            if (newPodcasts.isNotEmpty()) {
-                cachedPodcasts = (newPodcasts + local).take(1000)
-                localDataSource.saveAll(newPodcasts)
+        }
+
+        override suspend fun getRecommendedPodcasts(): List<Podcast> {
+            val recommended = localDataSource.getRecommendedPodcasts()
+            if (recommended.isEmpty()) {
+                val all = localDataSource.getAll()
+                val random20 = all.shuffled().take(20).map { it.id }
+                localDataSource.markAsRecommended(random20)
+                return localDataSource.getRecommendedPodcasts()
             }
-        } catch (e: Exception) {
-            Log.e("PodcastRepository", "Error updating recent podcasts", e)
+            return recommended
         }
     }
-    override suspend fun getRecommendedPodcasts(): List<Podcast> {
-        val recommended = localDataSource.getRecommendedPodcasts()
-        if (recommended.isEmpty()) {
-            val all = localDataSource.getAll()
-            val random20 = all.shuffled().take(20).map { it.id }
-            localDataSource.markAsRecommended(random20)
-            return localDataSource.getRecommendedPodcasts()
-        }
-        return recommended
-    }
-}

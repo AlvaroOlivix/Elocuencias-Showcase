@@ -7,9 +7,13 @@ import androidx.appcompat.app.AppCompatActivity
 import androidx.navigation.fragment.NavHostFragment
 import androidx.navigation.ui.setupWithNavController
 import org.dpg.flow_elocuencias_app.databinding.ActivityMainBinding
+import org.dpg.flow_elocuencias_app.feature.user.data.UserLocalManage
+import org.koin.android.ext.android.inject
 
 class MainActivity : AppCompatActivity() {
     private lateinit var binding: ActivityMainBinding
+    private val userManager: UserLocalManage by inject()
+
 
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
@@ -17,6 +21,17 @@ class MainActivity : AppCompatActivity() {
         enableEdgeToEdge()
         setContentView(binding.root)
         setUpView()
+
+        val navHostFragment = supportFragmentManager
+            .findFragmentById(R.id.nav_host_fragment) as NavHostFragment?
+
+        navHostFragment?.let { host ->
+            val navController = host.navController
+
+            if (userManager.isLoggedIn() && navController.currentDestination?.id != R.id.fragmentPodcastList) {
+                navController.navigate(R.id.fragmentPodcastList)
+            }
+        }
     }
 
     private fun setUpView() {

@@ -1,9 +1,10 @@
-package org.dpg.flow_elocuencias_app.acore.di
+package org.dpg.flow_elocuencias_app.core.di
 
 import android.content.Context
-import org.dpg.flow_elocuencias_app.acore.db.ElocuenciasDataBase
+import org.dpg.flow_elocuencias_app.core.db.ElocuenciasDataBase
 import org.dpg.flow_elocuencias_app.feature.category.data.remote.CategoryApi
 import org.dpg.flow_elocuencias_app.channel.data.remote.WordPressApiChannel
+import org.dpg.flow_elocuencias_app.feature.user.data.UserLocalManage
 import org.dpg.flow_elocuencias_app.podcast.data.remote.WordPressApi
 import org.koin.core.annotation.ComponentScan
 import org.koin.core.annotation.Module
@@ -44,5 +45,8 @@ class AppModule {
 
     @Single
     fun provideCacheInfoDao(db: ElocuenciasDataBase) = db.cacheInfoDao()
+
+    @Single
+    fun provideoUserLocalManage(context: Context) = UserLocalManage(context)
 
 }

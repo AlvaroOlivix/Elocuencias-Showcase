@@ -1,4 +1,4 @@
-package org.dpg.flow_elocuencias_app.acore.db
+package org.dpg.flow_elocuencias_app.core.db
 
 import androidx.room.Database
 import androidx.room.RoomDatabase

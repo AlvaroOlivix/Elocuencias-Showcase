@@ -1,4 +1,4 @@
-package org.dpg.flow_elocuencias_app.acore.di
+package org.dpg.flow_elocuencias_app.core.di
 
 import org.dpg.flow_elocuencias_app.feature.category.data.remote.CategoryApi
 import org.dpg.flow_elocuencias_app.channel.data.remote.WordPressApiChannel

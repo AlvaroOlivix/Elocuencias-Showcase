@@ -1,15 +1,17 @@
 package org.dpg.flow_elocuencias_app.feature.user.presentation
 
+import android.content.Context
 import android.os.Bundle
 import android.util.Log
 import android.view.LayoutInflater
 import android.view.View
 import android.view.ViewGroup
+import android.view.inputmethod.InputMethodManager
 import android.widget.Toast
 import androidx.fragment.app.Fragment
 import androidx.navigation.fragment.findNavController
 import org.dpg.flow_elocuencias_app.R
-import org.dpg.flow_elocuencias_app.acore.di.RetrofitProvider
+import org.dpg.flow_elocuencias_app.core.di.RetrofitProvider
 import org.dpg.flow_elocuencias_app.databinding.FragmentLoginBinding
 import org.dpg.flow_elocuencias_app.feature.user.data.AuthService
 import org.dpg.flow_elocuencias_app.feature.user.data.JwtResponse
@@ -45,7 +47,12 @@ class LoginFragment() : Fragment() {
         authService = RetrofitProvider.provideAuthService(RetrofitProvider.provideRetrofit())
         userPrefs = UserLocalManage(requireContext())
 
-
+        binding.editTextUsername.post {
+            binding.editTextUsername.requestFocus()
+            val imm =
+                requireContext().getSystemService(Context.INPUT_METHOD_SERVICE) as InputMethodManager
+            imm.showSoftInput(binding.editTextUsername, InputMethodManager.SHOW_IMPLICIT)
+        }
         binding.apply {
             buttonLogin.setOnClickListener {
                 val username = binding.editTextUsername.text.toString()

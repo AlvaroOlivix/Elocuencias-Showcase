@@ -1,8 +1,8 @@
-package org.dpg.flow_elocuencias_app.acore.di
+package org.dpg.flow_elocuencias_app.core.di
 
 import android.content.Context
 import androidx.room.Room
-import org.dpg.flow_elocuencias_app.acore.db.ElocuenciasDataBase
+import org.dpg.flow_elocuencias_app.core.db.ElocuenciasDataBase
 
 object DataBaseProvider {
     fun provideDB(context: Context): ElocuenciasDataBase {

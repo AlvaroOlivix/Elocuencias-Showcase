@@ -2,7 +2,7 @@ package org.dpg.flow_elocuencias_app.podcast.presentation.adapter
 
 import androidx.core.text.HtmlCompat
 import androidx.recyclerview.widget.RecyclerView
-import org.dpg.flow_elocuencias_app.acore.extension.loadUrl
+import org.dpg.flow_elocuencias_app.core.extension.loadUrl
 import org.dpg.flow_elocuencias_app.databinding.ItemPodcastBinding
 import org.dpg.flow_elocuencias_app.podcast.domain.Podcast
 

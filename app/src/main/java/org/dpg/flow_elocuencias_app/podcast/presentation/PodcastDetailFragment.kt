@@ -9,7 +9,7 @@ import androidx.lifecycle.Observer
 import androidx.navigation.fragment.findNavController
 import androidx.navigation.fragment.navArgs
 import org.dpg.flow_elocuencias_app.R
-import org.dpg.flow_elocuencias_app.acore.extension.loadUrl
+import org.dpg.flow_elocuencias_app.core.extension.loadUrl
 import org.dpg.flow_elocuencias_app.databinding.FragmentPodcastDetailBinding
 import org.dpg.flow_elocuencias_app.podcast.domain.Podcast
 import org.koin.androidx.viewmodel.ext.android.viewModel

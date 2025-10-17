@@ -9,7 +9,7 @@
         android:dataExtractionRules="@xml/data_extraction_rules"
         android:fullBackupContent="@xml/backup_rules"
         android:icon="@drawable/logo_elc"
-        android:name=".acore.ElocuenciasApp"
+        android:name=".core.ElocuenciasApp"
         android:label="@string/app_name"
         android:roundIcon="@drawable/logo_elc"
         android:supportsRtl="true"

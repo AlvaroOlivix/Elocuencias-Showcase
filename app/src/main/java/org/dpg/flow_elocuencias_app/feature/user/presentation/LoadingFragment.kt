@@ -44,7 +44,7 @@ class LoadingFragment : Fragment() {
             // Paso 2: avanzar de 25% → 100% en 7 segundos
             val start = 25
             val end = 100
-            val duration = 7000L
+            val duration = 2000L
             val stepTime = 100L
             val steps = (duration / stepTime).toInt()
             val increment = (end - start) / steps.toFloat()
