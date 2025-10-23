@@ -4,7 +4,7 @@
 
     <!-- Acción de búsqueda -->
     <item
-        android:id="@+id/action_search"
+        android:id="@+id/action_sett"
         android:icon="@drawable/ic_settings"
         android:title="@string/settings"
         app:showAsAction="always" />

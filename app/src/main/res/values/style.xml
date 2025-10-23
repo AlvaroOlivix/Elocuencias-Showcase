@@ -23,11 +23,16 @@
         <item name="strokeWidth">1dp</item>
 
     </style>
-    <style name="ButtonDeffault" parent="BorderButton">
+    <style name="ButtonDefault" parent="BorderButton">
         <item name="android:textColor">@color/md_theme_onBackground</item>
         <item name="backgroundTint">@color/md_theme_primaryContainer</item>
         <item name="strokeColor">@color/md_theme_onPrimaryFixedVariant</item>
         <item name="strokeWidth">1dp</item>
     </style>
-    
+
+    <style name="FullScreenDialog" parent="Theme.Material3.DayNight.NoActionBar">
+        <item name="android:windowIsFloating">false</item>
+        <item name="android:windowFullscreen">true</item>
+        <item name="android:windowBackground">@android:color/transparent</item>
+    </style>
 </resources>

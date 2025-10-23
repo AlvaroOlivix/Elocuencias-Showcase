@@ -9,10 +9,11 @@
         android:id="@+id/main_toolbar"
         app:titleTextAppearance="@style/TextAppearance.MiFuente"
         android:layout_width="match_parent"
-        android:layout_height="64dp"
+        android:layout_height="@dimen/tool_bar_small"
+        android:background="@color/md_theme_background"
         app:titleCentered="true"
         app:menu="@menu/options_menu"
-        app:logo="@drawable/logo_xl_dark_new_size"
+        app:logo="@drawable/logo_xl"
         tools:title="TOOLBAR">
 
     </com.google.android.material.appbar.MaterialToolbar>
