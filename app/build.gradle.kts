@@ -80,6 +80,8 @@ dependencies {
 
     implementation(libs.material)
     implementation(libs.jsoup)
+    implementation(libs.core)
+
 
 
     //Tests

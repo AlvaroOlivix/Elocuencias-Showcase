@@ -24,6 +24,7 @@ class PodcastMiniPlayerViewModel : ViewModel() {
 
     fun playPodcast(podcast: Podcast) {
         val current = _uiState.value.currentPodcast
+        if (_uiState.value.showingVideo) return
 
         if (current?.id != podcast.id) {
             _uiState.update {
@@ -155,6 +156,14 @@ class PodcastMiniPlayerViewModel : ViewModel() {
             )
         }
     }
+    fun toggleVideo(podcast: Podcast) {
+        _uiState.update { state ->
+            state.copy(
+                showingVideo = !state.showingVideo,
+                videoUrl = podcast.mediaUrl
+            )
+        }
+    }
 
     data class PlayerUiState(
         val currentPodcast: Podcast? = null,
@@ -162,6 +171,8 @@ class PodcastMiniPlayerViewModel : ViewModel() {
         val progress: Float = 0f,
         val showMiniPlayer: Boolean = false,
         val currentPosition: Int = 0,
-        val duration: Int = 0
+        val duration: Int = 0,
+        val showingVideo: Boolean = false,
+        val videoUrl: String? = null
     )
 }

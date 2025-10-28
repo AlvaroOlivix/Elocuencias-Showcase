@@ -10,6 +10,7 @@ data class Podcast(
     val date: String,
     val authorName: String?,
     val audioUrl: String?,
+    val mediaUrl: String? = null,
     val imageUrl: String?,
     val propietarios: List<Int>,
     val categories: List<Category>

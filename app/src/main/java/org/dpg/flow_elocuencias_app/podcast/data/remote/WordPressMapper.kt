@@ -24,8 +24,9 @@ fun WpPodcast.toPodcast(): Podcast {
     }
     val categories: List<Category> = embedded?.wpTerm
         ?.flatten()
-        ?.map { Category(it.id, it.name,it.count ) }
+        ?.map { Category(it.id, it.name, it.count) }
         ?: emptyList()
+    val mediaUrl = acf?.videoUrl
 
 
 
@@ -38,7 +39,8 @@ fun WpPodcast.toPodcast(): Podcast {
         authorName = mainAuthor,
         date = date,
         propietarios = propietarios,
-        categories = categories
+        categories = categories,
+        mediaUrl = mediaUrl
     )
 }
 
