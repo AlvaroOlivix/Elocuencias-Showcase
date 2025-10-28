@@ -10,14 +10,20 @@ import android.widget.SeekBar
 import android.widget.Toast
 import androidx.appcompat.content.res.AppCompatResources.getDrawable
 import androidx.core.content.ContextCompat
+import androidx.core.view.isVisible
+import androidx.core.widget.NestedScrollView
 import androidx.lifecycle.Lifecycle
 import androidx.lifecycle.lifecycleScope
 import androidx.lifecycle.repeatOnLifecycle
+import androidx.navigation.fragment.findNavController
 import androidx.navigation.fragment.navArgs
 import com.google.android.material.bottomsheet.BottomSheetBehavior
 import com.google.android.material.bottomsheet.BottomSheetDialogFragment
+import com.pierfrancescosoffritti.androidyoutubeplayer.core.player.YouTubePlayer
+import com.pierfrancescosoffritti.androidyoutubeplayer.core.player.listeners.AbstractYouTubePlayerListener
 import kotlinx.coroutines.launch
 import org.dpg.flow_elocuencias_app.R
+import org.dpg.flow_elocuencias_app.core.extension.extractYouTubeId
 import org.dpg.flow_elocuencias_app.core.extension.loadUrl
 import org.dpg.flow_elocuencias_app.core.extension.toTimeString
 import org.dpg.flow_elocuencias_app.databinding.FragmentPodcastDetailBinding
@@ -35,13 +41,12 @@ class PodcastDetailFragment : BottomSheetDialogFragment() {
     private val globalViewModel: PodcastMiniPlayerViewModel by activityViewModel()
 
     private var currentDetailPodcast: Podcast? = null
+    private var youTubePlayer: YouTubePlayer? = null
     private var localProgress = 0f
     private var localDuration = 0
 
-
     override fun onCreateView(
-        inflater: LayoutInflater, container: ViewGroup?,
-        savedInstanceState: Bundle?
+        inflater: LayoutInflater, container: ViewGroup?, savedInstanceState: Bundle?
     ): View {
         _binding = FragmentPodcastDetailBinding.inflate(inflater, container, false)
         return binding.root
@@ -49,34 +54,46 @@ class PodcastDetailFragment : BottomSheetDialogFragment() {
 
     override fun onStart() {
         super.onStart()
-
         val bottomSheet = dialog?.findViewById<FrameLayout>(
             com.google.android.material.R.id.design_bottom_sheet
         ) ?: return
-
         val behavior = BottomSheetBehavior.from(bottomSheet)
+
         val displayHeight = Resources.getSystem().displayMetrics.heightPixels
-        val sheetHeight = (displayHeight * 1)
-        bottomSheet.layoutParams.height = sheetHeight
-        behavior.peekHeight = sheetHeight
+        bottomSheet.layoutParams.height = displayHeight
+        behavior.peekHeight = displayHeight
         behavior.state = BottomSheetBehavior.STATE_EXPANDED
         behavior.isDraggable = true
+
+        val scrollView = view?.findViewById<NestedScrollView>(R.id.scrollView)
+        scrollView?.setOnScrollChangeListener { _, _, scrollY, _, _ ->
+
+            behavior.isDraggable = scrollY == 0
+        }
     }
+
 
     override fun onViewCreated(view: View, savedInstanceState: Bundle?) {
         super.onViewCreated(view, savedInstanceState)
         setUpToolBar()
         setUpObserver()
-        viewModel.getPodcast(args.podcastId)
+        binding.apply {
+            commentBtn.setOnClickListener {
+                navigationComments(args.podcastId)
+            }
+            commentsInput.setOnClickListener {
+                navigationComments(args.podcastId)
+            }
+        }
 
+        viewModel.getPodcast(args.podcastId)
     }
 
-    fun setUpObserver() {
+    private fun setUpObserver() {
         // Observador del detalle
         viewModel.uiState.observe(viewLifecycleOwner) { state ->
             val podcast = state.podcast ?: return@observe
             bindInfo(podcast)
-
             if (globalViewModel.uiState.value.currentPodcast?.id != podcast.id) {
                 globalViewModel.prepareUIForPodcast()
             }
@@ -86,16 +103,24 @@ class PodcastDetailFragment : BottomSheetDialogFragment() {
         viewLifecycleOwner.lifecycleScope.launch {
             viewLifecycleOwner.repeatOnLifecycle(Lifecycle.State.STARTED) {
                 globalViewModel.uiState.collect { state ->
-                    // Solo reflejar progreso si coincide con el podcast en detalle
-                    if (state.currentPodcast?.id == currentDetailPodcast?.id) {
+                    val podcast = currentDetailPodcast ?: return@collect
+                    if (state.currentPodcast?.id == podcast.id || (state.showingVideo && state.videoUrl == podcast.mediaUrl)) {
                         binding.apply {
+                            // Botón play/pause
                             playPause.icon = ContextCompat.getDrawable(
                                 requireContext(),
                                 if (state.isPlaying) R.drawable.ic_pause_f else R.drawable.ic_play
                             )
+                            // Progress bar
                             progressBar.progress = (state.progress * 100).toInt()
                             tvCurrentTime.text = state.currentPosition.toTimeString()
                             tvTotalTime.text = state.duration.toTimeString()
+                            // Alternar imagen ↔ video
+                            if (state.showingVideo && state.videoUrl != null) {
+                                showYoutubeVideo(state.videoUrl)
+                            } else {
+                                hideYoutubeVideo()
+                            }
                         }
                     }
                 }
@@ -103,12 +128,11 @@ class PodcastDetailFragment : BottomSheetDialogFragment() {
         }
     }
 
-
     private fun bindInfo(podcast: Podcast?) {
         podcast ?: return
         currentDetailPodcast = podcast
         localProgress = 0f
-        localDuration = podcast.imageUrl?.length ?: 0 // si lo tienes o 0 si no
+        localDuration = podcast.imageUrl?.length ?: 0
         updateProgressUI()
 
         binding.apply {
@@ -117,16 +141,13 @@ class PodcastDetailFragment : BottomSheetDialogFragment() {
             tvAutor.text = podcast.authorName
             ivImage.loadUrl(podcast.imageUrl)
             tvDescription.post {
-                binding.more.visibility =
-                    if (binding.tvDescription.lineCount > 3) View.VISIBLE else View.GONE
+                more.visibility = if (tvDescription.lineCount > 3) View.VISIBLE else View.GONE
             }
             var expanded = false
-            binding.more.setOnClickListener {
+            more.setOnClickListener {
                 expanded = !expanded
-                binding.tvDescription.maxLines = if (expanded) Int.MAX_VALUE else 4
-                binding.more.text = getString(
-                    if (expanded) R.string.ver_menos else R.string.ver_m_s
-                )
+                tvDescription.maxLines = if (expanded) Int.MAX_VALUE else 4
+                more.text = getString(if (expanded) R.string.ver_menos else R.string.ver_m_s)
             }
             playPause.setOnClickListener {
                 podcast.let {
@@ -140,17 +161,34 @@ class PodcastDetailFragment : BottomSheetDialogFragment() {
             replay.setOnClickListener { globalViewModel.skipBackward() }
             forward.setOnClickListener { globalViewModel.skipForward() }
             progressBar()
+
+            if (!podcast.mediaUrl.isNullOrEmpty()) {
+                binding.cardYoutube.visibility = View.VISIBLE
+                binding.cardYoutube.setOnClickListener {
+                    val podcastUrl = podcast.mediaUrl
+                    val isVideoVisible = binding.youtubePlayerView.isVisible
+                    if (isVideoVisible) {
+                        // Cambiar a audio
+                        hideYoutubeVideo()
+                        globalViewModel.toggleVideo(podcast)
+                    } else {
+                        // Cambiar a video
+                        showYoutubeVideo(podcastUrl)
+                        globalViewModel.toggleVideo(podcast)
+                    }
+                }
+            } else {
+                binding.cardYoutube.visibility = View.GONE
+            }
+
         }
     }
-
 
     private fun progressBar() {
         binding.progressBar.apply {
             setOnSeekBarChangeListener(object : SeekBar.OnSeekBarChangeListener {
                 override fun onProgressChanged(
-                    seekBar: SeekBar?,
-                    progress: Int,
-                    fromUser: Boolean
+                    seekBar: SeekBar?, progress: Int, fromUser: Boolean
                 ) {
                     if (fromUser) {
                         val newProgress = progress / 100f
@@ -170,6 +208,31 @@ class PodcastDetailFragment : BottomSheetDialogFragment() {
             tvCurrentTime.text = (localProgress * localDuration).toInt().toTimeString()
             tvTotalTime.text = localDuration.toTimeString()
         }
+    }
+
+
+    private fun showYoutubeVideo(videoUrl: String) {
+        val videoId = videoUrl.extractYouTubeId() ?: return
+        binding.youtubePlayerView.visibility = View.VISIBLE
+        binding.ivImage.visibility = View.GONE
+
+        if (youTubePlayer == null) {
+            binding.youtubePlayerView.enableAutomaticInitialization = false
+            binding.youtubePlayerView.initialize(object : AbstractYouTubePlayerListener() {
+                override fun onReady(youTubePlayer: YouTubePlayer) {
+                    this@PodcastDetailFragment.youTubePlayer = youTubePlayer
+                    this@PodcastDetailFragment.youTubePlayer?.cueVideo(videoId, 0f)
+                }
+            })
+        } else {
+            youTubePlayer?.cueVideo(videoId, 0f)
+        }
+    }
+
+    private fun hideYoutubeVideo() {
+        youTubePlayer?.pause()
+        binding.youtubePlayerView.visibility = View.GONE
+        binding.ivImage.visibility = View.VISIBLE
     }
 
 
@@ -210,8 +273,17 @@ class PodcastDetailFragment : BottomSheetDialogFragment() {
         }
     }
 
+    private fun navigationComments(podcastId: Int) {
+        findNavController().navigate(
+            PodcastDetailFragmentDirections.actionFragmentPodcastDetailToCommentListFragment(
+                podcastId
+            )
+        )
+    }
+
     override fun onDestroyView() {
         super.onDestroyView()
+        binding.youtubePlayerView.release()
         _binding = null
     }
 }

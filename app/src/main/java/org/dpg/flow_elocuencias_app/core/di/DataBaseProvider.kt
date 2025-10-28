@@ -8,7 +8,7 @@ object DataBaseProvider {
     fun provideDB(context: Context): ElocuenciasDataBase {
         return Room.databaseBuilder(
             context,
-            ElocuenciasDataBase::class.java, "db-Sneakers-I"
+            ElocuenciasDataBase::class.java, "db-I"
         )
             .build()
     }

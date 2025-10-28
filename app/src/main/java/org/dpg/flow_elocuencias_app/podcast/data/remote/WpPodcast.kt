@@ -40,7 +40,9 @@ data class AcfPodcast(
     @SerializedName("media_id") val mediaId: String?,
     @SerializedName("thumbail_id") val thumbnailId: String?,
     val propietario: JsonElement,
-    val fecha: String?
+    val fecha: String?,
+    @SerializedName("video_del_podcast") val videoUrl: String?
+
 )
 
 data class FeaturedMedia(@SerializedName("source_url") val sourceUrl: String)

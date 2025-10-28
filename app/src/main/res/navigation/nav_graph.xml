@@ -70,6 +70,9 @@
         <argument
             android:name="podcastId"
             app:argType="integer" />
+        <action
+            android:id="@+id/action_fragmentPodcastDetail_to_commentListFragment"
+            app:destination="@id/commentListFragment" />
     </dialog>
     <fragment
         android:id="@+id/loginFragment"
@@ -114,5 +117,14 @@
             android:id="@+id/action_miniPlayerFragment_to_fragmentPodcastDetail"
             app:destination="@id/fragmentPodcastDetail" />
     </fragment>
+    <dialog
+        android:id="@+id/commentListFragment"
+        tools:layout="@layout/fragment_comments_list"
+        android:name="org.dpg.flow_elocuencias_app.feature.comment.presentation.CommentListFragment"
+        android:label="CommentListFragment">
+        <argument
+            android:name="podcastId"
+            app:argType="integer" />
+    </dialog>
 
 </navigation>
