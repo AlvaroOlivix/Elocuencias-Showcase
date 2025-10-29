@@ -125,6 +125,18 @@
         <argument
             android:name="podcastId"
             app:argType="integer" />
+        <action
+            android:id="@+id/action_commentListFragment_to_notAllowedActionFragment"
+            app:destination="@id/notAllowedActionFragment"/>
+    </dialog>
+    <dialog
+        android:id="@+id/notAllowedActionFragment"
+        tools:layout="@layout/fragment_action_not_allowed"
+        android:name="org.dpg.flow_elocuencias_app.feature.comment.presentation.NotAllowedActionFragment"
+        android:label="NotAllowedActionFragment">
+        <action
+            android:id="@+id/action_notAllowedActionFragment_to_Start"
+            app:destination="@id/startFragment"/>
     </dialog>
 
 </navigation>
