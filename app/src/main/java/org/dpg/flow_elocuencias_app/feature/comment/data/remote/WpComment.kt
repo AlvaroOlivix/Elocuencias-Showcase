@@ -4,7 +4,7 @@ import com.google.gson.annotations.SerializedName
 
 data class WpComment(
     val id: Int,
-    val podcastId: Int,
+    val post: Int,
     @SerializedName("author_name")
     val authorName: String,
     val content: Rendered,

@@ -94,6 +94,8 @@ class PodcastDetailFragment : BottomSheetDialogFragment() {
         viewModel.uiState.observe(viewLifecycleOwner) { state ->
             val podcast = state.podcast ?: return@observe
             bindInfo(podcast)
+            binding.commentsNmb.text = state.commentCount.toString()
+
             if (globalViewModel.uiState.value.currentPodcast?.id != podcast.id) {
                 globalViewModel.prepareUIForPodcast()
             }
@@ -180,7 +182,6 @@ class PodcastDetailFragment : BottomSheetDialogFragment() {
             } else {
                 binding.cardYoutube.visibility = View.GONE
             }
-
         }
     }
 

@@ -2,6 +2,7 @@ package org.dpg.flow_elocuencias_app.feature.comment.presentation
 
 import android.content.res.Resources
 import android.os.Bundle
+import android.util.Log
 import android.view.LayoutInflater
 import android.view.View
 import android.view.ViewGroup
@@ -25,7 +26,7 @@ class CommentListFragment : BottomSheetDialogFragment() {
     private val binding get() = _binding!!
 
     private val viewModel: CommentListViewModel by viewModel()
-    private lateinit var adapter: CommentAdapter
+    private lateinit var adapterC: CommentAdapter
     private val args: CommentListFragmentArgs by navArgs()
 
     override fun onStart() {
@@ -51,7 +52,7 @@ class CommentListFragment : BottomSheetDialogFragment() {
 
     override fun onViewCreated(view: View, savedInstanceState: Bundle?) {
         super.onViewCreated(view, savedInstanceState)
-        adapter = CommentAdapter()
+        adapterC = CommentAdapter()
         setUpObserver()
         setUpRecycler()
 
@@ -108,7 +109,9 @@ class CommentListFragment : BottomSheetDialogFragment() {
             if (state.isLoading) {
                 // mostrar loading
             } else {
-                adapter.submitList(state.comments)
+                Log.d("CommentsObserver", "comments: ${state.comments}")
+
+                adapterC.submitList(state.comments.toList())
             }
         }
         viewModel.uiState.observe(viewLifecycleOwner, observer)
@@ -116,7 +119,7 @@ class CommentListFragment : BottomSheetDialogFragment() {
 
     private fun setUpRecycler() {
         binding.recyclerComments.apply {
-            adapter = adapter
+            adapter = adapterC
             layoutManager = LinearLayoutManager(requireContext())
         }
     }
