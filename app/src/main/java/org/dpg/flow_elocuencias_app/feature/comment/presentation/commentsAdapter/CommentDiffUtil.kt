@@ -3,18 +3,19 @@ package org.dpg.flow_elocuencias_app.feature.comment.presentation.commentsAdapte
 import androidx.recyclerview.widget.DiffUtil
 import org.dpg.flow_elocuencias_app.feature.comment.domain.Comment
 
-class CommentDiffUtil: DiffUtil.ItemCallback<Comment>() {
+
+class CommentDiffUtil : DiffUtil.ItemCallback<Comment>() {
     override fun areItemsTheSame(
         oldItem: Comment,
         newItem: Comment
     ): Boolean {
-        TODO("Not yet implemented")
+        return oldItem.id == newItem.id
     }
 
     override fun areContentsTheSame(
         oldItem: Comment,
         newItem: Comment
     ): Boolean {
-        TODO("Not yet implemented")
+        return oldItem == newItem
     }
 }
