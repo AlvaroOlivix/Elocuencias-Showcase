@@ -168,20 +168,29 @@ class PodcastDetailFragment : BottomSheetDialogFragment() {
                 binding.cardYoutube.visibility = View.VISIBLE
                 binding.cardYoutube.setOnClickListener {
                     val podcastUrl = podcast.mediaUrl
-                    val isVideoVisible = binding.youtubePlayerView.isVisible
-                    if (isVideoVisible) {
+
+                    if (binding.youtubePlayerView.isVisible) {
                         // Cambiar a audio
                         hideYoutubeVideo()
                         globalViewModel.toggleVideo(podcast)
+
+                        // Cambiar icono y texto
+                        binding.videoYoutube.setIconResource(R.drawable.ic_play_o) // icono de audio
+                        binding.change.text = "Cambiar a video"
                     } else {
                         // Cambiar a video
                         showYoutubeVideo(podcastUrl)
                         globalViewModel.toggleVideo(podcast)
+
+                        // Cambiar icono y texto
+                        binding.videoYoutube.setIconResource(R.drawable.ic_music) // icono de video
+                        binding.change.text = "Cambiar a audio"
                     }
                 }
             } else {
                 binding.cardYoutube.visibility = View.GONE
             }
+
         }
     }
 

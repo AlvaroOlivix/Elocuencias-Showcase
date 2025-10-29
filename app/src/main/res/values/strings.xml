@@ -24,5 +24,7 @@
     <string name="search">Search Podcast…</string>
     <string name="download">Descarga</string>
     <string name="share">Compartir</string>
+    <string name="change_audio">Cambiar a audio</string>
+    <string name="change_video">Cambiar a video</string>
 
 </resources>
