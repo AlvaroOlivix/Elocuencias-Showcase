@@ -37,7 +37,7 @@
             android:layout_height="wrap_content"
             android:layout_gravity="center"
             android:layout_marginTop="@dimen/spacing_xl"
-            android:text="PUBLICIDAD"
+            android:text="@string/publi"
             android:textColor="@color/cardview_light_background"
             android:textSize="@dimen/text_xxl" />
     </LinearLayout>

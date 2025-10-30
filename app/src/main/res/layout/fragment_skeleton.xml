@@ -1,0 +1,64 @@
+<?xml version="1.0" encoding="utf-8"?>
+<com.faltenreich.skeletonlayout.SkeletonLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    android:id="@+id/skeletonLayout"
+    android:layout_width="match_parent"
+    android:layout_height="wrap_content"
+    android:padding="@dimen/spacing_xl">
+
+    <LinearLayout
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:orientation="vertical">
+
+        <View
+            android:layout_width="match_parent"
+            android:layout_height="275dp"
+            android:layout_marginTop="56dp" />
+
+        <View
+            android:layout_width="160dp"
+            android:layout_height="@dimen/image_small"
+            android:layout_marginTop="@dimen/spacing_xxl" />
+
+        <View
+            android:layout_width="280dp"
+            android:layout_height="@dimen/image_small"
+            android:layout_marginBottom="@dimen/spacing_xl"
+            android:layout_marginTop="@dimen/spacing_xl" />
+
+        <View
+            android:layout_width="match_parent"
+            android:layout_height="4dp"
+            android:layout_marginBottom="@dimen/spacing_l"
+            android:layout_marginTop="@dimen/spacing_xxl" />
+
+        <LinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="@dimen/image_l"
+            android:layout_marginTop="@dimen/spacing_xl"
+            android:gravity="center"
+            android:orientation="horizontal">
+
+            <View
+                android:layout_width="60dp"
+                android:layout_height="60dp"
+                android:layout_marginEnd="@dimen/spacing_l" />
+
+            <View
+                android:layout_width="@dimen/tool_bar_height"
+                android:layout_height="@dimen/tool_bar_height"
+                android:layout_marginEnd="@dimen/spacing_l" />
+
+            <View
+                android:layout_width="60dp"
+                android:layout_height="60dp" />
+        </LinearLayout>
+
+        <View
+            android:layout_width="match_parent"
+            android:layout_height="80dp"
+            android:layout_marginTop="@dimen/spacing_xl"
+          />
+
+    </LinearLayout>
+</com.faltenreich.skeletonlayout.SkeletonLayout>

@@ -39,7 +39,6 @@ class PodcastDetailFragment : BottomSheetDialogFragment() {
     private val args: PodcastDetailFragmentArgs by navArgs()
     private val viewModel: PodcastDetailViewModel by viewModel()
     private val globalViewModel: PodcastMiniPlayerViewModel by activityViewModel()
-
     private var currentDetailPodcast: Podcast? = null
     private var youTubePlayer: YouTubePlayer? = null
     private var localProgress = 0f
@@ -64,7 +63,6 @@ class PodcastDetailFragment : BottomSheetDialogFragment() {
         behavior.peekHeight = displayHeight
         behavior.state = BottomSheetBehavior.STATE_EXPANDED
         behavior.isDraggable = true
-
         val scrollView = view?.findViewById<NestedScrollView>(R.id.scrollView)
         scrollView?.setOnScrollChangeListener { _, _, scrollY, _, _ ->
 
@@ -76,7 +74,15 @@ class PodcastDetailFragment : BottomSheetDialogFragment() {
     override fun onViewCreated(view: View, savedInstanceState: Bundle?) {
         super.onViewCreated(view, savedInstanceState)
         setUpToolBar()
+        binding.skeleton.skeletonLayout.apply {
+            maskCornerRadius = 24f
+            showShimmer = true
+            shimmerDurationInMillis = 1000
+            showSkeleton()
+        }
+        binding.scrollView.isVisible = false
         setUpObserver()
+
         binding.apply {
             commentBtn.setOnClickListener {
                 navigationComments(args.podcastId)
@@ -84,22 +90,43 @@ class PodcastDetailFragment : BottomSheetDialogFragment() {
             commentsInput.setOnClickListener {
                 navigationComments(args.podcastId)
             }
-        }
 
+
+        }
         viewModel.getPodcast(args.podcastId)
     }
 
     private fun setUpObserver() {
         // Observador del detalle
         viewModel.uiState.observe(viewLifecycleOwner) { state ->
-            val podcast = state.podcast ?: return@observe
-            bindInfo(podcast)
-            binding.commentsNmb.text = state.commentCount.toString()
+            when {
+                state.isLoading -> {
+                    // Skeleton visible
+                    binding.skeleton.skeletonLayout.showSkeleton()
+                    binding.scrollView.isVisible = false
+                }
 
-            if (globalViewModel.uiState.value.currentPodcast?.id != podcast.id) {
-                globalViewModel.prepareUIForPodcast()
+                state.podcast != null -> {
+                    // Skeleton oculto, contenido real visible
+                    binding.skeleton.skeletonLayout.showOriginal()
+                    binding.scrollView.isVisible = true
+
+                    bindInfo(state.podcast)
+                    binding.commentsNmb.text = state.commentCount.toString()
+
+                    if (globalViewModel.uiState.value.currentPodcast?.id != state.podcast.id) {
+                        globalViewModel.prepareUIForPodcast()
+                    }
+                }
+
+                else -> {
+                    // Caso fallback
+                    binding.skeleton.skeletonLayout.showOriginal()
+                    binding.scrollView.isVisible = true
+                }
             }
         }
+
 
         // Observador del estado global del reproductor
         viewLifecycleOwner.lifecycleScope.launch {
@@ -165,30 +192,31 @@ class PodcastDetailFragment : BottomSheetDialogFragment() {
             progressBar()
 
             if (!podcast.mediaUrl.isNullOrEmpty()) {
-                binding.cardYoutube.visibility = View.VISIBLE
-                binding.cardYoutube.setOnClickListener {
+                cardYoutube.visibility = View.VISIBLE
+                cardYoutube.setOnClickListener {
                     val podcastUrl = podcast.mediaUrl
 
-                    if (binding.youtubePlayerView.isVisible) {
+                    if (youtubePlayerView.isVisible) {
                         // Cambiar a audio
                         hideYoutubeVideo()
                         globalViewModel.toggleVideo(podcast)
 
                         // Cambiar icono y texto
-                        binding.videoYoutube.setIconResource(R.drawable.ic_play_o) // icono de audio
-                        binding.change.text = "Cambiar a video"
+                        videoYoutube.setIconResource(R.drawable.ic_play_o) // icono de audio
+                        change.text = getString(R.string.change_video)
                     } else {
                         // Cambiar a video
                         showYoutubeVideo(podcastUrl)
                         globalViewModel.toggleVideo(podcast)
 
                         // Cambiar icono y texto
-                        binding.videoYoutube.setIconResource(R.drawable.ic_music) // icono de video
-                        binding.change.text = "Cambiar a audio"
+                        videoYoutube.setIconResource(R.drawable.ic_music) // icono de video
+                        change.text = getString(R.string.change_audio)
+
                     }
                 }
             } else {
-                binding.cardYoutube.visibility = View.GONE
+                cardYoutube.visibility = View.GONE
             }
 
         }

@@ -10,7 +10,7 @@
         android:layout_width="wrap_content"
         android:layout_height="wrap_content"
         android:layout_margin="@dimen/spacing_xl"
-        android:text="COMENTARIOS"
+        android:text="@string/comments"
         android:textStyle="bold"
         app:layout_constraintBottom_toTopOf="@id/divider"
         app:layout_constraintStart_toStartOf="parent"
@@ -22,7 +22,7 @@
         android:layout_width="wrap_content"
         android:layout_height="wrap_content"
         android:layout_marginEnd="@dimen/spacing_l"
-        android:contentDescription="TODO"
+        android:contentDescription="@string/comments"
         android:src="@drawable/ic_close"
         app:layout_constraintBottom_toBottomOf="@id/title_comment"
         app:layout_constraintEnd_toEndOf="parent"
@@ -67,8 +67,8 @@
             android:layout_marginTop="@dimen/spacing_xl"
             android:layout_marginEnd="@dimen/spacing_m"
             android:layout_marginBottom="@dimen/spacing_xl"
-            app:cardCornerRadius="12dp"
-            app:cardElevation="6dp"
+            app:cardCornerRadius="@dimen/spacing_l"
+            app:cardElevation="@dimen/spacing_m"
             app:layout_constraintBottom_toBottomOf="parent"
             app:layout_constraintEnd_toStartOf="@id/send_button"
             app:layout_constraintStart_toStartOf="parent">
@@ -77,11 +77,13 @@
                 android:id="@+id/editTextComment"
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
+                android:autofillHints=""
                 android:background="@android:color/transparent"
-                android:hint="Escribe un comentario..."
+                android:hint="@string/write_comment"
+                android:inputType="text"
                 android:padding="12dp"
                 android:textColor="@android:color/black"
-                android:textSize="16sp" />
+                android:textSize="@dimen/text_l" />
 
         </androidx.cardview.widget.CardView>
 
@@ -90,7 +92,7 @@
             style="?attr/materialIconButtonStyle"
             android:layout_width="wrap_content"
             android:layout_height="wrap_content"
-            android:contentDescription="TODO"
+            android:contentDescription="@string/comments"
             android:src="@drawable/ic_send"
             app:layout_constraintBottom_toBottomOf="@id/cardEdit"
             app:layout_constraintEnd_toEndOf="parent"

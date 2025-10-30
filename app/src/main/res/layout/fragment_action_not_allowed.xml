@@ -2,20 +2,20 @@
 <androidx.cardview.widget.CardView xmlns:android="http://schemas.android.com/apk/res/android"
     xmlns:app="http://schemas.android.com/apk/res-auto"
     android:layout_width="match_parent"
-    android:layout_height="200dp"
-    app:cardCornerRadius="16dp">
+    android:layout_height="@dimen/image_xl"
+    app:cardCornerRadius="@dimen/spacing_xl">
 
     <androidx.constraintlayout.widget.ConstraintLayout
         android:layout_width="match_parent"
-        android:layout_height="200dp">
+        android:layout_height="@dimen/image_xl">
 
         <com.google.android.material.textview.MaterialTextView
             android:id="@+id/title"
             android:layout_width="wrap_content"
             android:layout_height="wrap_content"
             android:layout_margin="@dimen/spacing_xl"
-            android:text="¿Quieres iniciar sesión?"
-            android:textSize="22sp"
+            android:text="@string/log_In_ask"
+            android:textSize="@dimen/text_xxl"
             android:textStyle="bold"
             app:layout_constraintStart_toStartOf="parent"
             app:layout_constraintTop_toTopOf="parent" />
@@ -26,8 +26,8 @@
             android:layout_height="wrap_content"
             android:layout_gravity="center"
             android:layout_margin="@dimen/spacing_xl"
-            android:text="Tedrás que iniciar sesión o crearte una cuenta para usar esta funcionalidad "
-            android:textSize="14sp"
+            android:text="@string/subtititle_comments"
+            android:textSize="@dimen/text_m"
             app:layout_constraintTop_toBottomOf="@id/title" />
 
         <com.google.android.material.button.MaterialButton
@@ -37,7 +37,7 @@
             android:layout_height="wrap_content"
             android:layout_margin="@dimen/spacing_xl"
             android:checkable="true"
-            android:text="Vamos"
+            android:text="@string/lets_go"
             app:layout_constraintBottom_toBottomOf="parent"
             app:layout_constraintEnd_toEndOf="parent" />
 
@@ -48,7 +48,7 @@
             android:layout_height="wrap_content"
             android:layout_margin="@dimen/spacing_xl"
             android:checkable="true"
-            android:text="Cancelar"
+            android:text="@string/cancel"
             app:layout_constraintBottom_toBottomOf="parent"
             app:layout_constraintEnd_toStartOf="@id/btnRedirect"
             />

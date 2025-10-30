@@ -1,10 +1,13 @@
 <?xml version="1.0" encoding="utf-8"?>
 <androidx.coordinatorlayout.widget.CoordinatorLayout xmlns:android="http://schemas.android.com/apk/res/android"
     xmlns:app="http://schemas.android.com/apk/res-auto"
-    xmlns:tools="http://schemas.android.com/tools"
     android:id="@+id/coordinatorRoot"
     android:layout_width="match_parent"
     android:layout_height="wrap_content">
+
+    <include
+        android:id="@+id/skeleton"
+        layout="@layout/fragment_skeleton" />
 
     <androidx.core.widget.NestedScrollView
         android:id="@+id/scrollView"
@@ -85,7 +88,7 @@
                         android:layout_height="wrap_content"
                         android:layout_marginStart="@dimen/spacing_m"
                         android:layout_marginEnd="22dp"
-                        android:text="Cambiar a video"
+                        android:text="@string/change_video"
                         android:textColor="@color/md_theme_Background3"
                         app:layout_constraintBottom_toBottomOf="@id/video_panorama"
                         app:layout_constraintEnd_toEndOf="parent"
@@ -136,7 +139,7 @@
                     android:layout_width="wrap_content"
                     android:layout_height="wrap_content"
                     android:layout_marginEnd="@dimen/spacing_m"
-                    android:text="0"
+                    android:text="@string/_0"
                     app:layout_constraintEnd_toStartOf="@id/comment"
                     app:layout_constraintStart_toStartOf="@id/commentBtn"
                     app:layout_constraintTop_toBottomOf="@id/commentBtn" />
@@ -145,7 +148,7 @@
                     android:id="@+id/comment"
                     android:layout_width="wrap_content"
                     android:layout_height="wrap_content"
-                    android:text="Comentarios"
+                    android:text="@string/comments_lowcase"
                     app:layout_constraintEnd_toEndOf="@id/commentBtn"
                     app:layout_constraintStart_toEndOf="@id/comments_nmb"
                     app:layout_constraintTop_toBottomOf="@id/commentBtn" />
@@ -264,7 +267,7 @@
             <LinearLayout
                 android:id="@+id/publi"
                 android:layout_width="match_parent"
-                android:layout_height="80dp"
+                android:layout_height="@dimen/tool_bar_height"
                 android:layout_marginTop="@dimen/spacing_xl"
                 android:background="@color/primary"
                 android:orientation="horizontal"
@@ -274,7 +277,7 @@
                     android:layout_width="match_parent"
                     android:layout_height="match_parent"
                     android:gravity="center"
-                    android:text="PUBLICIDAD" />
+                    android:text="@string/publi" />
             </LinearLayout>
 
             <com.google.android.material.divider.MaterialDivider
@@ -290,7 +293,7 @@
                 android:layout_width="match_parent"
                 android:layout_height="match_parent"
                 android:layout_margin="@dimen/spacing_xl"
-                android:text="COMENTARIOS"
+                android:text="@string/comments"
                 app:layout_constraintStart_toStartOf="parent"
                 app:layout_constraintTop_toBottomOf="@id/divider" />
 
@@ -313,13 +316,12 @@
                     android:clickable="false"
                     android:cursorVisible="false"
                     android:focusable="false"
-                    android:hint="Escribe un comentario..."
+                    android:hint="@string/write_comment"
                     android:inputType="none" />
             </com.google.android.material.textfield.TextInputLayout>
 
         </androidx.constraintlayout.widget.ConstraintLayout>
     </androidx.core.widget.NestedScrollView>
-
 </androidx.coordinatorlayout.widget.CoordinatorLayout>
 
 
