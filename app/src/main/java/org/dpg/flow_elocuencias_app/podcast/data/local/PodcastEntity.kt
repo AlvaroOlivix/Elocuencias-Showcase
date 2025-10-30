@@ -20,5 +20,7 @@ data class PodcastEntity(
     @ColumnInfo(name = "imageUrl") val imageUrl: String?,
     @ColumnInfo(name = "propietarios") val propietarios: String,
     val categories: List<Category>,
-    val isRecommended: Boolean = false
-)
+    val isRecommended: Boolean = false,
+    @ColumnInfo(name = "mediaUrl")val mediaUrl: String? = null,
+
+    )

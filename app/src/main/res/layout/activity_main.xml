@@ -17,6 +17,18 @@
         app:layout_constraintTop_toTopOf="parent"
         app:navGraph="@navigation/nav_graph" />
 
+    <androidx.fragment.app.FragmentContainerView
+        android:id="@+id/mini_player_container"
+        android:name="org.dpg.flow_elocuencias_app.podcast.presentation.PodcastMiniPlayerFragment"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:visibility="gone"
+        android:background="@android:color/transparent"
+        app:layout_constraintBottom_toTopOf="@id/bottom_nav"
+        android:layout_marginBottom="@dimen/spacing_l"
+        app:layout_constraintStart_toStartOf="parent"
+        app:layout_constraintEnd_toEndOf="parent" />
+
     <com.google.android.material.bottomnavigation.BottomNavigationView
         android:id="@+id/bottom_nav"
         android:layout_width="0dp"

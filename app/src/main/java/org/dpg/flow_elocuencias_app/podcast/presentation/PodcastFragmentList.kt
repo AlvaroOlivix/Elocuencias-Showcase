@@ -1,6 +1,5 @@
 package org.dpg.flow_elocuencias_app.podcast.presentation
 
-import android.content.res.Configuration
 import android.os.Bundle
 import android.view.LayoutInflater
 import android.view.View
@@ -13,8 +12,8 @@ import androidx.recyclerview.widget.GridLayoutManager
 import androidx.recyclerview.widget.LinearLayoutManager
 import com.google.android.material.tabs.TabLayout
 import org.dpg.flow_elocuencias_app.R
-import org.dpg.flow_elocuencias_app.feature.category.presetation.CategoryAdapter
 import org.dpg.flow_elocuencias_app.databinding.PodcastFragmentBinding
+import org.dpg.flow_elocuencias_app.feature.category.presetation.CategoryAdapter
 import org.dpg.flow_elocuencias_app.podcast.domain.Podcast
 import org.dpg.flow_elocuencias_app.podcast.presentation.adapter.PodcastAdapter
 import org.koin.androidx.viewmodel.ext.android.viewModel
@@ -57,13 +56,9 @@ class PodcastFragmentList : Fragment() {
         setUpTopBar()
         setupTabs()
         setUpSearch()
-        updateLogo()
         viewModel.loadRecents()
     }
-    override fun onConfigurationChanged(newConfig: Configuration) {
-        super.onConfigurationChanged(newConfig)
-        updateLogo()
-    }
+
 
     private fun setUpRecycler() {
         binding.recyclerViewPodcast.apply {
@@ -158,13 +153,6 @@ class PodcastFragmentList : Fragment() {
     private fun navigateToSearchFragment() {
         findNavController().navigate(R.id.action_fragmentPodcastList_to_searchFragment)
 
-    }
-    private fun updateLogo() {
-        val nightModeFlags = resources.configuration.uiMode and Configuration.UI_MODE_NIGHT_MASK
-        val isDarkMode = nightModeFlags == Configuration.UI_MODE_NIGHT_YES
-        binding.topBar.mainToolbar.setLogo(
-            if(isDarkMode) R.drawable.logo_xl_lum_notint else R.drawable.logo_xl_dark_new_size
-        )
     }
 
     override fun onDestroyView() {

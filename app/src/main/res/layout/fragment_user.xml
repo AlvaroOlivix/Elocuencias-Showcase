@@ -16,7 +16,7 @@
         android:layout_width="match_parent"
         android:layout_height="wrap_content"
         android:layout_margin="@dimen/spacing_xl"
-        app:cardCornerRadius="16dp"
+        app:cardCornerRadius="@dimen/spacing_xl"
         app:cardElevation="2dp"
         app:layout_constraintStart_toStartOf="parent"
         app:layout_constraintTop_toBottomOf="@id/topBar">
@@ -25,13 +25,12 @@
             android:layout_width="match_parent"
             android:layout_height="wrap_content">
 
-
             <com.google.android.material.imageview.ShapeableImageView
                 android:id="@+id/image_profile"
-                android:layout_width="64dp"
-                android:layout_height="64dp"
+                android:layout_width="@dimen/tool_bar_small"
+                android:layout_height="@dimen/tool_bar_small"
                 android:layout_margin="@dimen/spacing_xl"
-                android:background="@color/design_dark_default_color_error"
+                android:background="@color/md_theme_error"
                 android:padding="@dimen/spacing_m"
                 android:scaleType="centerCrop"
                 android:src="@drawable/ic_person"
@@ -40,7 +39,6 @@
                 app:layout_constraintTop_toTopOf="parent"
                 app:shapeAppearanceOverlay="@style/ShapeAppearance.Material3.Corner.Full"
                 app:strokeWidth="3dp" />
-
 
             <LinearLayout
                 android:layout_width="wrap_content"
@@ -55,7 +53,6 @@
                     android:id="@+id/text_username"
                     android:layout_width="wrap_content"
                     android:layout_height="wrap_content"
-                    android:text="Invitado"
                     android:textAppearance="@style/TextAppearance.Material3.TitleMedium"
                     app:layout_constraintLeft_toRightOf="@id/image_profile" />
 
@@ -63,7 +60,6 @@
                     android:id="@+id/text_gmail"
                     android:layout_width="wrap_content"
                     android:layout_height="wrap_content"
-                    android:text="nuevogmail@gmail.com"
                     android:textAppearance="@style/TextAppearance.Material3.TitleMedium"
                     app:layout_constraintLeft_toRightOf="@id/image_profile" />
 
@@ -71,17 +67,16 @@
 
             <com.google.android.material.button.MaterialButton
                 android:id="@+id/btnEdit"
-                android:backgroundTint="@color/md_theme_outline"
                 style="?attr/materialIconButtonFilledStyle"
                 android:layout_width="wrap_content"
                 android:layout_height="wrap_content"
                 android:layout_margin="@dimen/spacing_l"
+                android:backgroundTint="@color/md_theme_outline"
                 app:icon="@drawable/ic_edit"
-                app:layout_constraintTop_toTopOf="parent"
+                app:layout_constraintBottom_toBottomOf="parent"
                 app:layout_constraintEnd_toEndOf="parent"
-                app:layout_constraintBottom_toBottomOf="parent"/>
+                app:layout_constraintTop_toTopOf="parent" />
         </androidx.constraintlayout.widget.ConstraintLayout>
-
 
     </com.google.android.material.card.MaterialCardView>
 
@@ -89,18 +84,17 @@
         android:layout_width="wrap_content"
         android:layout_height="wrap_content"
         android:layout_margin="@dimen/spacing_xl"
-        android:text="Mis Podcasts"
+        android:text="@string/podcasts_pro"
         app:layout_constraintEnd_toEndOf="parent"
         app:layout_constraintStart_toStartOf="parent"
         app:layout_constraintTop_toBottomOf="@id/profile_card" />
 
-    <!-- Opciones -->
     <com.google.android.material.card.MaterialCardView
         android:id="@+id/card_options"
         android:layout_width="0dp"
         android:layout_height="wrap_content"
         android:layout_margin="@dimen/spacing_xl"
-        app:cardCornerRadius="16dp"
+        app:cardCornerRadius="@dimen/spacing_xl"
         app:cardElevation="2dp"
         app:layout_constraintBottom_toTopOf="@id/text_version"
         app:layout_constraintEnd_toEndOf="parent"
@@ -118,35 +112,34 @@
                 style="@style/TextAppearance.Material3.BodyLarge"
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
-                android:padding="16dp"
-                android:text="Account" />
+                android:padding="@dimen/spacing_xl"
+                android:text="@string/account" />
 
             <TextView
                 android:id="@+id/btnHelp"
                 style="@style/TextAppearance.Material3.BodyLarge"
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
-                android:padding="16dp"
-                android:text="Help" />
+                android:padding="@dimen/spacing_xl"
+                android:text="@string/help" />
 
             <TextView
                 android:id="@+id/btnLogOut"
                 style="@style/TextAppearance.Material3.BodyLarge"
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
-                android:padding="16dp"
-                android:text="Log Out" />
+                android:padding="@dimen/spacing_xl"
+                android:text="@string/log_out" />
 
         </LinearLayout>
     </com.google.android.material.card.MaterialCardView>
 
-    <!-- Versión -->
     <TextView
         android:id="@+id/text_version"
         android:layout_width="wrap_content"
         android:layout_height="wrap_content"
         android:layout_margin="8dp"
-        android:text="v1.0.0"
+        android:text="@string/v1_0_0"
         android:textAppearance="@style/TextAppearance.Material3.BodySmall"
         app:layout_constraintBottom_toBottomOf="parent"
         app:layout_constraintEnd_toEndOf="parent" />

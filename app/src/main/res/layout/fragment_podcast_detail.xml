@@ -1,131 +1,327 @@
 <?xml version="1.0" encoding="utf-8"?>
-<androidx.constraintlayout.widget.ConstraintLayout xmlns:android="http://schemas.android.com/apk/res/android"
+<androidx.coordinatorlayout.widget.CoordinatorLayout xmlns:android="http://schemas.android.com/apk/res/android"
     xmlns:app="http://schemas.android.com/apk/res-auto"
+    android:id="@+id/coordinatorRoot"
     android:layout_width="match_parent"
-    android:layout_height="match_parent"
-    xmlns:tools="http://schemas.android.com/tools">
+    android:layout_height="wrap_content">
 
     <include
-        android:id="@+id/top_bar"
-        layout="@layout/top_app_bar"
-        android:layout_width="match_parent"
-        android:layout_height="wrap_content" />
+        android:id="@+id/skeleton"
+        layout="@layout/fragment_skeleton" />
 
-    <ScrollView
+    <androidx.core.widget.NestedScrollView
+        android:id="@+id/scrollView"
         android:layout_width="match_parent"
-        android:layout_height="wrap_content"
-        app:layout_constraintTop_toBottomOf="@id/top_bar">
+        android:layout_height="match_parent"
+        android:scrollbars="none">
 
-        <LinearLayout
+        <androidx.constraintlayout.widget.ConstraintLayout
+            android:id="@+id/bottomSheet"
             android:layout_width="match_parent"
-            android:layout_height="wrap_content"
-            android:orientation="vertical"
-            android:padding="16dp">
+            android:layout_height="wrap_content">
 
+            <include
+                android:id="@+id/toolbar"
+                layout="@layout/top_app_bar"
+                app:layout_constraintStart_toStartOf="parent"
+                app:layout_constraintTop_toTopOf="parent" />
 
-            <TextView
-                android:id="@+id/tvId"
+            <FrameLayout
+                android:id="@+id/videoContainer"
                 android:layout_width="match_parent"
-                android:layout_height="wrap_content"/>
-            <!-- Título -->
+                android:layout_height="@dimen/image_xxl"
+                app:layout_constraintTop_toBottomOf="@id/toolbar">
+
+                <ImageView
+                    android:id="@+id/ivImage"
+                    android:layout_width="match_parent"
+                    android:layout_height="match_parent"
+                    android:contentDescription="@string/logo"
+                    android:scaleType="centerCrop"
+                    android:src="@drawable/preload" />
+
+                <com.pierfrancescosoffritti.androidyoutubeplayer.core.player.views.YouTubePlayerView
+                    android:id="@+id/youtubePlayerView"
+                    android:layout_width="match_parent"
+                    android:layout_height="match_parent"
+                    android:visibility="gone"
+                    app:enableAutomaticInitialization="false" />
+            </FrameLayout>
+
+            <com.google.android.material.card.MaterialCardView
+                android:id="@+id/cardYoutube"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:layout_margin="@dimen/spacing_xl"
+                android:layout_marginBottom="@dimen/spacing_xl"
+                android:clickable="true"
+                android:focusable="true"
+                android:visibility="visible"
+                app:cardBackgroundColor="#C0000000"
+                app:cardCornerRadius="40dp"
+                app:layout_constraintStart_toStartOf="parent"
+                app:layout_constraintTop_toBottomOf="@id/videoContainer"
+                app:strokeWidth="0dp">
+
+                <androidx.constraintlayout.widget.ConstraintLayout
+                    android:layout_width="match_parent"
+                    android:layout_height="match_parent">
+
+                    <com.google.android.material.button.MaterialButton
+                        android:id="@+id/video_panorama"
+                        style="?attr/materialIconButtonStyle"
+                        android:layout_width="32dp"
+                        android:layout_height="32dp"
+                        android:layout_marginStart="@dimen/spacing_xl"
+                        android:background="@android:color/transparent"
+                        android:contentDescription="@string/button"
+                        app:icon="@drawable/ic_panorama"
+                        app:iconGravity="textStart"
+                        app:iconSize="32dp"
+                        app:iconTint="@color/primary"
+                        app:layout_constraintStart_toStartOf="parent"
+                        app:layout_constraintTop_toTopOf="parent" />
+
+                    <com.google.android.material.textview.MaterialTextView
+                        android:id="@+id/change"
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:layout_marginStart="@dimen/spacing_m"
+                        android:layout_marginEnd="22dp"
+                        android:text="@string/change_video"
+                        android:textColor="@color/md_theme_Background3"
+                        app:layout_constraintBottom_toBottomOf="@id/video_panorama"
+                        app:layout_constraintEnd_toEndOf="parent"
+                        app:layout_constraintStart_toEndOf="@id/video_panorama"
+                        app:layout_constraintTop_toTopOf="@id/video_panorama" />
+
+                    <com.google.android.material.button.MaterialButton
+                        android:id="@+id/video_youtube"
+                        style="?attr/materialIconButtonStyle"
+                        android:layout_width="20dp"
+                        android:layout_height="20dp"
+                        android:background="@android:color/transparent"
+                        android:contentDescription="@string/button"
+                        app:icon="@drawable/ic_play_o"
+                        app:iconGravity="textStart"
+                        app:iconSize="20dp"
+                        app:iconTint="@color/primary"
+                        app:layout_constraintBottom_toBottomOf="@id/video_panorama"
+                        app:layout_constraintEnd_toEndOf="@id/video_panorama"
+                        app:layout_constraintStart_toStartOf="@id/video_panorama"
+                        app:layout_constraintTop_toTopOf="@id/video_panorama" />
+                </androidx.constraintlayout.widget.ConstraintLayout>
+
+            </com.google.android.material.card.MaterialCardView>
+
+            <androidx.constraintlayout.widget.ConstraintLayout
+                android:id="@+id/commentConstraint"
+                android:layout_width="120dp"
+                android:layout_height="80dp"
+                android:layout_margin="@dimen/spacing_xl"
+                app:layout_constraintEnd_toEndOf="parent"
+                app:layout_constraintTop_toBottomOf="@id/videoContainer">
+
+                <com.google.android.material.button.MaterialButton
+                    android:id="@+id/commentBtn"
+                    style="?attr/materialIconButtonStyle"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:contentDescription="@string/button"
+                    app:icon="@drawable/ic_chat"
+                    app:iconSize="@dimen/image_small"
+                    app:layout_constraintEnd_toEndOf="parent"
+                    app:layout_constraintStart_toStartOf="parent"
+                    app:layout_constraintTop_toTopOf="parent" />
+
+                <com.google.android.material.textview.MaterialTextView
+                    android:id="@+id/comments_nmb"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:layout_marginEnd="@dimen/spacing_m"
+                    android:text="@string/_0"
+                    app:layout_constraintEnd_toStartOf="@id/comment"
+                    app:layout_constraintStart_toStartOf="@id/commentBtn"
+                    app:layout_constraintTop_toBottomOf="@id/commentBtn" />
+
+                <com.google.android.material.textview.MaterialTextView
+                    android:id="@+id/comment"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:text="@string/comments_lowcase"
+                    app:layout_constraintEnd_toEndOf="@id/commentBtn"
+                    app:layout_constraintStart_toEndOf="@id/comments_nmb"
+                    app:layout_constraintTop_toBottomOf="@id/commentBtn" />
+
+            </androidx.constraintlayout.widget.ConstraintLayout>
+
+
             <TextView
                 android:id="@+id/tvTitle"
-                android:layout_width="match_parent"
+                android:layout_width="0dp"
                 android:layout_height="wrap_content"
-                android:paddingBottom="8dp"
-                tools:text="Título del Podcast"
-                android:textColor="#000000"
-                android:textSize="22sp"
-                android:textStyle="bold" />
-
-            <!-- Autor -->
-            <TextView
-                android:id="@+id/tvAuthor"
-                android:layout_width="match_parent"
-                android:layout_height="wrap_content"
-                android:paddingBottom="4dp"
-                tools:text="Autor: "
-                android:textColor="#555555"
-                android:textSize="16sp" />
+                android:layout_margin="@dimen/spacing_xl"
+                android:text="@string/fragment_1_podcast"
+                android:textSize="@dimen/text_xxl"
+                android:textStyle="bold"
+                app:layout_constraintEnd_toStartOf="@id/commentConstraint"
+                app:layout_constraintStart_toStartOf="parent"
+                app:layout_constraintTop_toBottomOf="@id/cardYoutube" />
 
             <TextView
-                android:id="@+id/tvCoAuthors"
-                android:textSize="14sp"
-                tools:text="Coautores: Autor1, Autor2"
+                android:id="@+id/tvAutor"
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
-                android:layout_marginTop="4dp" />
+                android:layout_margin="@dimen/spacing_xl"
+                android:text="@string/autor"
+                app:layout_constraintTop_toBottomOf="@id/tvTitle" />
 
-            <!-- Fecha de publicación -->
+            <SeekBar
+                android:id="@+id/progress_bar"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="@dimen/spacing_xl"
+                app:layout_constraintTop_toBottomOf="@id/tvAutor" />
+
             <TextView
-                android:id="@+id/tvPublishDate"
-                android:layout_width="match_parent"
+                android:id="@+id/tvCurrentTime"
+                android:layout_width="wrap_content"
                 android:layout_height="wrap_content"
-                android:paddingBottom="4dp"
-                tools:text="Publicado: 2025-07-18"
-                android:textColor="#777777"
-                android:textSize="14sp" />
+                android:layout_marginStart="@dimen/spacing_xl"
+                android:text="@string/_0_00"
+                android:textSize="@dimen/text_s"
+                app:layout_constraintStart_toStartOf="@id/progress_bar"
+                app:layout_constraintTop_toBottomOf="@id/progress_bar" />
 
-            <!-- Fecha de modificación -->
             <TextView
-                android:id="@+id/tvModifiedDate"
+                android:id="@+id/tvTotalTime"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:layout_marginEnd="@dimen/spacing_xl"
+                android:text="@string/_0_00"
+                android:textSize="@dimen/text_s"
+                app:layout_constraintEnd_toEndOf="@id/progress_bar"
+                app:layout_constraintTop_toBottomOf="@id/progress_bar" />
+
+            <com.google.android.material.button.MaterialButtonGroup
+                android:id="@+id/buttonGroup"
+                style="@style/Widget.Material3.MaterialButtonGroup.Connected"
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
-                android:paddingBottom="12dp"
-                tools:text="Modificado: 2025-07-19"
-                android:textColor="#777777"
-                android:textSize="14sp" />
+                android:layout_margin="@dimen/spacing_xl"
+                android:gravity="center"
+                app:layout_constraintTop_toBottomOf="@id/progress_bar">
 
-            <!-- Imagen del Podcast -->
-            <ImageView
-                android:id="@+id/ivImage"
-                android:layout_width="match_parent"
-                android:layout_height="200dp"
-                android:layout_marginBottom="12dp"
-                android:contentDescription="Imagen del podcast"
-                android:scaleType="fitCenter"
-                android:src="@drawable/logo_elc" />
+                <com.google.android.material.button.MaterialButton
+                    android:id="@+id/replay"
+                    style="?attr/materialButtonElevatedStyle"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    app:icon="@drawable/ic_replay"
+                    app:iconGravity="textStart"
+                    app:iconSize="@dimen/image_medium" />
 
-            <!-- Excerpt (resumen) -->
-            <TextView
-                android:id="@+id/tvExcerpt"
-                android:layout_width="match_parent"
-                android:layout_height="wrap_content"
-                android:paddingBottom="8dp"
-                tools:text="Resumen del podcast"
-                android:textColor="#333333"
-                android:textSize="16sp" />
+                <com.google.android.material.button.MaterialButton
+                    android:id="@+id/playPause"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:backgroundTint="@android:color/transparent"
+                    android:foreground="@null"
+                    app:icon="@drawable/ic_play"
+                    app:iconGravity="textStart"
+                    app:iconSize="@dimen/tool_bar_height" />
 
-            <!-- Descripción (contenido completo) -->
+                <com.google.android.material.button.MaterialButton
+                    android:id="@+id/forward"
+                    style="?attr/materialButtonElevatedStyle"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    app:icon="@drawable/ic_forward"
+                    app:iconGravity="textStart"
+                    app:iconSize="@dimen/image_medium" />
+
+            </com.google.android.material.button.MaterialButtonGroup>
+
             <TextView
                 android:id="@+id/tvDescription"
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
-                android:paddingBottom="12dp"
-                tools:text="Descripción completa del podcast"
-                android:textColor="#333333"
-                android:textSize="16sp" />
+                android:layout_margin="@dimen/spacing_xl"
+                android:ellipsize="end"
+                android:maxLines="4"
+                android:text="@string/descripcion"
+                app:layout_constraintTop_toBottomOf="@id/buttonGroup" />
 
-            <!-- Botón de reproducción de audio -->
-            <TextView
-                android:id="@+id/tvAudioUrl"
-                android:layout_width="match_parent"
-                android:layout_height="wrap_content"
-                android:text="Audio URL"
-                android:textColor="@android:color/holo_blue_dark"
-                android:textStyle="bold"
-                android:autoLink="web"
-                android:padding="8dp" />
-
-            <Button
-                android:id="@+id/btnPlayAudio"
+            <com.google.android.material.textview.MaterialTextView
+                android:id="@+id/more"
                 android:layout_width="wrap_content"
                 android:layout_height="wrap_content"
-                android:enabled="true"
-                tools:text="Reproducir Audio" />
+                android:text="@string/ver_m_s"
+                android:textColor="@color/md_theme_error"
+                android:textStyle="bold"
+                android:visibility="gone"
+                app:layout_constraintEnd_toEndOf="@id/tvDescription"
+                app:layout_constraintTop_toBottomOf="@id/tvDescription"
+                app:materialSizeOverlay="@style/SizeOverlay.Material3Expressive.Button.Xsmall" />
 
-        </LinearLayout>
-    </ScrollView>
+            <LinearLayout
+                android:id="@+id/publi"
+                android:layout_width="match_parent"
+                android:layout_height="@dimen/tool_bar_height"
+                android:layout_marginTop="@dimen/spacing_xl"
+                android:background="@color/primary"
+                android:orientation="horizontal"
+                app:layout_constraintTop_toBottomOf="@id/more">
 
-</androidx.constraintlayout.widget.ConstraintLayout>
+                <TextView
+                    android:layout_width="match_parent"
+                    android:layout_height="match_parent"
+                    android:gravity="center"
+                    android:text="@string/publi" />
+            </LinearLayout>
+
+            <com.google.android.material.divider.MaterialDivider
+                android:id="@+id/divider"
+                android:layout_width="match_parent"
+                android:layout_height="1dp"
+                android:layout_margin="@dimen/spacing_xl"
+                app:layout_constraintTop_toBottomOf="@id/publi" />
+
+
+            <com.google.android.material.textview.MaterialTextView
+                android:id="@+id/comments"
+                android:layout_width="match_parent"
+                android:layout_height="match_parent"
+                android:layout_margin="@dimen/spacing_xl"
+                android:text="@string/comments"
+                app:layout_constraintStart_toStartOf="parent"
+                app:layout_constraintTop_toBottomOf="@id/divider" />
+
+            <com.google.android.material.textfield.TextInputLayout
+                android:id="@+id/commentsInputLayout"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_margin="@dimen/spacing_xl"
+                android:clickable="true"
+                android:cursorVisible="false"
+                android:focusable="false"
+                app:endIconDrawable="@drawable/ic_chat"
+                app:endIconMode="custom"
+                app:layout_constraintTop_toBottomOf="@id/comments">
+
+                <com.google.android.material.textfield.TextInputEditText
+                    android:id="@+id/commentsInput"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:clickable="false"
+                    android:cursorVisible="false"
+                    android:focusable="false"
+                    android:hint="@string/write_comment"
+                    android:inputType="none" />
+            </com.google.android.material.textfield.TextInputLayout>
+
+        </androidx.constraintlayout.widget.ConstraintLayout>
+    </androidx.core.widget.NestedScrollView>
+</androidx.coordinatorlayout.widget.CoordinatorLayout>
+
 

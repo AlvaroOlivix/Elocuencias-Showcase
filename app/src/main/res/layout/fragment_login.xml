@@ -11,21 +11,20 @@
         android:layout_height="wrap_content"
         android:layout_margin="@dimen/spacing_l"
         android:backgroundTint="@color/md_theme_background"
-        android:contentDescription="TODO"
-        android:text="Atrás"
+        android:contentDescription="@string/atr_s"
+        android:text="@string/atr_s"
         android:textColor="@color/md_theme_primary"
         android:textStyle="bold"
-
         app:layout_constraintStart_toStartOf="parent"
         app:layout_constraintTop_toTopOf="parent" />
 
     <LinearLayout
         android:layout_width="match_parent"
         android:layout_height="wrap_content"
-        android:layout_marginTop="120dp"
+        android:layout_marginTop="@dimen/image_l"
         android:gravity="top"
         android:orientation="vertical"
-        android:padding="24dp"
+        android:padding="@dimen/spacing_xlmas"
         app:layout_constraintTop_toBottomOf="@id/backButton">
 
         <!-- EditText para usuario -->
@@ -33,16 +32,18 @@
             android:id="@+id/editTextUsername"
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
-            android:layout_marginBottom="24dp"
-            android:hint=" Usuario o Correo electrónico"
+            android:layout_marginBottom="@dimen/spacing_xlmas"
+            android:autofillHints=""
+            android:hint="@string/log_In_start"
             android:inputType="text" />
 
         <EditText
             android:id="@+id/editTextPassword"
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
-            android:layout_marginBottom="24dp"
-            android:hint=" Contraseña"
+            android:layout_marginBottom="@dimen/spacing_xlmas"
+            android:autofillHints=""
+            android:hint="@string/password"
             android:inputType="textPassword" />
 
         <!-- Botón para iniciar sesión -->
@@ -50,7 +51,7 @@
             android:id="@+id/buttonLogin"
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
-            android:text="Iniciar sesión" />
+            android:text="@string/log_in_write" />
 
 
     </LinearLayout>

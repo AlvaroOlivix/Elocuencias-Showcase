@@ -1,70 +1,327 @@
 package org.dpg.flow_elocuencias_app.podcast.presentation
 
+import android.content.res.Resources
 import android.os.Bundle
 import android.view.LayoutInflater
 import android.view.View
 import android.view.ViewGroup
-import androidx.fragment.app.Fragment
-import androidx.lifecycle.Observer
+import android.widget.FrameLayout
+import android.widget.SeekBar
+import android.widget.Toast
+import androidx.appcompat.content.res.AppCompatResources.getDrawable
+import androidx.core.content.ContextCompat
+import androidx.core.view.isVisible
+import androidx.core.widget.NestedScrollView
+import androidx.lifecycle.Lifecycle
+import androidx.lifecycle.lifecycleScope
+import androidx.lifecycle.repeatOnLifecycle
 import androidx.navigation.fragment.findNavController
 import androidx.navigation.fragment.navArgs
+import com.google.android.material.bottomsheet.BottomSheetBehavior
+import com.google.android.material.bottomsheet.BottomSheetDialogFragment
+import com.pierfrancescosoffritti.androidyoutubeplayer.core.player.YouTubePlayer
+import com.pierfrancescosoffritti.androidyoutubeplayer.core.player.listeners.AbstractYouTubePlayerListener
+import kotlinx.coroutines.launch
 import org.dpg.flow_elocuencias_app.R
+import org.dpg.flow_elocuencias_app.core.extension.extractYouTubeId
 import org.dpg.flow_elocuencias_app.core.extension.loadUrl
+import org.dpg.flow_elocuencias_app.core.extension.toTimeString
 import org.dpg.flow_elocuencias_app.databinding.FragmentPodcastDetailBinding
 import org.dpg.flow_elocuencias_app.podcast.domain.Podcast
+import org.koin.androidx.viewmodel.ext.android.activityViewModel
 import org.koin.androidx.viewmodel.ext.android.viewModel
 
 
-class PodcastDetailFragment : Fragment() {
+class PodcastDetailFragment : BottomSheetDialogFragment() {
 
     private var _binding: FragmentPodcastDetailBinding? = null
     private val binding get() = _binding!!
-    private val viewModel: PodcastDetailViewModel by viewModel()
     private val args: PodcastDetailFragmentArgs by navArgs()
-
+    private val viewModel: PodcastDetailViewModel by viewModel()
+    private val globalViewModel: PodcastMiniPlayerViewModel by activityViewModel()
+    private var currentDetailPodcast: Podcast? = null
+    private var youTubePlayer: YouTubePlayer? = null
+    private var localProgress = 0f
+    private var localDuration = 0
 
     override fun onCreateView(
-        inflater: LayoutInflater,
-        container: ViewGroup?,
-        savedInstanceState: Bundle?
-    ): View? {
+        inflater: LayoutInflater, container: ViewGroup?, savedInstanceState: Bundle?
+    ): View {
         _binding = FragmentPodcastDetailBinding.inflate(inflater, container, false)
         return binding.root
     }
 
+    override fun onStart() {
+        super.onStart()
+        val bottomSheet = dialog?.findViewById<FrameLayout>(
+            com.google.android.material.R.id.design_bottom_sheet
+        ) ?: return
+        val behavior = BottomSheetBehavior.from(bottomSheet)
+
+        val displayHeight = Resources.getSystem().displayMetrics.heightPixels
+        bottomSheet.layoutParams.height = displayHeight
+        behavior.peekHeight = displayHeight
+        behavior.state = BottomSheetBehavior.STATE_EXPANDED
+        behavior.isDraggable = true
+        val scrollView = view?.findViewById<NestedScrollView>(R.id.scrollView)
+        scrollView?.setOnScrollChangeListener { _, _, scrollY, _, _ ->
+
+            behavior.isDraggable = scrollY == 0
+        }
+    }
+
+
     override fun onViewCreated(view: View, savedInstanceState: Bundle?) {
         super.onViewCreated(view, savedInstanceState)
+        setUpToolBar()
+        binding.skeleton.skeletonLayout.apply {
+            maskCornerRadius = 24f
+            showShimmer = true
+            shimmerDurationInMillis = 1000
+            showSkeleton()
+        }
+        binding.scrollView.isVisible = false
         setUpObserver()
-        setUpTopBar()
+
+        binding.apply {
+            commentBtn.setOnClickListener {
+                navigationComments(args.podcastId)
+            }
+            commentsInput.setOnClickListener {
+                navigationComments(args.podcastId)
+            }
+
+
+        }
         viewModel.getPodcast(args.podcastId)
     }
 
-    fun setUpObserver() {
-        val observer = Observer<PodcastDetailViewModel.UiState> {
-            bindInfo(it.podcast)
-        }
-        viewModel.uiState.observe(viewLifecycleOwner, observer)
-    }
+    private fun setUpObserver() {
+        // Observador del detalle
+        viewModel.uiState.observe(viewLifecycleOwner) { state ->
+            when {
+                state.isLoading -> {
+                    // Skeleton visible
+                    binding.skeleton.skeletonLayout.showSkeleton()
+                    binding.scrollView.isVisible = false
+                }
 
+                state.podcast != null -> {
+                    // Skeleton oculto, contenido real visible
+                    binding.skeleton.skeletonLayout.showOriginal()
+                    binding.scrollView.isVisible = true
 
-    fun bindInfo(podcast: Podcast?) {
-        binding.apply {
-            tvId.text = podcast?.id.toString()
-            tvTitle.text = podcast?.title
-            tvAuthor.text = podcast?.authorName
-            tvDescription.text = podcast?.content
-            ivImage.loadUrl(podcast?.imageUrl)
-            tvAudioUrl.text = podcast?.audioUrl
-        }
-    }
+                    bindInfo(state.podcast)
+                    binding.commentsNmb.text = state.commentCount.toString()
 
-    fun setUpTopBar() {
-        binding.topBar.apply {
-            mainToolbar.title = "Podcast"
-            mainToolbar.setNavigationIcon(R.drawable.ic_arrow_back)
-            mainToolbar.setNavigationOnClickListener {
-                findNavController().navigateUp()
+                    if (globalViewModel.uiState.value.currentPodcast?.id != state.podcast.id) {
+                        globalViewModel.prepareUIForPodcast()
+                    }
+                }
+
+                else -> {
+                    // Caso fallback
+                    binding.skeleton.skeletonLayout.showOriginal()
+                    binding.scrollView.isVisible = true
+                }
             }
         }
+
+
+        // Observador del estado global del reproductor
+        viewLifecycleOwner.lifecycleScope.launch {
+            viewLifecycleOwner.repeatOnLifecycle(Lifecycle.State.STARTED) {
+                globalViewModel.uiState.collect { state ->
+                    val podcast = currentDetailPodcast ?: return@collect
+                    if (state.currentPodcast?.id == podcast.id || (state.showingVideo && state.videoUrl == podcast.mediaUrl)) {
+                        binding.apply {
+                            // Botón play/pause
+                            playPause.icon = ContextCompat.getDrawable(
+                                requireContext(),
+                                if (state.isPlaying) R.drawable.ic_pause_f else R.drawable.ic_play
+                            )
+                            // Progress bar
+                            progressBar.progress = (state.progress * 100).toInt()
+                            tvCurrentTime.text = state.currentPosition.toTimeString()
+                            tvTotalTime.text = state.duration.toTimeString()
+                            // Alternar imagen ↔ video
+                            if (state.showingVideo && state.videoUrl != null) {
+                                showYoutubeVideo(state.videoUrl)
+                            } else {
+                                hideYoutubeVideo()
+                            }
+                        }
+                    }
+                }
+            }
+        }
+    }
+
+    private fun bindInfo(podcast: Podcast?) {
+        podcast ?: return
+        currentDetailPodcast = podcast
+        localProgress = 0f
+        localDuration = podcast.imageUrl?.length ?: 0
+        updateProgressUI()
+
+        binding.apply {
+            tvTitle.text = podcast.title
+            tvDescription.text = podcast.content
+            tvAutor.text = podcast.authorName
+            ivImage.loadUrl(podcast.imageUrl)
+            tvDescription.post {
+                more.visibility = if (tvDescription.lineCount > 3) View.VISIBLE else View.GONE
+            }
+            var expanded = false
+            more.setOnClickListener {
+                expanded = !expanded
+                tvDescription.maxLines = if (expanded) Int.MAX_VALUE else 4
+                more.text = getString(if (expanded) R.string.ver_menos else R.string.ver_m_s)
+            }
+            playPause.setOnClickListener {
+                podcast.let {
+                    if (globalViewModel.uiState.value.currentPodcast?.id == it.id) {
+                        globalViewModel.togglePlayPause()
+                    } else {
+                        globalViewModel.playPodcast(it)
+                    }
+                }
+            }
+            replay.setOnClickListener { globalViewModel.skipBackward() }
+            forward.setOnClickListener { globalViewModel.skipForward() }
+            progressBar()
+
+            if (!podcast.mediaUrl.isNullOrEmpty()) {
+                cardYoutube.visibility = View.VISIBLE
+                cardYoutube.setOnClickListener {
+                    val podcastUrl = podcast.mediaUrl
+
+                    if (youtubePlayerView.isVisible) {
+                        // Cambiar a audio
+                        hideYoutubeVideo()
+                        globalViewModel.toggleVideo(podcast)
+
+                        // Cambiar icono y texto
+                        videoYoutube.setIconResource(R.drawable.ic_play_o) // icono de audio
+                        change.text = getString(R.string.change_video)
+                    } else {
+                        // Cambiar a video
+                        showYoutubeVideo(podcastUrl)
+                        globalViewModel.toggleVideo(podcast)
+
+                        // Cambiar icono y texto
+                        videoYoutube.setIconResource(R.drawable.ic_music) // icono de video
+                        change.text = getString(R.string.change_audio)
+
+                    }
+                }
+            } else {
+                cardYoutube.visibility = View.GONE
+            }
+
+        }
+    }
+
+    private fun progressBar() {
+        binding.progressBar.apply {
+            setOnSeekBarChangeListener(object : SeekBar.OnSeekBarChangeListener {
+                override fun onProgressChanged(
+                    seekBar: SeekBar?, progress: Int, fromUser: Boolean
+                ) {
+                    if (fromUser) {
+                        val newProgress = progress / 100f
+                        globalViewModel.seekTo(newProgress)
+                    }
+                }
+
+                override fun onStartTrackingTouch(seekBar: SeekBar?) {}
+                override fun onStopTrackingTouch(seekBar: SeekBar?) {}
+            })
+        }
+    }
+
+    private fun updateProgressUI() {
+        binding.apply {
+            progressBar.progress = (localProgress * 100).toInt()
+            tvCurrentTime.text = (localProgress * localDuration).toInt().toTimeString()
+            tvTotalTime.text = localDuration.toTimeString()
+        }
+    }
+
+
+    private fun showYoutubeVideo(videoUrl: String) {
+        val videoId = videoUrl.extractYouTubeId() ?: return
+        binding.youtubePlayerView.visibility = View.VISIBLE
+        binding.ivImage.visibility = View.GONE
+
+        if (youTubePlayer == null) {
+            binding.youtubePlayerView.enableAutomaticInitialization = false
+            binding.youtubePlayerView.initialize(object : AbstractYouTubePlayerListener() {
+                override fun onReady(youTubePlayer: YouTubePlayer) {
+                    this@PodcastDetailFragment.youTubePlayer = youTubePlayer
+                    this@PodcastDetailFragment.youTubePlayer?.cueVideo(videoId, 0f)
+                }
+            })
+        } else {
+            youTubePlayer?.cueVideo(videoId, 0f)
+        }
+    }
+
+    private fun hideYoutubeVideo() {
+        youTubePlayer?.pause()
+        binding.youtubePlayerView.visibility = View.GONE
+        binding.ivImage.visibility = View.VISIBLE
+    }
+
+
+    private fun setUpToolBar() {
+        binding.toolbar.mainToolbar.apply {
+            menu.clear()
+            inflateMenu(R.menu.menu_podcast_play)
+
+            setOnMenuItemClickListener { item ->
+                when (item.itemId) {
+                    R.id.action_dowwnload -> {
+                        Toast.makeText(requireContext(), "Descargando...", Toast.LENGTH_SHORT)
+                            .show()
+                        true
+                    }
+
+                    R.id.action_share -> {
+                        Toast.makeText(requireContext(), "Compartir con...", Toast.LENGTH_SHORT)
+                            .show()
+                        true
+                    }
+
+                    else -> false
+                }
+            }
+            navigationIcon = getDrawable(requireContext(), R.drawable.ic_arrow_down)
+            setNavigationOnClickListener {
+                val bottomSheet = dialog?.findViewById<FrameLayout>(
+                    com.google.android.material.R.id.design_bottom_sheet
+                )
+                bottomSheet?.let {
+                    val behavior = BottomSheetBehavior.from(it)
+                    behavior.state = BottomSheetBehavior.STATE_HIDDEN
+                }
+            }
+            title = ""
+            logo = null
+        }
+    }
+
+    private fun navigationComments(podcastId: Int) {
+        findNavController().navigate(
+            PodcastDetailFragmentDirections.actionFragmentPodcastDetailToCommentListFragment(
+                podcastId
+            )
+        )
+    }
+
+    override fun onDestroyView() {
+        super.onDestroyView()
+        binding.youtubePlayerView.release()
+        _binding = null
     }
 }
