@@ -8,6 +8,6 @@ interface PodcastRepository {
     suspend fun getRecentPodcasts(limit: Int = 30): List<Podcast>
     suspend fun getPodcastById(id: Int): Podcast
     suspend fun updateRecentPodcasts(limit: Int = 30)
-
     suspend fun getRecommendedPodcasts(): List<Podcast>
+    suspend fun searchPodcasts(query: String): List<Podcast>
 }

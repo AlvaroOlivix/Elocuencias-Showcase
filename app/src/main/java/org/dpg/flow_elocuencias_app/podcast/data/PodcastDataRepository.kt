@@ -122,4 +122,8 @@ class PodcastDataRepository(
         }
         return recommended
     }
+
+    override suspend fun searchPodcasts(query: String): List<Podcast> {
+        return localDataSource.searchPodcasts(query)
+    }
 }

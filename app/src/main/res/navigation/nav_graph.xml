@@ -97,9 +97,17 @@
     </fragment>
     <fragment
         android:id="@+id/searchFragment"
-        android:name="org.dpg.flow_elocuencias_app.feature.search.presentation.SearchFragment"
+        android:name="org.dpg.flow_elocuencias_app.podcast.presentation.ui.SearchFragment"
         android:label="SearchFragment"
-        tools:layout="@layout/search_fragment" />
+        tools:layout="@layout/fragment_search">
+        <action
+            android:id="@+id/action_searchFragment_to_fragmentPodcastDetail"
+            app:destination="@id/fragmentPodcastDetail" />
+        <argument
+            android:name="categoryName"
+            app:argType="string"
+            android:defaultValue="" />
+    </fragment>
     <fragment
         android:id="@+id/loadingFragment"
         android:name="org.dpg.flow_elocuencias_app.feature.user.presentation.LoadingFragment"
@@ -119,24 +127,24 @@
     </fragment>
     <dialog
         android:id="@+id/commentListFragment"
-        tools:layout="@layout/fragment_comments_list"
         android:name="org.dpg.flow_elocuencias_app.feature.comment.presentation.CommentListFragment"
-        android:label="CommentListFragment">
+        android:label="CommentListFragment"
+        tools:layout="@layout/fragment_comments_list">
         <argument
             android:name="podcastId"
             app:argType="integer" />
         <action
             android:id="@+id/action_commentListFragment_to_notAllowedActionFragment"
-            app:destination="@id/notAllowedActionFragment"/>
+            app:destination="@id/notAllowedActionFragment" />
     </dialog>
     <dialog
         android:id="@+id/notAllowedActionFragment"
-        tools:layout="@layout/fragment_action_not_allowed"
         android:name="org.dpg.flow_elocuencias_app.feature.comment.presentation.NotAllowedActionFragment"
-        android:label="NotAllowedActionFragment">
+        android:label="NotAllowedActionFragment"
+        tools:layout="@layout/fragment_action_not_allowed">
         <action
             android:id="@+id/action_notAllowedActionFragment_to_Start"
-            app:destination="@id/startFragment"/>
+            app:destination="@id/startFragment" />
     </dialog>
 
 </navigation>

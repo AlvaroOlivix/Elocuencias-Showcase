@@ -41,18 +41,19 @@ class CommentListViewModel(
         viewModelScope.launch(Dispatchers.IO) {
             try {
                 val createdComment = createCommentUseCase(newComment)
-                Log.d("CommentTest", "Comentario enviado: $createdComment")
                 val currentList = _uiState.value?.comments.orEmpty()
                 _uiState.postValue(
                     _uiState.value?.copy(
                         comments = listOf(createdComment) + currentList
                     ) ?: UiState(comments = listOf(createdComment))
                 )
+                getCommentList(newComment.podcastId)
             } catch (e: Exception) {
                 Log.e("CommentTest", "Error al enviar comentario", e)
             }
         }
     }
+
 
     data class UiState(
         val comments: List<Comment> = emptyList(),
