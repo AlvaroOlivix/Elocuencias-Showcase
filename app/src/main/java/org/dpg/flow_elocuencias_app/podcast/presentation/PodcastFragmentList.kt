@@ -28,9 +28,7 @@ class PodcastFragmentList : Fragment() {
     private var lastList: List<Podcast>? = null
 
     override fun onCreateView(
-        inflater: LayoutInflater,
-        container: ViewGroup?,
-        savedInstanceState: Bundle?
+        inflater: LayoutInflater, container: ViewGroup?, savedInstanceState: Bundle?
     ): View? {
         _binding = PodcastFragmentBinding.inflate(inflater, container, false)
         val view = binding.root
@@ -43,13 +41,8 @@ class PodcastFragmentList : Fragment() {
         podcastAdapter = PodcastAdapter { podcast ->
             navigateToPodcastDetail(podcast.id)
         }
-        categoriesAdapter = CategoryAdapter { category ->
-            Toast.makeText(
-                requireContext(),
-                "Categoría seleccionada: ${category.name}",
-                Toast.LENGTH_SHORT
-            ).show()
-            //filterPodcastsByCategory(category.id)
+        categoriesAdapter = CategoryAdapter {
+            navigateToSearchFiltered(it.name)
         }
         setUpObserver()
         setUpRecycler()
@@ -67,8 +60,7 @@ class PodcastFragmentList : Fragment() {
             adapter = podcastAdapter
         }
         binding.recyclerViewCats.apply {
-            layoutManager =
-                GridLayoutManager(requireContext(), 2)
+            layoutManager = GridLayoutManager(requireContext(), 2)
             adapter = categoriesAdapter
         }
     }
@@ -154,6 +146,15 @@ class PodcastFragmentList : Fragment() {
         findNavController().navigate(R.id.action_fragmentPodcastList_to_searchFragment)
 
     }
+
+    private fun navigateToSearchFiltered(categoryName: String) {
+        findNavController().navigate(
+            PodcastFragmentListDirections.actionFragmentPodcastListToSearchFragment(
+                categoryName
+            )
+        )
+    }
+
 
     override fun onDestroyView() {
         super.onDestroyView()

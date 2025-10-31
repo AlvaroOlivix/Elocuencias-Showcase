@@ -19,5 +19,12 @@ interface PodcastDao {
     suspend fun getRecommendedPodcasts(): List<PodcastEntity>
     @Query("UPDATE podcast_table SET isRecommended = 1 WHERE id IN (:ids)")
     suspend fun markAsRecommended(ids: List<Int>)
+    @Query("""SELECT * FROM podcast_table 
+        WHERE title LIKE '%' || :query || '%'
+        OR content LIKE '%' || :query || '%'
+        OR categories LIKE '%' || :query || '%'
+        ORDER BY date DESC
+    """)
+    suspend fun searchPodcasts(query: String): List<PodcastEntity>
 
 }

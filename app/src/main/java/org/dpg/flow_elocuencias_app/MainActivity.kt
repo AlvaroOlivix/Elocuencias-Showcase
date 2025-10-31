@@ -38,7 +38,8 @@ class MainActivity : AppCompatActivity() {
                 if (destination.id in setOf(
                         R.id.startFragment,
                         R.id.loginFragment,
-                        R.id.loadingFragment
+                        R.id.loadingFragment,
+                        R.id.searchFragment
                     )
                 ) {
                     View.GONE
