@@ -9,16 +9,24 @@ class DbPodcastDataSource(private val podcastDao: PodcastDao) {
     suspend fun getAll(): List<Podcast> {
         return podcastDao.getAllPodcasts().map { it.toDomain() }
     }
+
     suspend fun saveAll(podcasts: List<Podcast>) {
         podcastDao.insertAll(*podcasts.map { it.toEntity() }.toTypedArray())
     }
+
     suspend fun getPodcastById(id: Int): Podcast? {
         return podcastDao.getPodcastById(id)?.toDomain()
     }
+
     suspend fun getRecommendedPodcasts(): List<Podcast> {
         return podcastDao.getRecommendedPodcasts().map { it.toDomain() }
     }
-    suspend fun markAsRecommended(ids: List<Int>){
+
+    suspend fun markAsRecommended(ids: List<Int>) {
         podcastDao.markAsRecommended(ids)
+    }
+
+    suspend fun searchPodcasts(query: String): List<Podcast> {
+        return podcastDao.searchPodcasts(query).map { it.toDomain() }
     }
 }
