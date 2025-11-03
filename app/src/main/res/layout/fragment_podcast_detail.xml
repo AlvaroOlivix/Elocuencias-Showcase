@@ -264,24 +264,25 @@
                 app:layout_constraintTop_toBottomOf="@id/tvDescription"
                 app:materialSizeOverlay="@style/SizeOverlay.Material3Expressive.Button.Xsmall" />
 
-            <LinearLayout
+            <com.google.android.material.divider.MaterialDivider
+                android:id="@+id/divider1"
+                android:layout_width="match_parent"
+                android:layout_height="1dp"
+                android:layout_margin="@dimen/spacing_xl"
+                app:layout_constraintBottom_toTopOf="@id/publi"
+                app:layout_constraintTop_toBottomOf="@id/more" />
+
+            <com.google.android.gms.ads.AdView
                 android:id="@+id/publi"
                 android:layout_width="match_parent"
-                android:layout_height="@dimen/tool_bar_height"
-                android:layout_marginTop="@dimen/spacing_xl"
-                android:background="@color/primary"
-                android:orientation="horizontal"
-                app:layout_constraintTop_toBottomOf="@id/more">
-
-                <TextView
-                    android:layout_width="match_parent"
-                    android:layout_height="match_parent"
-                    android:gravity="center"
-                    android:text="@string/publi" />
-            </LinearLayout>
+                android:layout_height="wrap_content"
+                app:adSize="BANNER"
+                app:adUnitId="@string/admob_banner_id"
+                app:layout_constraintTop_toBottomOf="@id/divider1"
+                app:layout_constraintBottom_toTopOf="@id/divider2"/>
 
             <com.google.android.material.divider.MaterialDivider
-                android:id="@+id/divider"
+                android:id="@+id/divider2"
                 android:layout_width="match_parent"
                 android:layout_height="1dp"
                 android:layout_margin="@dimen/spacing_xl"
@@ -295,7 +296,7 @@
                 android:layout_margin="@dimen/spacing_xl"
                 android:text="@string/comments"
                 app:layout_constraintStart_toStartOf="parent"
-                app:layout_constraintTop_toBottomOf="@id/divider" />
+                app:layout_constraintTop_toBottomOf="@id/divider2" />
 
             <com.google.android.material.textfield.TextInputLayout
                 android:id="@+id/commentsInputLayout"

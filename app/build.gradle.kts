@@ -82,6 +82,7 @@ dependencies {
     implementation(libs.jsoup)
     implementation(libs.core)
 
+    implementation(libs.play.services.ads)
 
 
     //Tests

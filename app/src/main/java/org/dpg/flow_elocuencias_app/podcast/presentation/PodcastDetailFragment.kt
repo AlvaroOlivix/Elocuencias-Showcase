@@ -17,6 +17,7 @@ import androidx.lifecycle.lifecycleScope
 import androidx.lifecycle.repeatOnLifecycle
 import androidx.navigation.fragment.findNavController
 import androidx.navigation.fragment.navArgs
+import com.google.android.gms.ads.AdRequest
 import com.google.android.material.bottomsheet.BottomSheetBehavior
 import com.google.android.material.bottomsheet.BottomSheetDialogFragment
 import com.pierfrancescosoffritti.androidyoutubeplayer.core.player.YouTubePlayer
@@ -90,8 +91,8 @@ class PodcastDetailFragment : BottomSheetDialogFragment() {
             commentsInput.setOnClickListener {
                 navigationComments(args.podcastId)
             }
-
-
+            val adRequest = AdRequest.Builder().build()
+            publi.loadAd(adRequest)
         }
         viewModel.getPodcast(args.podcastId)
     }

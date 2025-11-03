@@ -10,6 +10,7 @@ import androidx.lifecycle.Observer
 import androidx.navigation.fragment.findNavController
 import androidx.recyclerview.widget.GridLayoutManager
 import androidx.recyclerview.widget.LinearLayoutManager
+import com.google.android.gms.ads.AdRequest
 import com.google.android.material.tabs.TabLayout
 import org.dpg.flow_elocuencias_app.R
 import org.dpg.flow_elocuencias_app.databinding.PodcastFragmentBinding
@@ -49,6 +50,10 @@ class PodcastFragmentList : Fragment() {
         setUpTopBar()
         setupTabs()
         setUpSearch()
+        binding.apply {
+            val adRequest = AdRequest.Builder().build()
+            publi1.loadAd(adRequest)
+        }
         viewModel.loadRecents()
     }
 
