@@ -11,9 +11,11 @@ fun Podcast.toEntity() = PodcastEntity(
     authorName = authorName,
     audioUrl = audioUrl,
     imageUrl = imageUrl,
-    propietarios = Gson().toJson(propietarios),
+    owner = Gson().toJson(owner),
     categories = categories,
-    mediaUrl = mediaUrl
+    mediaUrl = mediaUrl,
+    channelIdList = channelIdList
+
 )
 
 fun PodcastEntity.toDomain() = Podcast(
@@ -24,7 +26,8 @@ fun PodcastEntity.toDomain() = Podcast(
     authorName = authorName,
     audioUrl = audioUrl,
     imageUrl = imageUrl,
-    propietarios = Gson().fromJson(propietarios, Array<Int>::class.java).toList(),
+    owner = Gson().fromJson(owner, Array<Int>::class.java).toList(),
     categories = categories,
-    mediaUrl = mediaUrl
+    mediaUrl = mediaUrl,
+    channelIdList = channelIdList
 )

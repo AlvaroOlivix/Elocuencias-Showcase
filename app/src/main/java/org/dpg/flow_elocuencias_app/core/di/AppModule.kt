@@ -3,7 +3,7 @@ package org.dpg.flow_elocuencias_app.core.di
 import android.content.Context
 import org.dpg.flow_elocuencias_app.core.db.ElocuenciasDataBase
 import org.dpg.flow_elocuencias_app.feature.category.data.remote.CategoryApi
-import org.dpg.flow_elocuencias_app.channel.data.remote.WordPressApiChannel
+import org.dpg.flow_elocuencias_app.feature.channel.data.remote.WordPressApiChannel
 import org.dpg.flow_elocuencias_app.feature.comment.data.remote.WpCommentApi
 import org.dpg.flow_elocuencias_app.feature.user.data.UserLocalManage
 import org.dpg.flow_elocuencias_app.podcast.data.remote.WordPressApi

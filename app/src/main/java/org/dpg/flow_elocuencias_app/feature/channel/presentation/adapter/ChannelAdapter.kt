@@ -1,9 +1,9 @@
-package org.dpg.flow_elocuencias_app.channel.presentation.adapter
+package org.dpg.flow_elocuencias_app.feature.channel.presentation.adapter
 
 import android.view.LayoutInflater
 import android.view.ViewGroup
 import androidx.recyclerview.widget.ListAdapter
-import org.dpg.flow_elocuencias_app.channel.domain.Channel
+import org.dpg.flow_elocuencias_app.feature.channel.domain.Channel
 import org.dpg.flow_elocuencias_app.databinding.ItemChannelBinding
 
 class ChannelAdapter : ListAdapter<Channel, ChannelViewHolder>(ChannelDiffUtil()) {
@@ -20,6 +20,6 @@ class ChannelAdapter : ListAdapter<Channel, ChannelViewHolder>(ChannelDiffUtil()
         position: Int
     ) {
         val channel = getItem(position)
-        holder.bind(channel, channel.acf.logotipoCanalId)
+        holder.bind(channel, channel.logoId)
     }
 }

@@ -14,4 +14,16 @@ class Converters {
     @TypeConverter
     fun toCategoryList(data: String): List<Category> =
         gson.fromJson(data, Array<Category>::class.java).toList()
+
+    @TypeConverter
+    fun fromIntList(list: List<Int>?): String {
+        return list?.joinToString(",") ?: ""
+    }
+
+    @TypeConverter
+    fun toIntList(data: String?): List<Int> {
+        return data?.split(",")
+            ?.mapNotNull { it.toIntOrNull() }
+            ?: emptyList()
+    }
 }

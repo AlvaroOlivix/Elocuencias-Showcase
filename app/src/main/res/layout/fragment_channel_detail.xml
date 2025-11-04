@@ -1,0 +1,90 @@
+<?xml version="1.0" encoding="utf-8"?>
+<androidx.constraintlayout.widget.ConstraintLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    xmlns:tools="http://schemas.android.com/tools"
+    android:id="@+id/layoutChannelDetail"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:padding="16dp">
+
+    <!-- Logo del canal -->
+    <ImageView
+        android:id="@+id/imageChannelLogo"
+        android:layout_width="100dp"
+        android:layout_height="100dp"
+        android:layout_marginTop="16dp"
+        android:contentDescription=""
+        android:scaleType="centerCrop"
+        android:src="@drawable/ic_podcasts"
+        app:layout_constraintTop_toTopOf="parent"
+        app:layout_constraintStart_toStartOf="parent"
+        app:layout_constraintEnd_toStartOf="@+id/textChannelTitle"
+        app:layout_constraintBottom_toTopOf="@+id/divider" />
+
+    <!-- Nombre del canal -->
+    <TextView
+        android:id="@+id/textChannelTitle"
+        android:layout_width="0dp"
+        android:layout_height="wrap_content"
+        android:layout_marginStart="12dp"
+        android:text="Nombre del canal"
+        android:textSize="20sp"
+        android:textStyle="bold"
+        android:textColor="?attr/colorOnBackground"
+        app:layout_constraintTop_toTopOf="@id/imageChannelLogo"
+        app:layout_constraintStart_toEndOf="@id/imageChannelLogo"
+        app:layout_constraintEnd_toEndOf="parent"
+        tools:text="Canal Tech Talks" />
+
+    <!-- Enlace del canal -->
+    <TextView
+        android:id="@+id/textChannelLink"
+        android:layout_width="0dp"
+        android:layout_height="wrap_content"
+        android:textColor="?attr/colorPrimary"
+        android:textSize="14sp"
+        android:ellipsize="end"
+        android:maxLines="1"
+        app:layout_constraintTop_toBottomOf="@id/textChannelTitle"
+        app:layout_constraintStart_toStartOf="@id/textChannelTitle"
+        app:layout_constraintEnd_toEndOf="@id/textChannelTitle"
+        tools:text="https://canaltech.com" />
+
+    <!-- Separador -->
+    <View
+        android:id="@+id/divider"
+        android:layout_width="match_parent"
+        android:layout_height="1dp"
+        android:layout_marginTop="16dp"
+        android:background="?attr/colorOutline"
+        app:layout_constraintTop_toBottomOf="@id/imageChannelLogo"
+        app:layout_constraintStart_toStartOf="parent"
+        app:layout_constraintEnd_toEndOf="parent" />
+
+    <!-- Título de la lista -->
+    <TextView
+        android:id="@+id/textPodcastsLabel"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:text="Podcasts del canal"
+        android:textStyle="bold"
+        android:textSize="16sp"
+        android:layout_marginTop="12dp"
+        app:layout_constraintTop_toBottomOf="@id/divider"
+        app:layout_constraintStart_toStartOf="parent" />
+
+    <!-- RecyclerView de podcasts -->
+    <androidx.recyclerview.widget.RecyclerView
+        android:id="@+id/recyclerPodcasts"
+        android:layout_width="0dp"
+        android:layout_height="0dp"
+        android:layout_marginTop="8dp"
+        android:clipToPadding="false"
+        android:paddingBottom="16dp"
+        app:layout_constraintTop_toBottomOf="@id/textPodcastsLabel"
+        app:layout_constraintBottom_toBottomOf="parent"
+        app:layout_constraintStart_toStartOf="parent"
+        app:layout_constraintEnd_toEndOf="parent"
+        tools:listitem="@layout/item_podcast" />
+
+</androidx.constraintlayout.widget.ConstraintLayout>

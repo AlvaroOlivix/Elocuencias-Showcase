@@ -12,8 +12,9 @@ data class Podcast(
     val audioUrl: String?,
     val mediaUrl: String? = null,
     val imageUrl: String?,
-    val propietarios: List<Int>,
-    val categories: List<Category>
+    val owner: List<Int> = emptyList(),
+    val categories: List<Category> = emptyList(),
+    val channelIdList: List<Int> = emptyList()
 )
 
 

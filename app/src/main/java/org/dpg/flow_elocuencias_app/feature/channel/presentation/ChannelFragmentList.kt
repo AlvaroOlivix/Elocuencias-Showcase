@@ -1,4 +1,4 @@
-package org.dpg.flow_elocuencias_app.channel.presentation
+package org.dpg.flow_elocuencias_app.feature.channel.presentation
 
 import android.os.Bundle
 import android.util.Log
@@ -7,9 +7,10 @@ import android.view.View
 import android.view.ViewGroup
 import androidx.fragment.app.Fragment
 import androidx.lifecycle.Observer
+import androidx.navigation.fragment.navArgs
 import androidx.recyclerview.widget.GridLayoutManager
 import org.dpg.flow_elocuencias_app.R
-import org.dpg.flow_elocuencias_app.channel.presentation.adapter.ChannelAdapter
+import org.dpg.flow_elocuencias_app.feature.channel.presentation.adapter.ChannelAdapter
 import org.dpg.flow_elocuencias_app.databinding.ChannelsFragmentBinding
 import org.koin.androidx.viewmodel.ext.android.viewModel
 
@@ -17,8 +18,7 @@ class ChannelFragmentList() : Fragment() {
 
     private var _binding: ChannelsFragmentBinding? = null
     private val binding get() = _binding!!
-
-    private val viewModel: ChannelViewModelList by viewModel()
+    private val viewModel: ChannelListViewModel by viewModel()
     private lateinit var adapter: ChannelAdapter
 
     override fun onCreateView(
@@ -46,7 +46,7 @@ class ChannelFragmentList() : Fragment() {
     }
 
     fun setUpObserver() {
-        val observer = Observer<ChannelViewModelList.UiState> { uiState ->
+        val observer = Observer<ChannelListViewModel.UiState> { uiState ->
             uiState.channels.let { adapter.submitList(it) }
             Log.d("ChannelV", "Adapter submitted ${uiState.channels.size} channels")
         }

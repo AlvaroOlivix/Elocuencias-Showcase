@@ -17,11 +17,13 @@
             android:id="@+id/action_fragmentPodcastList_to_searchFragment"
             app:destination="@id/searchFragment" />
     </fragment>
+
     <fragment
         android:id="@+id/fragment2"
         android:name="org.dpg.flow_elocuencias_app.Fragment2"
         android:label="Fragment2"
         tools:layout="@layout/fragment_2" />
+
     <fragment
         android:id="@+id/fragmentProfile"
         android:name="org.dpg.flow_elocuencias_app.feature.user.presentation.UserFragment"
@@ -43,11 +45,13 @@
         android:name="org.dpg.flow_elocuencias_app.feature.user.presentation.UserAccountDetailFragment"
         android:label="UserAccountDetailFragment"
         tools:layout="@layout/fragment_user_account_detail" />
+
     <dialog
         android:id="@+id/userHelpFragment"
         android:name="org.dpg.flow_elocuencias_app.feature.user.presentation.UserHelpFragment"
         android:label="UserHelpFragment"
         tools:layout="@layout/fragment_user_help" />
+
     <dialog
         android:id="@+id/userLogOutFragment"
         android:name="org.dpg.flow_elocuencias_app.feature.user.presentation.UserLogOutFragment"
@@ -57,11 +61,27 @@
             android:id="@+id/action_logOutFragment_to_startFragment"
             app:destination="@id/startFragment" />
     </dialog>
+
     <fragment
         android:id="@+id/fragmentChannelList"
-        android:name="org.dpg.flow_elocuencias_app.channel.presentation.ChannelFragmentList"
+        android:name="org.dpg.flow_elocuencias_app.feature.channel.presentation.ChannelFragmentList"
         android:label="ChannelFragmentList"
-        tools:layout="@layout/channels_fragment" />
+        tools:layout="@layout/channels_fragment">
+        <action
+            android:id="@+id/action_fragmentChannelList_to_fragmentChannelDetail"
+            app:destination="@id/channelFragmentDetail" />
+    </fragment>
+
+    <fragment
+        android:id="@+id/channelFragmentDetail"
+        android:name="org.dpg.flow_elocuencias_app.feature.channel.presentation.ChannelDetailFragment"
+        android:label="ChannelFragmentDetail"
+        tools:layout="@layout/fragment_channel_detail">
+        <argument
+            android:name="channelId"
+            app:argType="integer" />
+    </fragment>
+
     <dialog
         android:id="@+id/fragmentPodcastDetail"
         android:name="org.dpg.flow_elocuencias_app.podcast.presentation.PodcastDetailFragment"
@@ -74,6 +94,7 @@
             android:id="@+id/action_fragmentPodcastDetail_to_commentListFragment"
             app:destination="@id/commentListFragment" />
     </dialog>
+
     <fragment
         android:id="@+id/loginFragment"
         android:name="org.dpg.flow_elocuencias_app.feature.user.presentation.LoginFragment"
@@ -83,6 +104,7 @@
             android:id="@+id/action_loginFragment_to_loadingFragment"
             app:destination="@id/loadingFragment" />
     </fragment>
+
     <fragment
         android:id="@+id/startFragment"
         android:name="org.dpg.flow_elocuencias_app.feature.user.presentation.StartFragment"
@@ -95,6 +117,7 @@
             android:id="@+id/action_startFragment_to_loginFragment"
             app:destination="@id/loginFragment" />
     </fragment>
+
     <fragment
         android:id="@+id/searchFragment"
         android:name="org.dpg.flow_elocuencias_app.podcast.presentation.ui.SearchFragment"
@@ -105,17 +128,20 @@
             app:destination="@id/fragmentPodcastDetail" />
         <argument
             android:name="categoryName"
-            app:argType="string"
-            android:defaultValue="" />
+            android:defaultValue=""
+            app:argType="string" />
     </fragment>
+
     <fragment
         android:id="@+id/loadingFragment"
         android:name="org.dpg.flow_elocuencias_app.feature.user.presentation.LoadingFragment"
-        android:label="LoadingFragment">
+        android:label="LoadingFragment"
+        tools:layout="@layout/fragment_loading">
         <action
             android:id="@+id/action_loadingFragment_to_podcastFragment"
             app:destination="@id/fragmentPodcastList" />
     </fragment>
+
     <fragment
         android:id="@+id/podcastMiniPlayerFragment"
         android:name="org.dpg.flow_elocuencias_app.podcast.presentation.PodcastMiniPlayerFragment"
@@ -125,6 +151,7 @@
             android:id="@+id/action_miniPlayerFragment_to_fragmentPodcastDetail"
             app:destination="@id/fragmentPodcastDetail" />
     </fragment>
+
     <dialog
         android:id="@+id/commentListFragment"
         android:name="org.dpg.flow_elocuencias_app.feature.comment.presentation.CommentListFragment"
@@ -137,6 +164,7 @@
             android:id="@+id/action_commentListFragment_to_notAllowedActionFragment"
             app:destination="@id/notAllowedActionFragment" />
     </dialog>
+
     <dialog
         android:id="@+id/notAllowedActionFragment"
         android:name="org.dpg.flow_elocuencias_app.feature.comment.presentation.NotAllowedActionFragment"
@@ -146,5 +174,4 @@
             android:id="@+id/action_notAllowedActionFragment_to_Start"
             app:destination="@id/startFragment" />
     </dialog>
-
 </navigation>

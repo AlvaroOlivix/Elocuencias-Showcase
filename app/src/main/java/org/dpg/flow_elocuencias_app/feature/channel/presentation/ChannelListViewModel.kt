@@ -1,4 +1,4 @@
-package org.dpg.flow_elocuencias_app.channel.presentation
+package org.dpg.flow_elocuencias_app.feature.channel.presentation
 
 import android.util.Log
 import androidx.lifecycle.LiveData
@@ -7,15 +7,13 @@ import androidx.lifecycle.ViewModel
 import androidx.lifecycle.viewModelScope
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.launch
-import org.dpg.flow_elocuencias_app.channel.data.ChannelDataRepository
-import org.dpg.flow_elocuencias_app.channel.data.remote.ChannelRemoteDataSource
-import org.dpg.flow_elocuencias_app.channel.domain.Channel
-import org.dpg.flow_elocuencias_app.channel.domain.GetChannelListUseCase
+import org.dpg.flow_elocuencias_app.feature.channel.domain.Channel
+import org.dpg.flow_elocuencias_app.feature.channel.domain.GetChannelListUseCase
 import org.koin.android.annotation.KoinViewModel
 
 
 @KoinViewModel
-class ChannelViewModelList( val getChannelListUseCase: GetChannelListUseCase): ViewModel() {
+class ChannelListViewModel(val getChannelListUseCase: GetChannelListUseCase): ViewModel() {
 
     private val _uiState = MutableLiveData(UiState())
     val uiState: LiveData<UiState> get() = _uiState
@@ -29,17 +27,15 @@ class ChannelViewModelList( val getChannelListUseCase: GetChannelListUseCase): V
 
                 val channels = getChannelListUseCase(pa) // List<Channel>
                 channels.forEach { channel ->
-                    Log.d("ChannelVM", "Channel ${channel.id} logotipo_canal: '${channel.acf.logotipoCanalId}'")
+                    Log.d("ChannelVM", "Channel ${channel.id} logotipo_canal: '${channel.logoId}'")
                 }
 
                 // Convertimos logotipo a Int? si es posible
                 val channelsProcessed = channels.map { channel ->
-                    val logoId = channel.acf.logotipoCanalId?.toIntOrNull()
+                    val logoId = channel.logoId
                     channel.copy(
-                        acf = channel.acf.copy(
-                            logotipoCanalId = logoId?.toString() // opcional: si quieres seguir usando String
+                        logoId = logoId
                         )
-                    )
                 }
 
                 Log.d("ChannelVM", "Canales recibidos: ${channelsProcessed.size}")

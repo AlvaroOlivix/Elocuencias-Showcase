@@ -1,4 +1,4 @@
-package org.dpg.flow_elocuencias_app.channel.domain
+package org.dpg.flow_elocuencias_app.feature.channel.domain
 
 import org.koin.core.annotation.Single
 
