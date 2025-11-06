@@ -5,7 +5,7 @@ import org.koin.core.annotation.Single
 
 @Single
 class ChannelRemoteDataSource(val api: WordPressApiChannel) {
-    suspend fun fetchChannels(page: Int = 1, perPage: Int = 10): List<Channel> {
+    suspend fun fetchChannels(page: Int = 1, perPage: Int = 100): List<Channel> {
         return api.getChannels(perPage, page).map {
             it.toDomain()
         }

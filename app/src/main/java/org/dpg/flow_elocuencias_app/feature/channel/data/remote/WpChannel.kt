@@ -1,16 +1,21 @@
 package org.dpg.flow_elocuencias_app.feature.channel.data.remote
 
 import com.google.gson.annotations.SerializedName
-import org.dpg.flow_elocuencias_app.podcast.data.remote.Rendered
 
 data class WpChannel(
     val id: Int,
-    @SerializedName("title")
     val title: Rendered,
-    val acf: AcfChannel?,
-    val link: String,
+    val content: Rendered,
+    @SerializedName("_embedded") val embedded: EmbeddedChannel?,
+    val link: String
 )
 
-data class AcfChannel(
-    @SerializedName("logotipo_canal") val logotypeChannelId: Int?
+data class EmbeddedChannel(
+    @SerializedName("wp:featuredmedia") val featuredMedia: List<FeaturedMedia>?
 )
+
+data class FeaturedMedia(
+    @SerializedName("source_url") val sourceUrl: String?
+)
+data class Rendered(val rendered: String)
+

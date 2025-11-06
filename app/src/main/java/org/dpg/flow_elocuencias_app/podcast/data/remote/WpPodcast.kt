@@ -42,7 +42,8 @@ data class AcfPodcast(
     val owner: JsonElement,
     val date: String?,
     @SerializedName("video_del_podcast") val videoUrl: String?,
-    @SerializedName("canal_relacionado") val channelIdList: JsonElement? = null
+    @SerializedName("canal_relacionado")
+    val channelIdList: List<Int> = emptyList()
 )
 
 data class FeaturedMedia(@SerializedName("source_url") val sourceUrl: String)

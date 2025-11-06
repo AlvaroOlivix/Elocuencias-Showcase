@@ -29,4 +29,8 @@ class DbPodcastDataSource(private val podcastDao: PodcastDao) {
     suspend fun searchPodcasts(query: String): List<Podcast> {
         return podcastDao.searchPodcasts(query).map { it.toDomain() }
     }
+
+    suspend fun getPodcastByChannel(channelId: Int): List<Podcast> {
+        return podcastDao.getPodcastByChannelId(channelId).map { it.toDomain() }
+    }
 }

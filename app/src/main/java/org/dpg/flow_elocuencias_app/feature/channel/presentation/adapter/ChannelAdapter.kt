@@ -6,7 +6,7 @@ import androidx.recyclerview.widget.ListAdapter
 import org.dpg.flow_elocuencias_app.feature.channel.domain.Channel
 import org.dpg.flow_elocuencias_app.databinding.ItemChannelBinding
 
-class ChannelAdapter : ListAdapter<Channel, ChannelViewHolder>(ChannelDiffUtil()) {
+class ChannelAdapter(val onClick: (Channel) -> Unit) : ListAdapter<Channel, ChannelViewHolder>(ChannelDiffUtil()) {
     override fun onCreateViewHolder(
         parent: ViewGroup,
         viewType: Int
@@ -20,6 +20,6 @@ class ChannelAdapter : ListAdapter<Channel, ChannelViewHolder>(ChannelDiffUtil()
         position: Int
     ) {
         val channel = getItem(position)
-        holder.bind(channel, channel.logoId)
+        holder.bind(channel, onClick)
     }
 }

@@ -32,6 +32,6 @@ interface PodcastDao {
     )
     suspend fun searchPodcasts(query: String): List<PodcastEntity>
 
-    @Query("SELECT * FROM podcast_table WHERE `canal-relacionado` = :channelId")
-    suspend fun getPodcastByChannelId(channelId: String): PodcastEntity?
+    @Query("SELECT * FROM podcast_table WHERE `canal-relacion` = :channelId")
+    suspend fun getPodcastByChannelId(channelId: Int): List<PodcastEntity>
 }

@@ -7,6 +7,7 @@ import android.view.View
 import android.view.ViewGroup
 import androidx.fragment.app.Fragment
 import androidx.lifecycle.Observer
+import androidx.navigation.fragment.findNavController
 import androidx.navigation.fragment.navArgs
 import androidx.recyclerview.widget.GridLayoutManager
 import org.dpg.flow_elocuencias_app.R
@@ -33,7 +34,9 @@ class ChannelFragmentList() : Fragment() {
 
     override fun onViewCreated(view: View, savedInstanceState: Bundle?) {
         super.onViewCreated(view, savedInstanceState)
-        adapter = ChannelAdapter()
+        adapter = ChannelAdapter{
+            navigationToDetail(it.id)
+        }
         stUpRecycler()
         setUpToolbar()
         setUpObserver()
@@ -59,6 +62,14 @@ class ChannelFragmentList() : Fragment() {
             logo = null
             setNavigationIcon(R.drawable.ic_home)
         }
+    }
+
+    fun navigationToDetail(channelId: Int) {
+        findNavController().navigate(
+            ChannelFragmentListDirections.actionFragmentChannelListToFragmentChannelDetail(
+                channelId
+            )
+        )
     }
 
     override fun onDestroyView() {

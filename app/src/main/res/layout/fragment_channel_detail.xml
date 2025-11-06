@@ -30,6 +30,8 @@
         android:text="Nombre del canal"
         android:textSize="20sp"
         android:textStyle="bold"
+        android:maxLines="3"
+        android:ellipsize="end"
         android:textColor="?attr/colorOnBackground"
         app:layout_constraintTop_toTopOf="@id/imageChannelLogo"
         app:layout_constraintStart_toEndOf="@id/imageChannelLogo"
@@ -49,6 +51,18 @@
         app:layout_constraintStart_toStartOf="@id/textChannelTitle"
         app:layout_constraintEnd_toEndOf="@id/textChannelTitle"
         tools:text="https://canaltech.com" />
+    <TextView
+        android:id="@+id/textChanneldescription"
+        android:layout_width="0dp"
+        android:layout_height="wrap_content"
+        android:textColor="?attr/colorPrimary"
+        android:textSize="14sp"
+        android:ellipsize="end"
+        android:maxLines="1"
+        app:layout_constraintTop_toBottomOf="@id/textChannelLink"
+        app:layout_constraintStart_toStartOf="@id/textChannelLink"
+        app:layout_constraintEnd_toEndOf="@id/textChannelLink"
+        tools:text="Descripción corta para canal en construcción" />
 
     <!-- Separador -->
     <View

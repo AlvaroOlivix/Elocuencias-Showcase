@@ -7,7 +7,6 @@ import org.dpg.flow_elocuencias_app.feature.category.domain.Category
 import org.dpg.flow_elocuencias_app.podcast.domain.Podcast
 
 fun WpPodcast.toPodcast(): Podcast {
-    // Autor principal: solo del campo oficial _embedded.author
     val mainAuthor = embedded?.author?.firstOrNull()?.name ?: "Desconocido"
     val rawAudio = acf?.audio ?: acf?.mediaId
     val audioUrl = rawAudio?.extractAudioUrlJsoup() ?: rawAudio
@@ -28,15 +27,7 @@ fun WpPodcast.toPodcast(): Podcast {
         ?: emptyList()
     val mediaUrl = acf?.videoUrl
 
-    val channelIdList: List<Int> = when {
-        acf?.channelIdList?.isJsonArray == true -> {
-            acf.channelIdList.asJsonArray.mapNotNull { it.asString.toIntOrNull() }
-        }
-        acf?.channelIdList?.isJsonPrimitive == true -> {
-            acf.channelIdList.asString.toIntOrNull()?.let { listOf(it) } ?: emptyList()
-        }
-        else -> emptyList()
-    }
+
 
     return Podcast(
         id = id,
@@ -49,7 +40,7 @@ fun WpPodcast.toPodcast(): Podcast {
         owner = owner,
         categories = categories,
         mediaUrl = mediaUrl,
-        channelIdList = channelIdList
+        channelIdList = acf?.channelIdList ?: emptyList()
     )
 }
 

@@ -13,9 +13,7 @@ interface WordPressApiChannel {
         @Query("per_page") perPage: Int,
         @Query("page") page: Int
     ): List<WpChannel>
-    @GET("wp/v2/canal/{id}")
-    suspend fun getChannelById(
-        @Path("id") id: Int,
-        @Query("_embed") embed: Boolean = true
-    ): WpChannel
+    @GET("wp-json/wp/v2/canal/{id}?_embed")
+    suspend fun getChannelById(@Path("id") id: Int): WpChannel
+
 }

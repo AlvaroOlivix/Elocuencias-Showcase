@@ -27,14 +27,14 @@ class ChannelListViewModel(val getChannelListUseCase: GetChannelListUseCase): Vi
 
                 val channels = getChannelListUseCase(pa) // List<Channel>
                 channels.forEach { channel ->
-                    Log.d("ChannelVM", "Channel ${channel.id} logotipo_canal: '${channel.logoId}'")
+                    Log.d("ChannelVM", "Channel ${channel.id} logotipo_canal: '${channel.logoUrl}'")
                 }
 
                 // Convertimos logotipo a Int? si es posible
                 val channelsProcessed = channels.map { channel ->
-                    val logoId = channel.logoId
+                    val logoUrl = channel.logoUrl
                     channel.copy(
-                        logoId = logoId
+                        logoUrl = logoUrl
                         )
                 }
 

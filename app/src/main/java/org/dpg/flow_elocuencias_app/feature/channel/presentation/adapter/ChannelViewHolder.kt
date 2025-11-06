@@ -9,13 +9,13 @@ class ChannelViewHolder(
     private val binding: ItemChannelBinding
 ) : RecyclerView.ViewHolder(binding.root) {
 
-    fun bind(channel: Channel, logotipoCanalId: Int?) {
-        binding.nameC.text = channel.title
-
-        val logoUrl = logotipoCanalId?.let { id ->
-            "https://elocuencias.com/wp-content/uploads/$id.jpg"
+    fun bind(channel: Channel, onCLick: (Channel) -> Unit) {
+        binding.apply {
+            nameC.text = channel.title
+            imgC.loadUrl(channel.logoUrl)
+            root.setOnClickListener {
+                onCLick(channel)
+            }
         }
-        binding.imgC.loadUrl(logoUrl)
-
     }
 }
