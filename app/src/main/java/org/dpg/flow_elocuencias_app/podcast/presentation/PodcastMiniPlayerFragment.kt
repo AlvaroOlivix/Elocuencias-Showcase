@@ -11,7 +11,7 @@ import androidx.lifecycle.lifecycleScope
 import androidx.navigation.findNavController
 import kotlinx.coroutines.launch
 import org.dpg.flow_elocuencias_app.R
-import org.dpg.flow_elocuencias_app.core.extension.loadUrl
+import org.dpg.flow_elocuencias_app.core.extension.loadLogo
 import org.dpg.flow_elocuencias_app.databinding.FragmentPodcastMiniPlayerBinding
 import org.koin.androidx.viewmodel.ext.android.activityViewModel
 
@@ -35,7 +35,6 @@ class PodcastMiniPlayerFragment : Fragment() {
         binding.miniTitle.isSelected = true
 
     }
-
     private fun setUpObserver() {
         viewLifecycleOwner.lifecycleScope.launch {
             viewModel.uiState.collect { state ->
@@ -43,7 +42,7 @@ class PodcastMiniPlayerFragment : Fragment() {
                 binding.apply {
                     miniTitle.text = podcast.title
                     miniTitle.isSelected = !state.isPlaying
-                    miniImage.loadUrl(podcast.imageUrl)
+                    miniImage.loadLogo(podcast.imageUrl)
                     playPause.icon = ContextCompat.getDrawable(
                         requireContext(),
                         if (state.isPlaying) R.drawable.ic_pause else R.drawable.ic_play_o
@@ -53,17 +52,14 @@ class PodcastMiniPlayerFragment : Fragment() {
             }
         }
     }
-
     private fun setupListeners() {
         binding.apply {
-            // Play/Pause
             playPause.setOnClickListener {
                 viewModel.togglePlayPause()
             }
             miniPlayerRoot.setOnClickListener {
                 val podcast = viewModel.uiState.value.currentPodcast ?: return@setOnClickListener
                 val navController = requireActivity().findNavController(R.id.nav_host_fragment)
-                // Navegar usando el ID del fragment de detalle y pasando argumentos
                 val bundle = bundleOf("podcastId" to podcast.id)
                 navController.navigate(R.id.fragmentPodcastDetail, bundle)
             }

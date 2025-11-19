@@ -23,24 +23,14 @@
 
     </com.google.android.material.appbar.AppBarLayout>
 
-    <LinearLayout
-        android:id="@+id/publi"
+    <com.google.android.gms.ads.AdView
+        android:id="@+id/publi1"
         android:layout_width="match_parent"
-        android:layout_height="@dimen/tool_bar_small"
-        android:background="@color/md_theme_outline"
-        android:orientation="vertical"
+        android:layout_height="@dimen/tool_bar_height"
+        app:adSize="FULL_BANNER"
+        app:adUnitId="@string/admob_banner_id"
         app:layout_constraintStart_toStartOf="parent"
-        app:layout_constraintTop_toBottomOf="@id/appBar">
-
-        <TextView
-            android:layout_width="wrap_content"
-            android:layout_height="wrap_content"
-            android:layout_gravity="center"
-            android:layout_marginTop="@dimen/spacing_xl"
-            android:text="@string/publi"
-            android:textColor="@color/cardview_light_background"
-            android:textSize="@dimen/text_xxl" />
-    </LinearLayout>
+        app:layout_constraintTop_toBottomOf="@id/appBar" />
 
     <com.google.android.material.tabs.TabLayout
         android:id="@+id/tab"
@@ -48,7 +38,7 @@
         android:layout_height="wrap_content"
         app:layout_constraintEnd_toEndOf="parent"
         app:layout_constraintStart_toStartOf="parent"
-        app:layout_constraintTop_toBottomOf="@id/publi"
+        app:layout_constraintTop_toBottomOf="@id/publi1"
         app:tabGravity="center"
         app:tabMode="scrollable"
         app:tabRippleColor="@null">

@@ -1,15 +1,20 @@
 package org.dpg.flow_elocuencias_app
 
 import android.os.Bundle
+import android.view.MenuItem
 import android.view.View
 import androidx.appcompat.app.AppCompatActivity
+import androidx.fragment.app.Fragment
 import androidx.lifecycle.lifecycleScope
 import androidx.navigation.findNavController
 import androidx.navigation.fragment.NavHostFragment
 import androidx.navigation.ui.setupWithNavController
 import kotlinx.coroutines.launch
 import org.dpg.flow_elocuencias_app.databinding.ActivityMainBinding
+import org.dpg.flow_elocuencias_app.feature.channel.presentation.ChannelFragmentList
 import org.dpg.flow_elocuencias_app.feature.user.data.UserLocalManage
+import org.dpg.flow_elocuencias_app.feature.user.presentation.UserFragment
+import org.dpg.flow_elocuencias_app.podcast.presentation.PodcastFragmentList
 import org.dpg.flow_elocuencias_app.podcast.presentation.PodcastMiniPlayerViewModel
 import org.koin.android.ext.android.inject
 import org.koin.androidx.viewmodel.ext.android.viewModel
@@ -27,6 +32,34 @@ class MainActivity : AppCompatActivity() {
         setUpNavController()
         observeMiniPlayer()
     }
+
+    override fun onOptionsItemSelected(item: MenuItem): Boolean {
+        when (item.itemId) {
+            R.id.action_podcast -> {
+                replaceFragment(PodcastFragmentList())
+                return true
+            }
+
+            R.id.action_canales -> {
+                replaceFragment(ChannelFragmentList())
+                return true
+            }
+
+            R.id.action_profile -> {
+                replaceFragment(UserFragment())
+                return true
+            }
+        }
+        return super.onOptionsItemSelected(item)
+    }
+
+    private fun replaceFragment(fragment: Fragment) {
+        supportFragmentManager.beginTransaction()
+            .replace(R.id.nav_host_fragment, fragment)
+            .addToBackStack(null)
+            .commit()
+    }
+
 
     private fun setUpNavController() {
         val navHostFragment =

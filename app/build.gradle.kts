@@ -41,6 +41,10 @@ android {
         viewBinding = true
     }
 
+    ksp{
+        arg("KOIN_DEFAULT_MODULE","true")
+    }
+
 
 }
 
@@ -81,7 +85,9 @@ dependencies {
     implementation(libs.material)
     implementation(libs.jsoup)
     implementation(libs.core)
+    implementation(libs.androidx.browser)
 
+    implementation(libs.play.services.ads)
 
 
     //Tests

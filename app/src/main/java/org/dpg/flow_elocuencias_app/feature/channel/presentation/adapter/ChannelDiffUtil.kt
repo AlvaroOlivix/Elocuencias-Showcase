@@ -1,7 +1,7 @@
-package org.dpg.flow_elocuencias_app.channel.presentation.adapter
+package org.dpg.flow_elocuencias_app.feature.channel.presentation.adapter
 
 import androidx.recyclerview.widget.DiffUtil
-import org.dpg.flow_elocuencias_app.channel.domain.Channel
+import org.dpg.flow_elocuencias_app.feature.channel.domain.Channel
 
 class ChannelDiffUtil : DiffUtil.ItemCallback<Channel>() {
     override fun areItemsTheSame(

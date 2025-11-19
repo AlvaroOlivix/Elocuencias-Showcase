@@ -1,7 +1,7 @@
 package org.dpg.flow_elocuencias_app.core.di
 
 import org.dpg.flow_elocuencias_app.feature.category.data.remote.CategoryApi
-import org.dpg.flow_elocuencias_app.channel.data.remote.WordPressApiChannel
+import org.dpg.flow_elocuencias_app.feature.channel.data.remote.WordPressApiChannel
 import org.dpg.flow_elocuencias_app.feature.comment.data.remote.WpCommentApi
 import org.dpg.flow_elocuencias_app.podcast.data.remote.WordPressApi
 import org.dpg.flow_elocuencias_app.feature.user.data.AuthService

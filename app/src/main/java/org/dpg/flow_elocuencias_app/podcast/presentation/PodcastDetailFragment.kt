@@ -17,6 +17,7 @@ import androidx.lifecycle.lifecycleScope
 import androidx.lifecycle.repeatOnLifecycle
 import androidx.navigation.fragment.findNavController
 import androidx.navigation.fragment.navArgs
+import com.google.android.gms.ads.AdRequest
 import com.google.android.material.bottomsheet.BottomSheetBehavior
 import com.google.android.material.bottomsheet.BottomSheetDialogFragment
 import com.pierfrancescosoffritti.androidyoutubeplayer.core.player.YouTubePlayer
@@ -24,7 +25,7 @@ import com.pierfrancescosoffritti.androidyoutubeplayer.core.player.listeners.Abs
 import kotlinx.coroutines.launch
 import org.dpg.flow_elocuencias_app.R
 import org.dpg.flow_elocuencias_app.core.extension.extractYouTubeId
-import org.dpg.flow_elocuencias_app.core.extension.loadUrl
+import org.dpg.flow_elocuencias_app.core.extension.loadLogo
 import org.dpg.flow_elocuencias_app.core.extension.toTimeString
 import org.dpg.flow_elocuencias_app.databinding.FragmentPodcastDetailBinding
 import org.dpg.flow_elocuencias_app.podcast.domain.Podcast
@@ -57,7 +58,6 @@ class PodcastDetailFragment : BottomSheetDialogFragment() {
             com.google.android.material.R.id.design_bottom_sheet
         ) ?: return
         val behavior = BottomSheetBehavior.from(bottomSheet)
-
         val displayHeight = Resources.getSystem().displayMetrics.heightPixels
         bottomSheet.layoutParams.height = displayHeight
         behavior.peekHeight = displayHeight
@@ -65,7 +65,6 @@ class PodcastDetailFragment : BottomSheetDialogFragment() {
         behavior.isDraggable = true
         val scrollView = view?.findViewById<NestedScrollView>(R.id.scrollView)
         scrollView?.setOnScrollChangeListener { _, _, scrollY, _, _ ->
-
             behavior.isDraggable = scrollY == 0
         }
     }
@@ -90,61 +89,49 @@ class PodcastDetailFragment : BottomSheetDialogFragment() {
             commentsInput.setOnClickListener {
                 navigationComments(args.podcastId)
             }
-
-
+            val adRequest = AdRequest.Builder().build()
+            publi.loadAd(adRequest)
         }
         viewModel.getPodcast(args.podcastId)
     }
 
     private fun setUpObserver() {
-        // Observador del detalle
         viewModel.uiState.observe(viewLifecycleOwner) { state ->
             when {
                 state.isLoading -> {
-                    // Skeleton visible
                     binding.skeleton.skeletonLayout.showSkeleton()
                     binding.scrollView.isVisible = false
                 }
 
                 state.podcast != null -> {
-                    // Skeleton oculto, contenido real visible
                     binding.skeleton.skeletonLayout.showOriginal()
                     binding.scrollView.isVisible = true
-
                     bindInfo(state.podcast)
                     binding.commentsNmb.text = state.commentCount.toString()
-
                     if (globalViewModel.uiState.value.currentPodcast?.id != state.podcast.id) {
                         globalViewModel.prepareUIForPodcast()
                     }
                 }
 
                 else -> {
-                    // Caso fallback
                     binding.skeleton.skeletonLayout.showOriginal()
                     binding.scrollView.isVisible = true
                 }
             }
         }
-
-
-        // Observador del estado global del reproductor
         viewLifecycleOwner.lifecycleScope.launch {
             viewLifecycleOwner.repeatOnLifecycle(Lifecycle.State.STARTED) {
                 globalViewModel.uiState.collect { state ->
                     val podcast = currentDetailPodcast ?: return@collect
                     if (state.currentPodcast?.id == podcast.id || (state.showingVideo && state.videoUrl == podcast.mediaUrl)) {
                         binding.apply {
-                            // Botón play/pause
                             playPause.icon = ContextCompat.getDrawable(
                                 requireContext(),
                                 if (state.isPlaying) R.drawable.ic_pause_f else R.drawable.ic_play
                             )
-                            // Progress bar
                             progressBar.progress = (state.progress * 100).toInt()
                             tvCurrentTime.text = state.currentPosition.toTimeString()
                             tvTotalTime.text = state.duration.toTimeString()
-                            // Alternar imagen ↔ video
                             if (state.showingVideo && state.videoUrl != null) {
                                 showYoutubeVideo(state.videoUrl)
                             } else {
@@ -168,7 +155,7 @@ class PodcastDetailFragment : BottomSheetDialogFragment() {
             tvTitle.text = podcast.title
             tvDescription.text = podcast.content
             tvAutor.text = podcast.authorName
-            ivImage.loadUrl(podcast.imageUrl)
+            ivImage.loadLogo(podcast.imageUrl)
             tvDescription.post {
                 more.visibility = if (tvDescription.lineCount > 3) View.VISIBLE else View.GONE
             }
@@ -180,13 +167,19 @@ class PodcastDetailFragment : BottomSheetDialogFragment() {
             }
             playPause.setOnClickListener {
                 podcast.let {
-                    if (globalViewModel.uiState.value.currentPodcast?.id == it.id) {
-                        globalViewModel.togglePlayPause()
+                    val audioUrl = it.audioUrl
+                    if (audioUrl.isNullOrEmpty()) {
+                        Toast.makeText(requireContext(), "Audio no disponible", Toast.LENGTH_SHORT).show()
                     } else {
-                        globalViewModel.playPodcast(it)
+                        if (globalViewModel.uiState.value.currentPodcast?.id == it.id) {
+                            globalViewModel.togglePlayPause()
+                        } else {
+                            globalViewModel.playPodcast(it)
+                        }
                     }
                 }
             }
+
             replay.setOnClickListener { globalViewModel.skipBackward() }
             forward.setOnClickListener { globalViewModel.skipForward() }
             progressBar()
@@ -195,24 +188,17 @@ class PodcastDetailFragment : BottomSheetDialogFragment() {
                 cardYoutube.visibility = View.VISIBLE
                 cardYoutube.setOnClickListener {
                     val podcastUrl = podcast.mediaUrl
-
                     if (youtubePlayerView.isVisible) {
-                        // Cambiar a audio
                         hideYoutubeVideo()
                         globalViewModel.toggleVideo(podcast)
-
-                        // Cambiar icono y texto
-                        videoYoutube.setIconResource(R.drawable.ic_play_o) // icono de audio
+                        videoYoutube.setIconResource(R.drawable.ic_play_o)
                         change.text = getString(R.string.change_video)
                     } else {
-                        // Cambiar a video
                         showYoutubeVideo(podcastUrl)
                         globalViewModel.toggleVideo(podcast)
 
-                        // Cambiar icono y texto
-                        videoYoutube.setIconResource(R.drawable.ic_music) // icono de video
+                        videoYoutube.setIconResource(R.drawable.ic_music)
                         change.text = getString(R.string.change_audio)
-
                     }
                 }
             } else {

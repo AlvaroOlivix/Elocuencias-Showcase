@@ -10,7 +10,7 @@
         <item name="cardBackgroundColor">@color/primary</item>
     </style>
     <style name="CardColored2" parent="">
-        <item name="cardBackgroundColor">@color/md_theme_outlineVariant</item>
+        <item name="cardBackgroundColor">@color/md_theme_surfaceContainerHighest</item>
     </style>
     
     <style name="BorderButton">
