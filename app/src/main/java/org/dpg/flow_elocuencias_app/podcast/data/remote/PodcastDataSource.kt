@@ -1,7 +1,5 @@
 package org.dpg.flow_elocuencias_app.podcast.data.remote
 
-import android.util.Log
-import org.dpg.flow_elocuencias_app.podcast.domain.Podcast
 import org.koin.core.annotation.Single
 import retrofit2.Response
 
@@ -17,14 +15,4 @@ class PodcastDataSource(private val podcastApi: WordPressApi) {
         return podcastApi.getLatestPodcasts(limit)
     }
 
-    suspend fun fetchPodcastById(id: Int): Response<WpPodcast> {
-        return podcastApi.getPodcastById(id)
-    }
-
-    suspend fun getPodcastsByChannel(channelId: Int): Response<List<WpPodcast>> {
-        return podcastApi.getAllPodcasts() // luego el repo filtra
-    }
 }
-
-
-

@@ -52,6 +52,9 @@ class AppModule {
     fun provideCacheInfoDao(db: ElocuenciasDataBase) = db.cacheInfoDao()
 
     @Single
+    fun provideChannelDao(db: ElocuenciasDataBase) = db.channelDao()
+
+    @Single
     fun provideoUserLocalManage(context: Context) = UserLocalManage(context)
 
 }

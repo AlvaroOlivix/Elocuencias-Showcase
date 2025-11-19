@@ -11,22 +11,17 @@ import kotlinx.coroutines.delay
 import kotlinx.coroutines.launch
 import org.dpg.flow_elocuencias_app.R
 import org.dpg.flow_elocuencias_app.databinding.FragmentLoadingBinding
-
 class LoadingFragment : Fragment() {
-
     private var _binding: FragmentLoadingBinding? = null
     private val binding get() = _binding!!
-
 
     override fun onCreateView(
         inflater: LayoutInflater,
         container: ViewGroup?,
         savedInstanceState: Bundle?
-    ): View? {
+    ): View {
         _binding = FragmentLoadingBinding.inflate(inflater, container, false)
-        val view = binding.root
-        return view
-
+        return binding.root
     }
 
     override fun onViewCreated(view: View, savedInstanceState: Bundle?) {
@@ -55,10 +50,12 @@ class LoadingFragment : Fragment() {
                 binding.circularProgressIndicator.progress = progress.toInt()
                 delay(stepTime)
             }
-
-            // Al terminar, navegar al fragment de podcasts
             findNavController().navigate(R.id.action_loadingFragment_to_podcastFragment)
         }
     }
 
+    override fun onDestroyView() {
+        super.onDestroyView()
+        _binding = null
+    }
 }

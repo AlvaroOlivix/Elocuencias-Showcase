@@ -38,7 +38,6 @@ class UserLocalManage(context: Context) {
         val token = getToken()
         return token != null && isSessionValid()
     }
-
     fun clear() {
         prefs.edit { clear() }
     }

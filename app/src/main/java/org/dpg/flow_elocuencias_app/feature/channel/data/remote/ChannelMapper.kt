@@ -2,16 +2,17 @@ package org.dpg.flow_elocuencias_app.feature.channel.data.remote
 
 import org.dpg.flow_elocuencias_app.feature.channel.domain.Channel
 
-fun WpChannel.toDomain(): Channel {
-    val logoUrl = embedded?.featuredMedia?.firstOrNull()?.sourceUrl.orEmpty()
-
+fun WpChannel.toDomain(
+    logoUrl: String? = null,
+    backgroundUrl: String? = null
+): Channel {
     return Channel(
-        id = id,
-        title = title.rendered,
-        description = content.rendered,
+        id = this.id,
+        title = this.title.rendered,
+        description = this.content.rendered,
+        link = this.link,
         logoUrl = logoUrl,
-        backgroundUrl = logoUrl,
-        podcastsIds = emptyList(),
-        link = link
+        backgroundUrl = backgroundUrl,
+        podcastsIds = emptyList()
     )
 }

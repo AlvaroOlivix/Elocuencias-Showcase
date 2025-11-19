@@ -24,7 +24,7 @@ import com.pierfrancescosoffritti.androidyoutubeplayer.core.player.listeners.Abs
 import kotlinx.coroutines.launch
 import org.dpg.flow_elocuencias_app.R
 import org.dpg.flow_elocuencias_app.core.extension.extractYouTubeId
-import org.dpg.flow_elocuencias_app.core.extension.loadUrl
+import org.dpg.flow_elocuencias_app.core.extension.loadLogo
 import org.dpg.flow_elocuencias_app.core.extension.toTimeString
 import org.dpg.flow_elocuencias_app.databinding.FragmentPodcastDetailBinding
 import org.dpg.flow_elocuencias_app.podcast.domain.Podcast
@@ -168,7 +168,7 @@ class PodcastDetailFragment : BottomSheetDialogFragment() {
             tvTitle.text = podcast.title
             tvDescription.text = podcast.content
             tvAutor.text = podcast.authorName
-            ivImage.loadUrl(podcast.imageUrl)
+            ivImage.loadLogo(podcast.imageUrl)
             tvDescription.post {
                 more.visibility = if (tvDescription.lineCount > 3) View.VISIBLE else View.GONE
             }

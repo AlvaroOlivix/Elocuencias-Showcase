@@ -14,7 +14,7 @@ import org.dpg.flow_elocuencias_app.podcast.domain.PodcastRepository
 import org.koin.core.annotation.Single
 
 
-const val MAX_PODCASTS = 1000
+const val MAX_PODCASTS = 4000
 const val PAGE_SIZE = 100
 
 @Single
@@ -31,7 +31,7 @@ class PodcastDataRepository(
         cachedPodcasts = local
         val lastUpdate = cacheInfoDataSource.getLastUpdated("podcast_list") ?: 0L
         val now = System.currentTimeMillis()
-        val threeDaysMillis = 3 * 24 * 60 * 60 * 1000L
+        val threeDaysMillis = 3 * 60 * 60 * 1000L
 
         if (now - lastUpdate > threeDaysMillis) {
             Log.d("PodcastRepository", "Cache expired, fetching from remote")
@@ -106,14 +106,7 @@ class PodcastDataRepository(
 
     override suspend fun getPodcastById(id: Int): Podcast {
         cachedPodcasts.firstOrNull { it.id == id }?.let { return it }
-        localDataSource.getPodcastById(id)?.let { return it }
-
-        val response = remoteDataSource.fetchPodcastById(id)
-        if (response.isSuccessful) {
-            return response.body()?.toPodcast() ?: throw Exception("Podcast vacío")
-        } else {
-            throw Exception("Error remoto: ${response.code()}")
-        }
+        localDataSource.getPodcastById(id).let { return it }
     }
 
     override suspend fun updateRecentPodcasts(limit: Int) {
@@ -155,21 +148,8 @@ class PodcastDataRepository(
     }
 
     override suspend fun getPodcastByChannel(channelId: Int): List<Podcast> {
-        val local = localDataSource.getPodcastByChannel(channelId)
-        if (local.isNotEmpty()) return local
-
-        val response = remoteDataSource.getPodcastsByChannel(channelId)
-        if (response.isSuccessful) {
-            val all = response.body().orEmpty()
-            val filtered = all.filter { wp ->
-                wp.acf?.channelIdList?.contains(channelId) == true
-            }.map { it.toPodcast() }
-
-            localDataSource.saveAll(filtered)
-            return filtered
-        } else {
-            throw Exception("Error al obtener podcasts: ${response.code()}")
-        }
+        val all = localDataSource.getAll()
+        return all.filter { it.channelIdList.contains(channelId) }
     }
 }
 

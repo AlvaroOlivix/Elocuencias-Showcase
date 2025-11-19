@@ -11,7 +11,7 @@ interface PodcastDao {
     suspend fun getAllPodcasts(): List<PodcastEntity>
 
     @Query("SELECT * FROM podcast_table WHERE id = :id")
-    suspend fun getPodcastById(id: Int): PodcastEntity?
+    suspend fun getPodcastById(id: Int): PodcastEntity
 
     @Insert(onConflict = OnConflictStrategy.REPLACE)
     suspend fun insertAll(vararg podcasts: PodcastEntity)
@@ -32,6 +32,6 @@ interface PodcastDao {
     )
     suspend fun searchPodcasts(query: String): List<PodcastEntity>
 
-    @Query("SELECT * FROM podcast_table WHERE `canal-relacion` = :channelId")
+    @Query("SELECT * FROM podcast_table WHERE ',' || canal_relacion || ',' LIKE '%,' || :channelId || ',%'")
     suspend fun getPodcastByChannelId(channelId: Int): List<PodcastEntity>
 }

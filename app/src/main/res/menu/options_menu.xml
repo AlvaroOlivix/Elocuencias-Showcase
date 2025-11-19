@@ -4,10 +4,18 @@
 
     <!-- Acción de búsqueda -->
     <item
-        android:id="@+id/action_sett"
+        android:id="@+id/action_podcast"
+        android:icon="@drawable/ic_home"
+        android:title="@string/menu_podcast"
+        app:showAsAction="never" />
+    <item
+        android:id="@+id/action_canales"
         android:icon="@drawable/ic_settings"
-        android:title="@string/settings"
-        app:showAsAction="always" />
-
-
+        android:title="@string/menu_canales"
+        app:showAsAction="never" />
+    <item
+        android:id="@+id/action_profile"
+        android:icon="@drawable/ic_settings"
+        android:title="@string/menu_profile"
+        app:showAsAction="never" />
 </menu>

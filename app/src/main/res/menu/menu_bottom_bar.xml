@@ -20,7 +20,7 @@
         android:title="@string/e_learning"
         app:showAsAction="ifRoom" />
     <item
-        android:id="@id/fragmentProfile"
+        android:id="@id/fragmentUser"
         android:enabled="true"
         android:icon="@drawable/ic_person"
         android:title="@string/menu_profile"

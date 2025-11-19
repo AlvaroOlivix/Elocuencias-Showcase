@@ -20,12 +20,12 @@
 
     <fragment
         android:id="@+id/fragment2"
-        android:name="org.dpg.flow_elocuencias_app.Fragment2"
+        android:name="org.dpg.flow_elocuencias_app.ElearningFragment"
         android:label="Fragment2"
         tools:layout="@layout/fragment_2" />
 
     <fragment
-        android:id="@+id/fragmentProfile"
+        android:id="@+id/fragmentUser"
         android:name="org.dpg.flow_elocuencias_app.feature.user.presentation.UserFragment"
         android:label="Fragment3"
         tools:layout="@layout/fragment_user">
@@ -69,17 +69,20 @@
         tools:layout="@layout/channels_fragment">
         <action
             android:id="@+id/action_fragmentChannelList_to_fragmentChannelDetail"
-            app:destination="@id/channelFragmentDetail" />
+            app:destination="@id/fragmentChannelDetail" />
     </fragment>
 
     <fragment
-        android:id="@+id/channelFragmentDetail"
+        android:id="@+id/fragmentChannelDetail"
         android:name="org.dpg.flow_elocuencias_app.feature.channel.presentation.ChannelDetailFragment"
         android:label="ChannelFragmentDetail"
         tools:layout="@layout/fragment_channel_detail">
         <argument
             android:name="channelId"
             app:argType="integer" />
+        <action
+            android:id="@+id/action_fragmentChannelDetail_to_fragmentChannelDetail"
+            app:destination="@id/fragmentPodcastDetail" />
     </fragment>
 
     <dialog

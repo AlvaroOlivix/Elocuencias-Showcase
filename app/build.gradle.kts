@@ -85,6 +85,7 @@ dependencies {
     implementation(libs.material)
     implementation(libs.jsoup)
     implementation(libs.core)
+    implementation(libs.androidx.browser)
 
 
 

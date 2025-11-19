@@ -17,13 +17,14 @@ class Converters {
 
     @TypeConverter
     fun fromIntList(list: List<Int>?): String {
-        return list?.joinToString(",") ?: ""
+        return if (list.isNullOrEmpty()) "" else list.joinToString(",")
     }
 
     @TypeConverter
     fun toIntList(data: String?): List<Int> {
-        return data?.split(",")
-            ?.mapNotNull { it.toIntOrNull() }
-            ?: emptyList()
+        if (data.isNullOrBlank()) return emptyList()
+        return data.split(",")
+            .mapNotNull { it.trim().toIntOrNull() }
+            .distinct()
     }
 }
