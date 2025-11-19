@@ -1,6 +1,7 @@
 package org.dpg.flow_elocuencias_app.podcast.data.remote
 
 import com.google.gson.JsonElement
+import com.google.gson.annotations.JsonAdapter
 import com.google.gson.annotations.SerializedName
 
 data class WpPodcast(
@@ -34,15 +35,17 @@ data class Author(
 )
 
 data class AcfPodcast(
-    val nombre: String?,
-    @SerializedName("Descripcion") val descripcion: String?,
+    val name: String?,
+    @SerializedName("Descripcion") val description: String?,
     val audio: String?,
     @SerializedName("media_id") val mediaId: String?,
     @SerializedName("thumbail_id") val thumbnailId: String?,
-    val propietario: JsonElement,
-    val fecha: String?,
-    @SerializedName("video_del_podcast") val videoUrl: String?
-
+    val owner: JsonElement,
+    val date: String?,
+    @SerializedName("video_del_podcast") val videoUrl: String?,
+    @SerializedName("canal_relacionado")
+    @JsonAdapter(CanalRelacionadoAdapter::class)
+    val channelIdList: List<Int> = emptyList()
 )
 
 data class FeaturedMedia(@SerializedName("source_url") val sourceUrl: String)

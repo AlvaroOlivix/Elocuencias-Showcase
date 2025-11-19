@@ -5,14 +5,17 @@ import android.view.LayoutInflater
 import android.view.View
 import android.view.ViewGroup
 import android.widget.Toast
+import androidx.core.view.isVisible
 import androidx.fragment.app.Fragment
 import androidx.lifecycle.Observer
 import androidx.navigation.fragment.findNavController
 import androidx.recyclerview.widget.GridLayoutManager
 import androidx.recyclerview.widget.LinearLayoutManager
 import com.google.android.gms.ads.AdRequest
+import com.google.android.material.bottomnavigation.BottomNavigationView
 import com.google.android.material.tabs.TabLayout
 import org.dpg.flow_elocuencias_app.R
+import org.dpg.flow_elocuencias_app.core.extension.setupTopBarWithBottomNav
 import org.dpg.flow_elocuencias_app.databinding.PodcastFragmentBinding
 import org.dpg.flow_elocuencias_app.feature.category.presetation.CategoryAdapter
 import org.dpg.flow_elocuencias_app.podcast.domain.Podcast
@@ -72,17 +75,12 @@ class PodcastFragmentList : Fragment() {
 
     private fun setUpObserver() {
         val observer = Observer<PodcastListViewModel.UiState>() { uiState ->
-            if (uiState.isLoading) {
-                binding.loadingIndicator.visibility = View.VISIBLE
-            } else {
-                binding.loadingIndicator.visibility = View.GONE
-            }
-            if (uiState.podcasts != lastList) {
-                lastList = uiState.podcasts
-                podcastAdapter.submitList(uiState.podcasts.toList()) {
-                    binding.recyclerViewPodcast.post {
-                        binding.recyclerViewPodcast.scrollToPosition(0)
-                    }
+            binding.loadingIndicator.isVisible = uiState.isLoading
+            val newList = uiState.podcasts
+            if (newList.isNotEmpty() && newList != lastList) {
+                lastList = newList
+                podcastAdapter.submitList(newList.toList()) {
+                    binding.recyclerViewPodcast.scrollToPosition(0)
                 }
             }
             categoriesAdapter.submitList(uiState.categories)
@@ -130,36 +128,30 @@ class PodcastFragmentList : Fragment() {
             setNavigationOnClickListener {
                 Toast.makeText(requireContext(), "Configuración", Toast.LENGTH_SHORT).show()
             }
+            val bottomNav = requireActivity().findViewById<BottomNavigationView>(R.id.bottom_nav)
+            setupTopBarWithBottomNav(bottomNav)
         }
     }
 
-    fun setUpSearch() {
-        binding.searchBar.setOnClickListener {
-            navigateToSearchFragment()
-        }
+    private fun setUpSearch() {
+        binding.searchBar.setOnClickListener { navigateToSearchFragment() }
     }
 
     private fun navigateToPodcastDetail(podcastId: Int) {
         findNavController().navigate(
-            PodcastFragmentListDirections.actionFragmentPodcastListToFragmentPodcastDetail(
-                podcastId
-            )
+            PodcastFragmentListDirections.actionFragmentPodcastListToFragmentPodcastDetail(podcastId)
         )
     }
 
     private fun navigateToSearchFragment() {
         findNavController().navigate(R.id.action_fragmentPodcastList_to_searchFragment)
-
     }
 
     private fun navigateToSearchFiltered(categoryName: String) {
         findNavController().navigate(
-            PodcastFragmentListDirections.actionFragmentPodcastListToSearchFragment(
-                categoryName
-            )
+            PodcastFragmentListDirections.actionFragmentPodcastListToSearchFragment(categoryName)
         )
     }
-
 
     override fun onDestroyView() {
         super.onDestroyView()

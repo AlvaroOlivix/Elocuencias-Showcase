@@ -10,7 +10,6 @@ import kotlinx.coroutines.launch
 import org.dpg.flow_elocuencias_app.feature.category.domain.Category
 import org.dpg.flow_elocuencias_app.feature.category.domain.GetCategoriesListUseCase
 import org.dpg.flow_elocuencias_app.podcast.domain.GetLatestPodcastUseCase
-import org.dpg.flow_elocuencias_app.podcast.domain.GetPodcastListUseCase
 import org.dpg.flow_elocuencias_app.podcast.domain.GetRecommendedPodcastUseCase
 import org.dpg.flow_elocuencias_app.podcast.domain.Podcast
 import org.koin.android.annotation.KoinViewModel
@@ -18,7 +17,6 @@ import org.koin.android.annotation.KoinViewModel
 
 @KoinViewModel
 class PodcastListViewModel(
-    private val getPodcastListUseCase: GetPodcastListUseCase,
     private val getCategoriasUseCase: GetCategoriesListUseCase,
     private val getLatestPodcastUseCase: GetLatestPodcastUseCase,
     private val getRecommendedUseCase: GetRecommendedPodcastUseCase
@@ -27,43 +25,24 @@ class PodcastListViewModel(
     private val _uiState = MutableLiveData(UiState())
     val uiState: LiveData<UiState> get() = _uiState
 
-    fun loadPodcasts() {
-        _uiState.value = _uiState.value?.copy(isLoading = true)
-
-        viewModelScope.launch(Dispatchers.IO) {
-            try {
-                val podcasts = getPodcastListUseCase()
-                Log.d("PodcastViewModel", "Podcasts: ${podcasts.size}")
-                _uiState.postValue(
-                    _uiState.value?.copy(
-                        podcasts = podcasts,
-                        isLoading = false,
-                        error = null
-                    )
-                )
-            } catch (e: Exception) {
-                _uiState.postValue(
-                    _uiState.value?.copy(
-                        isLoading = false,
-                        error = e.message ?: "Error al cargar podcasts"
-                    )
-                )
-            }
-        }
-    }
+    private var firstLoadDone = false
 
     fun loadRecents() {
-        _uiState.value = _uiState.value?.copy(isLoading = true)
+
+        if (!firstLoadDone) {
+            _uiState.value = _uiState.value?.copy(isLoading = true)
+        }
 
         viewModelScope.launch(Dispatchers.IO) {
             try {
                 val recents = getLatestPodcastUseCase()
                 _uiState.postValue(
                     _uiState.value?.copy(
-                        isLoading = false,
-                        podcasts = recents
+                        podcasts = recents,
+                        isLoading = false
                     )
                 )
+                firstLoadDone = true
             } catch (e: Exception) {
                 _uiState.postValue(
                     _uiState.value?.copy(
@@ -76,27 +55,22 @@ class PodcastListViewModel(
     }
 
     fun loadRecommended() {
-        _uiState.value = _uiState.value?.copy(isLoading = true)
-
         viewModelScope.launch(Dispatchers.IO) {
             try {
                 val recommended = getRecommendedUseCase()
                 _uiState.postValue(
                     _uiState.value?.copy(
-                        podcasts = recommended,
-                        isLoading = false
+                        podcasts = recommended
                     )
                 )
             } catch (e: Exception) {
                 _uiState.postValue(
-                    _uiState.value?.copy(
-                        isLoading = false,
-                        error = e.message
-                    )
+                    _uiState.value?.copy(error = e.message)
                 )
             }
         }
     }
+
 
     fun loadCategories() {
         _uiState.value = _uiState.value?.copy(isLoadingCategories = true)
@@ -127,9 +101,9 @@ class PodcastListViewModel(
     data class UiState(
         val isLoading: Boolean = false,
         val podcasts: List<Podcast> = emptyList(),
+        val fullList: List<Podcast> = emptyList(),
         val error: String? = null,
         val categories: List<Category> = emptyList(),
         val isLoadingCategories: Boolean = false
     )
 }
-

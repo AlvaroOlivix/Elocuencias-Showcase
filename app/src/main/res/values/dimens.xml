@@ -10,6 +10,7 @@
     <dimen name="image_xxl">300dp</dimen>
     <dimen name="image_xl">200dp</dimen>
     <dimen name="image_xlmnos">180dp</dimen>
+    <dimen name="image_xlms">100dp</dimen>
     <dimen name="image_l">120dp</dimen>
     <dimen name="image_medium">48dp</dimen>
     <dimen name="image_small">32dp</dimen>
