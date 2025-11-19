@@ -35,7 +35,6 @@ class PodcastMiniPlayerFragment : Fragment() {
         binding.miniTitle.isSelected = true
 
     }
-
     private fun setUpObserver() {
         viewLifecycleOwner.lifecycleScope.launch {
             viewModel.uiState.collect { state ->
@@ -53,17 +52,14 @@ class PodcastMiniPlayerFragment : Fragment() {
             }
         }
     }
-
     private fun setupListeners() {
         binding.apply {
-            // Play/Pause
             playPause.setOnClickListener {
                 viewModel.togglePlayPause()
             }
             miniPlayerRoot.setOnClickListener {
                 val podcast = viewModel.uiState.value.currentPodcast ?: return@setOnClickListener
                 val navController = requireActivity().findNavController(R.id.nav_host_fragment)
-                // Navegar usando el ID del fragment de detalle y pasando argumentos
                 val bundle = bundleOf("podcastId" to podcast.id)
                 navController.navigate(R.id.fragmentPodcastDetail, bundle)
             }

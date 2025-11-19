@@ -18,14 +18,17 @@ class PodcastMiniPlayerViewModel : ViewModel() {
 
     private val _uiState = MutableStateFlow(PlayerUiState())
     val uiState: StateFlow<PlayerUiState> = _uiState
-
     private var mediaPlayer: MediaPlayer? = null
     private var progressJob: Job? = null
 
     fun playPodcast(podcast: Podcast) {
-        val current = _uiState.value.currentPodcast
+        val url = podcast.audioUrl
         if (_uiState.value.showingVideo) return
+        if (url.isNullOrEmpty()) {
+            return
+        }
 
+        val current = _uiState.value.currentPodcast
         if (current?.id != podcast.id) {
             _uiState.update {
                 it.copy(
@@ -37,17 +40,14 @@ class PodcastMiniPlayerViewModel : ViewModel() {
                     showMiniPlayer = true
                 )
             }
-
             mediaPlayer?.release()
             mediaPlayer = MediaPlayer().apply {
-                setDataSource(podcast.audioUrl)
+                setDataSource(url)
                 prepareAsync()
                 setOnPreparedListener { mp ->
                     start()
                     startProgressUpdates()
-                    _uiState.update {
-                        it.copy(isPlaying = true, duration = mp.duration)
-                    }
+                    _uiState.update { it.copy(isPlaying = true, duration = mp.duration) }
                 }
                 setOnCompletionListener {
                     _uiState.update { state ->
@@ -156,6 +156,7 @@ class PodcastMiniPlayerViewModel : ViewModel() {
             )
         }
     }
+
     fun toggleVideo(podcast: Podcast) {
         _uiState.update { state ->
             state.copy(

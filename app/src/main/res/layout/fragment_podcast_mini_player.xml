@@ -43,7 +43,7 @@
             android:layout_marginStart="@dimen/spacing_l"
             android:orientation="vertical"
             app:layout_constraintBottom_toBottomOf="@id/card_mini_image"
-            app:layout_constraintEnd_toStartOf="@id/closePlayer"
+            app:layout_constraintEnd_toStartOf="@id/playPause"
             app:layout_constraintStart_toEndOf="@id/card_mini_image"
             app:layout_constraintTop_toTopOf="@id/card_mini_image">
 
@@ -65,14 +65,13 @@
             style="?attr/materialIconButtonStyle"
             android:layout_width="wrap_content"
             android:layout_height="wrap_content"
-            android:layout_margin="@dimen/spacing_l"
             android:background="@android:color/transparent"
             android:contentDescription="@string/button"
             android:foreground="@null"
             app:icon="@drawable/ic_play_o"
             app:iconSize="@dimen/image_small"
             app:layout_constraintBottom_toBottomOf="parent"
-            app:layout_constraintEnd_toEndOf="parent"
+            app:layout_constraintEnd_toStartOf="@id/closePlayer"
             app:layout_constraintTop_toTopOf="parent" />
 
         <com.google.android.material.button.MaterialButton
@@ -80,16 +79,16 @@
             style="?attr/materialIconButtonStyle"
             android:layout_width="wrap_content"
             android:layout_height="wrap_content"
-            android:layout_marginEnd="8dp"
             android:background="@android:color/transparent"
             android:contentDescription="@string/button"
             android:foreground="@null"
+            android:layout_marginEnd="@dimen/spacing_l"
             app:icon="@drawable/ic_close"
             app:iconSize="@dimen/image_small"
             app:layout_constraintBottom_toBottomOf="parent"
-            app:layout_constraintEnd_toStartOf="@id/playPause"
+            app:layout_constraintEnd_toEndOf="parent"
             app:layout_constraintTop_toTopOf="parent"
-            app:layout_constraintVertical_bias="0.0" />
+            />
 
         <ProgressBar
             android:id="@+id/miniProgress"

@@ -12,6 +12,7 @@ import androidx.core.widget.addTextChangedListener
 import androidx.fragment.app.Fragment
 import androidx.navigation.fragment.findNavController
 import androidx.recyclerview.widget.LinearLayoutManager
+import com.google.android.gms.ads.AdRequest
 import com.google.android.material.bottomnavigation.BottomNavigationView
 import com.google.android.material.search.SearchView
 import org.dpg.flow_elocuencias_app.R
@@ -51,6 +52,8 @@ class ChannelFragmentList : Fragment() {
             searchBar.setOnClickListener { searchView.show() }
             feedBackLoading.isVisible = true
             rvChannels.isVisible = false
+                val adRequest = AdRequest.Builder().build()
+                publi3.loadAd(adRequest)
         }
 
         viewModel.loadChannels()

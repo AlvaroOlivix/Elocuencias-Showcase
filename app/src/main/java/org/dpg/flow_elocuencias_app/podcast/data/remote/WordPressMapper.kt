@@ -1,7 +1,5 @@
 package org.dpg.flow_elocuencias_app.podcast.data.remote
 
-import com.google.gson.JsonArray
-import com.google.gson.JsonPrimitive
 import org.dpg.flow_elocuencias_app.core.extension.extractAudioUrlJsoup
 import org.dpg.flow_elocuencias_app.feature.category.domain.Category
 import org.dpg.flow_elocuencias_app.podcast.domain.Podcast
@@ -23,7 +21,7 @@ fun WpPodcast.toPodcast(): Podcast {
     }
     val categories: List<Category> = embedded?.wpTerm
         ?.flatten()
-        ?.map { Category(it.id, it.name, it.count) }
+        ?.map { Category(it.id, it.name) }
         ?: emptyList()
     val mediaUrl = acf?.videoUrl
 

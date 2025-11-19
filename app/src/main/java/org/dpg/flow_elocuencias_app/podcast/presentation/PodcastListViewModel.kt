@@ -21,33 +21,27 @@ class PodcastListViewModel(
     private val getLatestPodcastUseCase: GetLatestPodcastUseCase,
     private val getRecommendedUseCase: GetRecommendedPodcastUseCase
 ) : ViewModel() {
-
     private val _uiState = MutableLiveData(UiState())
     val uiState: LiveData<UiState> get() = _uiState
-
     private var firstLoadDone = false
-
     fun loadRecents() {
 
         if (!firstLoadDone) {
             _uiState.value = _uiState.value?.copy(isLoading = true)
         }
-
         viewModelScope.launch(Dispatchers.IO) {
             try {
                 val recents = getLatestPodcastUseCase()
                 _uiState.postValue(
                     _uiState.value?.copy(
-                        podcasts = recents,
-                        isLoading = false
+                        podcasts = recents, isLoading = false
                     )
                 )
                 firstLoadDone = true
             } catch (e: Exception) {
                 _uiState.postValue(
                     _uiState.value?.copy(
-                        isLoading = false,
-                        error = e.message
+                        isLoading = false, error = e.message
                     )
                 )
             }
@@ -71,10 +65,8 @@ class PodcastListViewModel(
         }
     }
 
-
     fun loadCategories() {
         _uiState.value = _uiState.value?.copy(isLoadingCategories = true)
-
         viewModelScope.launch(Dispatchers.IO) {
             try {
                 val categories = getCategoriasUseCase()
@@ -83,8 +75,7 @@ class PodcastListViewModel(
                 }
                 _uiState.postValue(
                     _uiState.value?.copy(
-                        categories = categories,
-                        isLoadingCategories = false
+                        categories = categories, isLoadingCategories = false
                     )
                 )
             } catch (e: Exception) {
