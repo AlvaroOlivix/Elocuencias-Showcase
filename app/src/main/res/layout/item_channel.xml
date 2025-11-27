@@ -5,8 +5,10 @@
     style="@style/CardColored2"
     android:layout_width="match_parent"
     android:layout_height="wrap_content"
-    android:layout_margin="@dimen/spacing_xl"
-    app:cardCornerRadius="6dp">
+    android:layout_marginStart="@dimen/spacing_xl"
+    android:layout_marginEnd="@dimen/spacing_xl"
+    android:layout_marginTop="@dimen/spacing_l"
+    android:layout_marginBottom="@dimen/spacing_l"    app:cardCornerRadius="6dp">
 
     <androidx.constraintlayout.widget.ConstraintLayout
         android:layout_width="match_parent"
@@ -15,23 +17,30 @@
         <com.google.android.material.imageview.ShapeableImageView
             android:id="@+id/background_img"
             android:layout_width="match_parent"
-            android:layout_height="@dimen/tool_bar_height"
+            android:layout_height="0dp"
             android:scaleType="centerCrop"
+            app:layout_constraintDimensionRatio="42:9"
             app:layout_constraintEnd_toEndOf="parent"
             app:layout_constraintStart_toStartOf="parent"
             app:layout_constraintTop_toTopOf="parent" />
 
-        <com.google.android.material.textview.MaterialTextView
-            android:id="@+id/name_c"
-            android:layout_width="wrap_content"
+        <LinearLayout
+            android:layout_width="match_parent"
             android:layout_height="wrap_content"
-            android:ellipsize="end"
-            android:maxLines="1"
-            android:layout_margin="@dimen/spacing_m"
-            android:textSize="@dimen/text_l"
-            app:layout_constraintBottom_toBottomOf="parent"
-            app:layout_constraintTop_toBottomOf="@id/background_img"
-            app:layout_constraintEnd_toEndOf="@id/background_img"
-            app:layout_constraintStart_toStartOf="@id/background_img" />
+            android:gravity="center"
+            app:layout_constraintEnd_toEndOf="parent"
+            app:layout_constraintStart_toStartOf="parent"
+            app:layout_constraintTop_toBottomOf="@id/background_img">
+
+            <com.google.android.material.textview.MaterialTextView
+                android:id="@+id/name_c"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:layout_margin="@dimen/spacing_m"
+                android:ellipsize="end"
+                android:maxLines="1"
+                android:textSize="@dimen/text_l" />
+        </LinearLayout>
+
     </androidx.constraintlayout.widget.ConstraintLayout>
 </androidx.cardview.widget.CardView>

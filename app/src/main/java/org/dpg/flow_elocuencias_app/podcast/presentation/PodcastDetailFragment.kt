@@ -154,7 +154,6 @@ class PodcastDetailFragment : BottomSheetDialogFragment() {
         binding.apply {
             tvTitle.text = podcast.title
             tvDescription.text = podcast.content
-            tvAutor.text = podcast.authorName
             ivImage.loadLogo(podcast.imageUrl)
             tvDescription.post {
                 more.visibility = if (tvDescription.lineCount > 3) View.VISIBLE else View.GONE

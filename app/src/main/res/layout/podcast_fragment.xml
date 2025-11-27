@@ -6,8 +6,11 @@
     android:layout_height="match_parent">
 
     <include
-        android:id="@id/topBar"
-        layout="@layout/top_app_bar" />
+        android:id="@+id/topBar"
+        layout="@layout/top_app_bar"
+        app:layout_constraintEnd_toEndOf="parent"
+        app:layout_constraintStart_toStartOf="parent"
+        app:layout_constraintTop_toTopOf="parent" />
 
     <com.google.android.material.appbar.AppBarLayout
         android:id="@+id/appBar"
@@ -15,26 +18,31 @@
         android:layout_height="wrap_content"
         app:layout_constraintTop_toBottomOf="@id/topBar">
 
-        <com.google.android.material.search.SearchBar
-            android:id="@+id/search_bar"
+        <FrameLayout
             android:layout_width="match_parent"
-            android:layout_height="wrap_content"
-            android:hint="@string/search" />
+            android:layout_height="@dimen/tool_bar_height">
 
+            <com.google.android.material.search.SearchBar
+                android:id="@+id/search_bar"
+                android:layout_width="match_parent"
+                android:layout_height="match_parent"
+                android:hint="@string/search" />
+        </FrameLayout>
     </com.google.android.material.appbar.AppBarLayout>
 
     <com.google.android.gms.ads.AdView
         android:id="@+id/publi1"
-        android:layout_width="match_parent"
-        android:layout_height="@dimen/tool_bar_height"
-        app:adSize="FULL_BANNER"
+        android:layout_width="0dp"
+        android:layout_height="wrap_content"
+        app:adSize="BANNER"
         app:adUnitId="@string/admob_banner_id"
+        app:layout_constraintEnd_toEndOf="parent"
         app:layout_constraintStart_toStartOf="parent"
         app:layout_constraintTop_toBottomOf="@id/appBar" />
 
     <com.google.android.material.tabs.TabLayout
         android:id="@+id/tab"
-        android:layout_width="match_parent"
+        android:layout_width="0dp"
         android:layout_height="wrap_content"
         app:layout_constraintEnd_toEndOf="parent"
         app:layout_constraintStart_toStartOf="parent"
@@ -57,29 +65,30 @@
             android:layout_width="wrap_content"
             android:layout_height="wrap_content"
             android:text="@string/categorias" />
-
-
     </com.google.android.material.tabs.TabLayout>
-
 
     <androidx.recyclerview.widget.RecyclerView
         android:id="@+id/recyclerViewCats"
-        android:layout_width="match_parent"
+        android:layout_width="0dp"
         android:layout_height="0dp"
         android:layout_margin="@dimen/spacing_l"
         android:clipToPadding="false"
         android:visibility="gone"
         app:layout_constraintBottom_toBottomOf="parent"
+        app:layout_constraintEnd_toEndOf="parent"
+        app:layout_constraintStart_toStartOf="parent"
         app:layout_constraintTop_toBottomOf="@id/tab"
         tools:listitem="@layout/item_category" />
 
     <androidx.recyclerview.widget.RecyclerView
         android:id="@+id/recyclerViewPodcast"
-        android:layout_width="match_parent"
+        android:layout_width="0dp"
         android:layout_height="0dp"
         android:clipToPadding="false"
         android:visibility="visible"
         app:layout_constraintBottom_toBottomOf="parent"
+        app:layout_constraintEnd_toEndOf="parent"
+        app:layout_constraintStart_toStartOf="parent"
         app:layout_constraintTop_toBottomOf="@id/tab"
         tools:listitem="@layout/item_podcast" />
 
@@ -95,3 +104,4 @@
         app:layout_constraintTop_toTopOf="parent" />
 
 </androidx.constraintlayout.widget.ConstraintLayout>
+

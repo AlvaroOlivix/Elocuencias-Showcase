@@ -48,90 +48,91 @@
                     app:enableAutomaticInitialization="false" />
             </FrameLayout>
 
-            <com.google.android.material.card.MaterialCardView
-                android:id="@+id/cardYoutube"
-                android:layout_width="wrap_content"
+            <androidx.constraintlayout.widget.ConstraintLayout
+                android:id="@+id/constraint_comm"
+                android:layout_width="match_parent"
                 android:layout_height="wrap_content"
-                android:layout_margin="@dimen/spacing_xl"
-                android:layout_marginBottom="@dimen/spacing_xl"
-                android:clickable="true"
-                android:focusable="true"
-                android:visibility="visible"
-                app:cardBackgroundColor="#C0000000"
-                app:cardCornerRadius="40dp"
-                app:layout_constraintStart_toStartOf="parent"
-                app:layout_constraintTop_toBottomOf="@id/videoContainer"
-                app:strokeWidth="0dp">
+                android:layout_marginStart="@dimen/spacing_xl"
+                android:layout_marginTop="@dimen/spacing_xl"
+                android:layout_marginEnd="@dimen/spacing_xl"
+                app:layout_constraintTop_toBottomOf="@id/videoContainer">
 
-                <androidx.constraintlayout.widget.ConstraintLayout
-                    android:layout_width="match_parent"
-                    android:layout_height="match_parent">
+                <com.google.android.material.card.MaterialCardView
+                    android:id="@+id/cardYoutube"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:clickable="true"
+                    android:focusable="true"
+                    android:visibility="visible"
+                    app:cardBackgroundColor="#C0000000"
+                    app:cardCornerRadius="16dp"
+                    app:layout_constraintStart_toStartOf="parent"
+                    app:layout_constraintTop_toTopOf="parent"
+                    app:strokeWidth="0dp">
 
-                    <com.google.android.material.button.MaterialButton
-                        android:id="@+id/video_panorama"
-                        style="?attr/materialIconButtonStyle"
-                        android:layout_width="32dp"
-                        android:layout_height="32dp"
-                        android:layout_marginStart="@dimen/spacing_xl"
-                        android:background="@android:color/transparent"
-                        android:contentDescription="@string/button"
-                        app:icon="@drawable/ic_panorama"
-                        app:iconGravity="textStart"
-                        app:iconSize="32dp"
-                        app:iconTint="@color/primary"
-                        app:layout_constraintStart_toStartOf="parent"
-                        app:layout_constraintTop_toTopOf="parent" />
-
-                    <com.google.android.material.textview.MaterialTextView
-                        android:id="@+id/change"
+                    <LinearLayout
                         android:layout_width="wrap_content"
                         android:layout_height="wrap_content"
                         android:layout_marginStart="@dimen/spacing_m"
-                        android:layout_marginEnd="22dp"
-                        android:text="@string/change_video"
-                        android:textColor="@color/md_theme_Background3"
-                        app:layout_constraintBottom_toBottomOf="@id/video_panorama"
-                        app:layout_constraintEnd_toEndOf="parent"
-                        app:layout_constraintStart_toEndOf="@id/video_panorama"
-                        app:layout_constraintTop_toTopOf="@id/video_panorama" />
+                        android:layout_marginEnd="@dimen/spacing_m"
+                        android:gravity="center_vertical"
+                        android:orientation="horizontal"
+                        android:padding="@dimen/spacing_m">
 
-                    <com.google.android.material.button.MaterialButton
-                        android:id="@+id/video_youtube"
-                        style="?attr/materialIconButtonStyle"
-                        android:layout_width="20dp"
-                        android:layout_height="20dp"
-                        android:background="@android:color/transparent"
-                        android:contentDescription="@string/button"
-                        app:icon="@drawable/ic_play_o"
-                        app:iconGravity="textStart"
-                        app:iconSize="20dp"
-                        app:iconTint="@color/primary"
-                        app:layout_constraintBottom_toBottomOf="@id/video_panorama"
-                        app:layout_constraintEnd_toEndOf="@id/video_panorama"
-                        app:layout_constraintStart_toStartOf="@id/video_panorama"
-                        app:layout_constraintTop_toTopOf="@id/video_panorama" />
-                </androidx.constraintlayout.widget.ConstraintLayout>
+                        <FrameLayout
+                            android:layout_width="32dp"
+                            android:layout_height="32dp">
 
-            </com.google.android.material.card.MaterialCardView>
+                            <com.google.android.material.button.MaterialButton
+                                android:id="@+id/video_panorama"
+                                style="?attr/materialIconButtonStyle"
+                                android:layout_width="match_parent"
+                                android:layout_height="match_parent"
+                                android:background="@android:color/transparent"
+                                android:contentDescription="@string/button"
+                                app:icon="@drawable/ic_panorama"
+                                app:iconGravity="textStart"
+                                app:iconSize="32dp"
+                                app:iconTint="@color/primary" />
 
-            <androidx.constraintlayout.widget.ConstraintLayout
-                android:id="@+id/commentConstraint"
-                android:layout_width="120dp"
-                android:layout_height="80dp"
-                android:layout_margin="@dimen/spacing_xl"
-                app:layout_constraintEnd_toEndOf="parent"
-                app:layout_constraintTop_toBottomOf="@id/videoContainer">
+                            <com.google.android.material.button.MaterialButton
+                                android:id="@+id/video_youtube"
+                                style="?attr/materialIconButtonStyle"
+                                android:layout_width="20dp"
+                                android:layout_height="20dp"
+                                android:layout_gravity="center"
+                                android:background="@android:color/transparent"
+                                android:contentDescription="@string/button"
+                                app:icon="@drawable/ic_play_o"
+                                app:iconGravity="textStart"
+                                app:iconSize="20dp"
+                                app:iconTint="@color/primary" />
+
+                        </FrameLayout>
+
+                        <!-- TEXTO A LA DERECHA -->
+                        <com.google.android.material.textview.MaterialTextView
+                            android:id="@+id/change"
+                            android:layout_width="wrap_content"
+                            android:layout_height="wrap_content"
+                            android:layout_marginStart="@dimen/spacing_m"
+                            android:text="@string/change_video"
+                            android:textColor="@color/md_theme_Background3"
+                            android:textSize="14sp" />
+
+                    </LinearLayout>
+
+                </com.google.android.material.card.MaterialCardView>
 
                 <com.google.android.material.button.MaterialButton
                     android:id="@+id/commentBtn"
                     style="?attr/materialIconButtonStyle"
                     android:layout_width="wrap_content"
-                    android:layout_height="wrap_content"
+                    android:layout_height="40dp"
                     android:contentDescription="@string/button"
                     app:icon="@drawable/ic_chat"
                     app:iconSize="@dimen/image_small"
-                    app:layout_constraintEnd_toEndOf="parent"
-                    app:layout_constraintStart_toStartOf="parent"
+                    app:layout_constraintStart_toStartOf="@id/comment"
                     app:layout_constraintTop_toTopOf="parent" />
 
                 <com.google.android.material.textview.MaterialTextView
@@ -141,47 +142,40 @@
                     android:layout_marginEnd="@dimen/spacing_m"
                     android:text="@string/_0"
                     app:layout_constraintEnd_toStartOf="@id/comment"
-                    app:layout_constraintStart_toStartOf="@id/commentBtn"
                     app:layout_constraintTop_toBottomOf="@id/commentBtn" />
 
                 <com.google.android.material.textview.MaterialTextView
                     android:id="@+id/comment"
                     android:layout_width="wrap_content"
                     android:layout_height="wrap_content"
+                    android:layout_marginStart="@dimen/spacing_l"
                     android:text="@string/comments_lowcase"
-                    app:layout_constraintEnd_toEndOf="@id/commentBtn"
-                    app:layout_constraintStart_toEndOf="@id/comments_nmb"
+                    app:layout_constraintEnd_toEndOf="parent"
                     app:layout_constraintTop_toBottomOf="@id/commentBtn" />
+
 
             </androidx.constraintlayout.widget.ConstraintLayout>
 
 
             <TextView
                 android:id="@+id/tvTitle"
-                android:layout_width="0dp"
+                android:layout_width="match_parent"
                 android:layout_height="wrap_content"
-                android:layout_margin="@dimen/spacing_xl"
+                android:layout_marginStart="@dimen/spacing_xl"
+                android:layout_marginEnd="@dimen/spacing_xl"
+                android:layout_marginBottom="@dimen/spacing_xl"
                 android:text="@string/fragment_1_podcast"
                 android:textSize="@dimen/text_xxl"
                 android:textStyle="bold"
-                app:layout_constraintEnd_toStartOf="@id/commentConstraint"
                 app:layout_constraintStart_toStartOf="parent"
-                app:layout_constraintTop_toBottomOf="@id/cardYoutube" />
-
-            <TextView
-                android:id="@+id/tvAutor"
-                android:layout_width="match_parent"
-                android:layout_height="wrap_content"
-                android:layout_margin="@dimen/spacing_xl"
-                android:text="@string/autor"
-                app:layout_constraintTop_toBottomOf="@id/tvTitle" />
+                app:layout_constraintTop_toBottomOf="@id/constraint_comm" />
 
             <SeekBar
                 android:id="@+id/progress_bar"
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
                 android:layout_marginTop="@dimen/spacing_xl"
-                app:layout_constraintTop_toBottomOf="@id/tvAutor" />
+                app:layout_constraintTop_toBottomOf="@id/tvTitle" />
 
             <TextView
                 android:id="@+id/tvCurrentTime"
@@ -278,8 +272,8 @@
                 android:layout_height="wrap_content"
                 app:adSize="BANNER"
                 app:adUnitId="@string/admob_banner_id"
-                app:layout_constraintTop_toBottomOf="@id/divider1"
-                app:layout_constraintBottom_toTopOf="@id/divider2"/>
+                app:layout_constraintBottom_toTopOf="@id/divider2"
+                app:layout_constraintTop_toBottomOf="@id/divider1" />
 
             <com.google.android.material.divider.MaterialDivider
                 android:id="@+id/divider2"
