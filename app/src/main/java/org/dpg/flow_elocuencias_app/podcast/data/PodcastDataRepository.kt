@@ -31,10 +31,9 @@ class PodcastDataRepository(
         cachedPodcasts = local
         val lastUpdate = cacheInfoDataSource.getLastUpdated("podcast_list") ?: 0L
         val now = System.currentTimeMillis()
-        val threeDaysMillis = 3 * 60 * 60 * 1000L
+        val cacheExpiration = 30 * 60 * 1000L
 
-        if (now - lastUpdate > threeDaysMillis) {
-            Log.d("PodcastRepository", "Cache expired, fetching from remote")
+        if (now - lastUpdate > cacheExpiration) {
             try {
                 val response = remoteDataSource.fetchAllPodcasts(page = 1, perPage = PAGE_SIZE)
                 if (response.isSuccessful) {
@@ -57,8 +56,6 @@ class PodcastDataRepository(
             } catch (e: Exception) {
                 Log.e("PodcastRepository", "Error fetching podcasts from remote", e)
             }
-        } else {
-            Log.d("PodcastRepository", "Cache is still valid, using local podcasts")
         }
         return cachedPodcasts
     }
@@ -66,7 +63,6 @@ class PodcastDataRepository(
     private fun preloadRemainingPodcastsAsync() {
         CoroutineScope(Dispatchers.IO).launch {
             try {
-                Log.d("PodcastRepository", "Preloading remaining podcasts...")
                 val local = localDataSource.getAll()
                 val localIds = local.map { it.id }.toSet()
 
@@ -78,9 +74,6 @@ class PodcastDataRepository(
                         if (newItems.isEmpty()) break
 
                         localDataSource.saveAll(newItems)
-                        Log.d(
-                            "PodcastRepository", "Saved ${newItems.size} podcasts from page $page"
-                        )
                     } else {
                         Log.e(
                             "PodcastRepository", "Error preloading page $page: ${response.code()}"
@@ -88,11 +81,9 @@ class PodcastDataRepository(
                         break
                     }
                 }
-
                 cacheInfoDataSource.insertCacheInfo(
                     CacheInfo("podcast_list", System.currentTimeMillis())
                 )
-                Log.d("PodcastRepository", "Finished preloading all podcasts")
             } catch (e: Exception) {
                 Log.e("PodcastRepository", "Error preloading podcasts", e)
             }
@@ -107,29 +98,6 @@ class PodcastDataRepository(
     override suspend fun getPodcastById(id: Int): Podcast {
         cachedPodcasts.firstOrNull { it.id == id }?.let { return it }
         localDataSource.getPodcastById(id).let { return it }
-    }
-
-    override suspend fun updateRecentPodcasts(limit: Int) {
-        try {
-            val response = remoteDataSource.fetchLatestPodcasts(limit)
-            if (response.isSuccessful) {
-                val latest = response.body()?.map { it.toPodcast() } ?: emptyList()
-                val local = localDataSource.getAll()
-
-                val newPodcasts = latest.filter { fetched ->
-                    local.none { it.id == fetched.id }
-                }
-
-                if (newPodcasts.isNotEmpty()) {
-                    cachedPodcasts = (newPodcasts + local).take(1000)
-                    localDataSource.saveAll(newPodcasts)
-                }
-            } else {
-                Log.e("PodcastRepository", "Error updateRecent: ${response.code()}")
-            }
-        } catch (e: Exception) {
-            Log.e("PodcastRepository", "Error updating recent podcasts", e)
-        }
     }
 
     override suspend fun getRecommendedPodcasts(): List<Podcast> {

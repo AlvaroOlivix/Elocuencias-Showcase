@@ -7,5 +7,6 @@ data class Channel(
     val backgroundUrl: String?,
     val description: String,
     val podcastsIds: List<Int>,
-    val link: String
+    val link: String,
+    val date: String,
 )

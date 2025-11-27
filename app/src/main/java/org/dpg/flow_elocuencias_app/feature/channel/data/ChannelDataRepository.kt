@@ -4,6 +4,7 @@ import android.util.Log
 import kotlinx.coroutines.CoroutineScope
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.launch
+import org.dpg.flow_elocuencias_app.core.extension.toDateMillis
 import org.dpg.flow_elocuencias_app.feature.channel.data.local.room.DbChannelLocalDataSource
 import org.dpg.flow_elocuencias_app.feature.channel.data.remote.ChannelRemoteDataSource
 import org.dpg.flow_elocuencias_app.feature.channel.domain.Channel
@@ -30,12 +31,11 @@ class ChannelDataRepository(
             val lastUpdated = cacheData.getLastUpdated(TABLE_KEY_CHANNELS) ?: 0L
             val now = System.currentTimeMillis()
             val cacheValid = (now - lastUpdated) < CACHE_DURATION_CHANNELS
+
             if (cacheValid) {
-                Log.d("ChannelRepo", "Cache válido. Cargando desde Room (${local.size} canales)")
-                onPageLoaded(local)
-                return local
-            } else {
-                Log.d("ChannelRepo", "Cache expirado. Debe actualizarse desde remoto.")
+                val sorted = local.sortedByDescending { it.date.toDateMillis() }
+                onPageLoaded(sorted)
+                return sorted
             }
         }
         val (firstPage, totalPages) = remoteDataSource.fetchChannels(
@@ -51,17 +51,16 @@ class ChannelDataRepository(
     }
 
     private fun preloadRemainingPages(
-        totalPages: Int, onPageLoaded: (List<Channel>) -> Unit
+        totalPages: Int,
+        onPageLoaded: (List<Channel>) -> Unit
     ) {
         CoroutineScope(Dispatchers.IO).launch {
             for (page in 2..totalPages) {
                 try {
-                    val (channels, _) = remoteDataSource.fetchChannels(
-                        page = page, perPage = PAGE_SIZE_C
-                    )
+                    val (channels, _) = remoteDataSource.fetchChannels(page, PAGE_SIZE_C)
                     if (channels.isEmpty()) break
                     localDataSource.saveAll(channels)
-                    onPageLoaded(channels)
+                    onPageLoaded(channels.sortedByDescending { it.date.toDateMillis()})
                 } catch (e: Exception) {
                     Log.e("ChannelRepo", "Error preload página $page: ${e.message}")
                     break

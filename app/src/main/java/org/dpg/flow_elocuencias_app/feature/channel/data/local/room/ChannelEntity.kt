@@ -14,5 +14,6 @@ data class ChannelEntity(
     @ColumnInfo(name = "background_url") val backgroundUrl: String? = null,
     @ColumnInfo(name = "description") val description: String,
     @ColumnInfo(name = "podcastsIds") val podcastsIds: List<Int> =emptyList(),
-    @ColumnInfo(name = "link") val link: String
+    @ColumnInfo(name = "link") val link: String,
+    @ColumnInfo(name = "date") val date: String,
     )
