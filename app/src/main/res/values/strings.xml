@@ -62,4 +62,6 @@
     <string name="instructions">Aquí se incluirán instrucciones sobre cómo usar la sección de perfil, cómo editar tu cuenta, ver tus podcasts y cualquier información útil para el usuario.</string>
     <string name="cerrar">Cerrar</string>
     <string name="channel_podcasts">Podcasts del canal</string>
+    <string name="error_de_servidor">Error de Servidor, porfavor intentelo más tarde</string>
+    <string name="reintentar">Reintentar</string>
 </resources>
