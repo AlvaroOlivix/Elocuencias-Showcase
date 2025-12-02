@@ -1,11 +1,13 @@
 package org.dpg.flow_elocuencias_app.feature.channel.presentation
 
+import android.util.Log
 import androidx.lifecycle.LiveData
 import androidx.lifecycle.MutableLiveData
 import androidx.lifecycle.ViewModel
 import androidx.lifecycle.viewModelScope
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.launch
+import org.dpg.flow_elocuencias_app.core.domain.model.AppError
 import org.dpg.flow_elocuencias_app.feature.channel.domain.Channel
 import org.dpg.flow_elocuencias_app.feature.channel.domain.GetChannelByIdUseCase
 import org.dpg.flow_elocuencias_app.podcast.domain.GetPodcastByChannelId
@@ -35,11 +37,12 @@ class ChannelDetailViewModel(
                     )
                 )
             } catch (e: Exception) {
+                Log.e("ChannelDetailViewModel", "Error loading podcasts", e)
                 _uiState.postValue(
                     UiState(
                         podcasts = emptyList(),
                         isLoading = false,
-                        error = e.message
+                        error = AppError.UnknownError
                     )
                 )
             }
@@ -48,7 +51,7 @@ class ChannelDetailViewModel(
 
     data class UiState(
         val isLoading: Boolean = false,
-        val error: String? = null,
+        val error: AppError? = null,
         val podcasts: List<Podcast> = emptyList(),
         val channel: Channel? = null
     )

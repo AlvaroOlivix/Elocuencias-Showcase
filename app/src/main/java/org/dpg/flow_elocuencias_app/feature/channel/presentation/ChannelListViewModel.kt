@@ -8,6 +8,7 @@ import androidx.lifecycle.viewModelScope
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.flow.first
 import kotlinx.coroutines.launch
+import org.dpg.flow_elocuencias_app.core.domain.model.AppError
 import org.dpg.flow_elocuencias_app.feature.channel.domain.Channel
 import org.dpg.flow_elocuencias_app.feature.channel.domain.GetChannelsSortedByPodcastUseCase
 import org.dpg.flow_elocuencias_app.feature.channel.domain.SearchChannelsUseCase
@@ -51,13 +52,20 @@ class ChannelListViewModel(
             } catch (e: Exception) {
                 Log.e("ChannelListViewModel", "Error searching channels", e)
                 _searchResults.postValue(emptyList())
+                Log.e("ChannelListViewModel", "Error searching channels", e)
+                _uiState.postValue(
+                    UiState(
+                        channels = emptyList(),
+                        error = AppError.UnknownError
+                    )
+                )
             }
         }
     }
 
     data class UiState(
         val isLoading: Boolean = false,
-        val error: String? = null,
+        val error: AppError? = null,
         val channels: List<Channel> = emptyList()
     )
 }
