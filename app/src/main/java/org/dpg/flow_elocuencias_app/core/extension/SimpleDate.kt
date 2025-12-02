@@ -9,3 +9,11 @@ fun formatDate(date: String): String {
     val outputFormat = SimpleDateFormat("dd/MM/yyyy HH:mm", Locale.getDefault())
     return dateF?.let { outputFormat.format(it) } ?: date
 }
+fun String.toDateMillis(): Long {
+    return try {
+        val inputFormat = SimpleDateFormat("yyyy-MM-dd'T'HH:mm:ss", Locale.getDefault())
+        inputFormat.parse(this)?.time ?: 0L
+    } catch (e: Exception) {
+        0L
+    }
+}

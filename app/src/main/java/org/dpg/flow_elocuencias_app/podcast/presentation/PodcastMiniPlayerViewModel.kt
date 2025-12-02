@@ -10,6 +10,7 @@ import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.StateFlow
 import kotlinx.coroutines.flow.update
 import kotlinx.coroutines.launch
+import org.dpg.flow_elocuencias_app.core.domain.model.AppError
 import org.dpg.flow_elocuencias_app.podcast.domain.Podcast
 import org.koin.android.annotation.KoinViewModel
 
@@ -174,6 +175,7 @@ class PodcastMiniPlayerViewModel : ViewModel() {
         val currentPosition: Int = 0,
         val duration: Int = 0,
         val showingVideo: Boolean = false,
-        val videoUrl: String? = null
+        val videoUrl: String? = null,
+        val error: AppError? = null
     )
 }

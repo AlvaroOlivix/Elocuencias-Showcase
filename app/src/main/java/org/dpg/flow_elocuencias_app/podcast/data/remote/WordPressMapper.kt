@@ -38,7 +38,8 @@ fun WpPodcast.toPodcast(): Podcast {
         owner = owner,
         categories = categories,
         mediaUrl = mediaUrl,
-        channelIdList = acf?.channelIdList ?: emptyList()
+        channelIdList = acf?.channelIdList ?: emptyList(),
+        link = link
     )
 }
 

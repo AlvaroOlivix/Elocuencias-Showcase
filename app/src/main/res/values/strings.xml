@@ -54,12 +54,14 @@
     <string name="preload">La carga de canales puede demorar unos segundos</string>
     <string name="preload_channels">No hay podcasts disponibles para este canal</string>
     <string name="id">ID:</string>
-    <string name="name">Name:</string>
-    <string name="slug">Slug:</string>
+    <string name="name">Nombre:</string>
+    <string name="slug">Usuario:</string>
     <string name="email">Email:</string>
     <string name="roles">Roles:</string>
-    <string name="capabilities">Capabilities:</string>
+    <string name="capabilities">Capacidades:</string>
     <string name="instructions">Aquí se incluirán instrucciones sobre cómo usar la sección de perfil, cómo editar tu cuenta, ver tus podcasts y cualquier información útil para el usuario.</string>
     <string name="cerrar">Cerrar</string>
     <string name="channel_podcasts">Podcasts del canal</string>
+    <string name="error_de_servidor">Error de Servidor, porfavor intentelo más tarde</string>
+    <string name="reintentar">Reintentar</string>
 </resources>

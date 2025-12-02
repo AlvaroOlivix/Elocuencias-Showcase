@@ -9,7 +9,8 @@
         android:id="@+id/top_bar"
         layout="@layout/top_app_bar"
         android:layout_width="match_parent"
-        android:layout_height="wrap_content" />
+        android:layout_height="wrap_content"
+        app:layout_constraintTop_toTopOf="parent" />
 
     <com.google.android.material.appbar.AppBarLayout
         android:id="@+id/appBar"
@@ -17,19 +18,23 @@
         android:layout_height="wrap_content"
         app:layout_constraintTop_toBottomOf="@id/top_bar">
 
-        <com.google.android.material.search.SearchBar
-            android:id="@+id/search_bar"
+        <FrameLayout
             android:layout_width="match_parent"
-            android:layout_height="wrap_content"
-            android:hint="@string/search_channels" />
+            android:layout_height="@dimen/tool_bar_height">
 
+            <com.google.android.material.search.SearchBar
+                android:id="@+id/search_bar"
+                android:layout_width="match_parent"
+                android:layout_height="match_parent"
+                android:hint="@string/search_channels" />
+        </FrameLayout>
     </com.google.android.material.appbar.AppBarLayout>
 
     <com.google.android.gms.ads.AdView
         android:id="@+id/publi3"
         android:layout_width="match_parent"
-        android:layout_height="@dimen/tool_bar_height"
-        app:adSize="FULL_BANNER"
+        android:layout_height="wrap_content"
+        app:adSize="BANNER"
         app:adUnitId="@string/admob_banner_id"
         app:layout_constraintStart_toStartOf="parent"
         app:layout_constraintTop_toBottomOf="@id/appBar" />
@@ -62,6 +67,7 @@
         android:id="@+id/swipeRefresh"
         android:layout_width="match_parent"
         android:layout_height="0dp"
+        app:layout_constraintBottom_toBottomOf="parent"
         app:layout_constraintTop_toBottomOf="@id/publi3">
 
         <androidx.recyclerview.widget.RecyclerView
@@ -74,7 +80,7 @@
 
     <TextView
         android:id="@+id/feedBackLoading"
-        android:layout_width="@dimen/image_xl"
+        android:layout_width="wrap_content"
         android:layout_height="wrap_content"
         android:text="@string/preload"
         android:textAlignment="center"

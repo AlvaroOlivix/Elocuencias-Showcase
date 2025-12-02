@@ -13,10 +13,4 @@ interface WordPressApi {
         @Query("page") page: Int = 1,
         @Query("_embed") embed: Boolean = true
     ): Response<List<WpPodcast>>
-
-    @GET("wp-json/wp/v2/podcast")
-    suspend fun getLatestPodcasts(
-        @Query("per_page") limit: Int = 30,
-        @Query("_embed") embed: Boolean = true
-    ): Response<List<WpPodcast>>
 }
