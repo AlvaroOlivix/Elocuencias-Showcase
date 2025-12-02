@@ -1,5 +1,6 @@
 package org.dpg.flow_elocuencias_app.podcast.presentation
 
+import android.content.Intent
 import android.content.res.Resources
 import android.os.Bundle
 import android.view.LayoutInflater
@@ -267,14 +268,22 @@ class PodcastDetailFragment : BottomSheetDialogFragment() {
             setOnMenuItemClickListener { item ->
                 when (item.itemId) {
                     R.id.action_dowwnload -> {
-                        Toast.makeText(requireContext(), "Descargando...", Toast.LENGTH_SHORT)
-                            .show()
+                        Toast.makeText(requireContext(), "Descargando...", Toast.LENGTH_SHORT).show()
                         true
                     }
 
                     R.id.action_share -> {
-                        Toast.makeText(requireContext(), "Compartir con...", Toast.LENGTH_SHORT)
-                            .show()
+                        currentDetailPodcast?.link?.let { url ->
+                            val shareIntent = Intent(Intent.ACTION_SEND).apply {
+                                type = "text/plain"
+                                putExtra(Intent.EXTRA_SUBJECT, currentDetailPodcast?.title)
+                                putExtra(Intent.EXTRA_TEXT, url)
+                            }
+                            val chooser = Intent.createChooser(shareIntent, "Compartir podcast")
+                            startActivity(chooser)
+                        } ?: run {
+                            Toast.makeText(requireContext(), "No hay enlace para compartir", Toast.LENGTH_SHORT).show()
+                        }
                         true
                     }
 

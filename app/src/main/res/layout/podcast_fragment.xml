@@ -71,7 +71,7 @@
         android:id="@+id/recyclerViewCats"
         android:layout_width="0dp"
         android:layout_height="0dp"
-        android:layout_margin="@dimen/spacing_l"
+        android:layout_margin="@dimen/spacing_xl"
         android:clipToPadding="false"
         android:visibility="gone"
         app:layout_constraintBottom_toBottomOf="parent"

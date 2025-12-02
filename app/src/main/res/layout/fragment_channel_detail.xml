@@ -49,18 +49,6 @@
         app:layout_constraintTop_toBottomOf="@id/textChannelTitle"
         app:layout_constraintBottom_toBottomOf="@id/imageChannelLogo"/>
 
-    <TextView
-        android:id="@+id/textChannelLink"
-        android:layout_width="0dp"
-        android:layout_height="wrap_content"
-        android:layout_marginTop="@dimen/spacing_l"
-        android:ellipsize="end"
-        android:maxLines="1"
-        android:textColor="?attr/colorPrimary"
-        android:textSize="@dimen/text_m"
-        app:layout_constraintEnd_toEndOf="parent"
-        app:layout_constraintStart_toStartOf="parent"
-        app:layout_constraintTop_toBottomOf="@id/imageChannelLogo" />
 
     <View
         android:id="@+id/divider"
@@ -70,7 +58,7 @@
         android:background="?attr/colorOutline"
         app:layout_constraintEnd_toEndOf="parent"
         app:layout_constraintStart_toStartOf="parent"
-        app:layout_constraintTop_toBottomOf="@id/textChannelLink" />
+        app:layout_constraintTop_toBottomOf="@id/imageChannelLogo" />
 
     <TextView
         android:id="@+id/textPodcastsLabel"

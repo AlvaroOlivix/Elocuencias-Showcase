@@ -8,7 +8,6 @@ import org.dpg.flow_elocuencias_app.podcast.data.local.DbPodcastDataSource
 import org.dpg.flow_elocuencias_app.podcast.data.local.cache.CacheInfo
 import org.dpg.flow_elocuencias_app.podcast.data.local.cache.CacheInfoDataSource
 import org.dpg.flow_elocuencias_app.podcast.data.remote.PodcastDataSource
-import org.dpg.flow_elocuencias_app.podcast.data.remote.toPodcast
 import org.dpg.flow_elocuencias_app.podcast.domain.Podcast
 import org.dpg.flow_elocuencias_app.podcast.domain.PodcastRepository
 import org.koin.core.annotation.Single
@@ -21,8 +20,7 @@ const val PAGE_SIZE = 100
 class PodcastDataRepository(
     private val remoteDataSource: PodcastDataSource,
     private val localDataSource: DbPodcastDataSource,
-    private val cacheInfoDataSource: CacheInfoDataSource
-) : PodcastRepository {
+    private val cacheInfoDataSource: CacheInfoDataSource) : PodcastRepository {
 
     private var cachedPodcasts: List<Podcast> = emptyList()
 
@@ -32,27 +30,17 @@ class PodcastDataRepository(
         val lastUpdate = cacheInfoDataSource.getLastUpdated("podcast_list") ?: 0L
         val now = System.currentTimeMillis()
         val cacheExpiration = 30 * 60 * 1000L
-
         if (now - lastUpdate > cacheExpiration) {
             try {
-                val response = remoteDataSource.fetchAllPodcasts(page = 1, perPage = PAGE_SIZE)
-                if (response.isSuccessful) {
-                    val fetched = response.body()?.map { it.toPodcast() } ?: emptyList()
-                    val localIds = local.map { it.id }.toSet()
-                    val newPodcasts = fetched.filter { !localIds.contains(it.id) }
-
-                    if (newPodcasts.isNotEmpty()) {
-                        localDataSource.saveAll(newPodcasts)
-                        cachedPodcasts = (newPodcasts + local).take(MAX_PODCASTS)
-                        cacheInfoDataSource.insertCacheInfo(CacheInfo("podcast_list", now))
-                    }
-                    preloadRemainingPodcastsAsync()
-                } else {
-                    Log.e(
-                        "PodcastRepository",
-                        "❌ Error remoto: ${response.code()} ${response.message()}"
-                    )
+                val fetched = remoteDataSource.fetchAllPodcasts(page = 1, perPage = PAGE_SIZE)
+                val localIds = local.map { it.id }.toSet()
+                val newPodcasts = fetched.filter { it.id !in localIds }
+                if (newPodcasts.isNotEmpty()) {
+                    localDataSource.saveAll(newPodcasts)
+                    cachedPodcasts = (newPodcasts + local).take(MAX_PODCASTS)
+                    cacheInfoDataSource.insertCacheInfo(CacheInfo("podcast_list", now))
                 }
+                preloadRemainingPodcastsAsync()
             } catch (e: Exception) {
                 Log.e("PodcastRepository", "Error fetching podcasts from remote", e)
             }
@@ -65,21 +53,12 @@ class PodcastDataRepository(
             try {
                 val local = localDataSource.getAll()
                 val localIds = local.map { it.id }.toSet()
-
                 for (page in 2..(MAX_PODCASTS / PAGE_SIZE)) {
-                    val response = remoteDataSource.fetchAllPodcasts(page, PAGE_SIZE)
-                    if (response.isSuccessful) {
-                        val fetched = response.body()?.map { it.toPodcast() } ?: emptyList()
-                        val newItems = fetched.filter { it.id !in localIds }
-                        if (newItems.isEmpty()) break
+                    val fetched = remoteDataSource.fetchAllPodcasts(page, PAGE_SIZE)
+                    val newItems = fetched.filter { it.id !in localIds }
+                    if (newItems.isEmpty()) break
 
-                        localDataSource.saveAll(newItems)
-                    } else {
-                        Log.e(
-                            "PodcastRepository", "Error preloading page $page: ${response.code()}"
-                        )
-                        break
-                    }
+                    localDataSource.saveAll(newItems)
                 }
                 cacheInfoDataSource.insertCacheInfo(
                     CacheInfo("podcast_list", System.currentTimeMillis())
@@ -97,7 +76,7 @@ class PodcastDataRepository(
 
     override suspend fun getPodcastById(id: Int): Podcast {
         cachedPodcasts.firstOrNull { it.id == id }?.let { return it }
-        localDataSource.getPodcastById(id).let { return it }
+        return localDataSource.getPodcastById(id)
     }
 
     override suspend fun getRecommendedPodcasts(): List<Podcast> {

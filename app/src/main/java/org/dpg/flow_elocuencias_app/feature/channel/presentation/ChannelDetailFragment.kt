@@ -5,6 +5,7 @@ import android.os.Bundle
 import android.view.LayoutInflater
 import android.view.View
 import android.view.ViewGroup
+import androidx.activity.OnBackPressedCallback
 import androidx.appcompat.content.res.AppCompatResources.getDrawable
 import androidx.core.net.toUri
 import androidx.core.text.HtmlCompat
@@ -35,7 +36,7 @@ class ChannelDetailFragment() : Fragment() {
         inflater: LayoutInflater,
         container: ViewGroup?,
         savedInstanceState: Bundle?
-    ): View? {
+    ): View {
         _binding = FragmentChannelDetailBinding.inflate(inflater, container, false)
         return binding.root
     }
@@ -45,10 +46,17 @@ class ChannelDetailFragment() : Fragment() {
         adapterC = PodcastAdapterChannel {
             navigationToDetailPodcast(it.id)
         }
+        requireActivity().onBackPressedDispatcher.addCallback(
+            viewLifecycleOwner,
+            object : OnBackPressedCallback(true) {
+                override fun handleOnBackPressed() {
+                    findNavController().navigateUp()
+                }
+            }
+        )
+
         setUpRecycler()
         setUpObserver()
-
-
         viewmodel.loadPodcasts(args.channelId)
     }
 
@@ -81,25 +89,29 @@ class ChannelDetailFragment() : Fragment() {
     private fun bindInfo(channel: Channel?) {
         binding.apply {
             textChannelTitle.text = channel?.title
-            textChannelLink.apply {
-                text = channel?.link
-                setOnClickListener {
-                    channel?.link?.let { url ->
-                        val intent = Intent(Intent.ACTION_VIEW, url.toUri())
-                        context.startActivity(intent)
-                    }
-                }
-            }
             imageChannelLogo.loadLogo(channel?.logoUrl)
             textChanneldescription.text =
                 HtmlCompat.fromHtml(channel?.description ?: " ", HtmlCompat.FROM_HTML_MODE_LEGACY)
-            topBar.mainToolbar.apply {
-                setNavigationOnClickListener {
-                    findNavController().navigateUp()
-                }
+            binding.topBar.mainToolbar.apply {
+                setNavigationOnClickListener { findNavController().navigateUp() }
                 navigationIcon = getDrawable(requireContext(), R.drawable.ic_arrow_back)
                 title = ""
                 logo = null
+                menu.clear()
+                inflateMenu(R.menu.menu_channel_detail)
+                setOnMenuItemClickListener { menuItem ->
+                    when (menuItem.itemId) {
+                        R.id.action_web -> {
+                            channel?.link?.let { url ->
+                                val intent = Intent(Intent.ACTION_VIEW, url.toUri())
+                                context.startActivity(intent)
+                            }
+                            true
+                        }
+
+                        else -> false
+                    }
+                }
             }
         }
     }
