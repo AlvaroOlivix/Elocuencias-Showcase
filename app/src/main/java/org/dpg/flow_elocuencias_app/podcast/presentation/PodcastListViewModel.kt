@@ -7,6 +7,7 @@ import androidx.lifecycle.ViewModel
 import androidx.lifecycle.viewModelScope
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.launch
+import org.dpg.flow_elocuencias_app.core.domain.model.AppError
 import org.dpg.flow_elocuencias_app.feature.category.domain.Category
 import org.dpg.flow_elocuencias_app.feature.category.domain.GetCategoriesListUseCase
 import org.dpg.flow_elocuencias_app.podcast.domain.GetLatestPodcastUseCase
@@ -39,9 +40,10 @@ class PodcastListViewModel(
                 )
                 firstLoadDone = true
             } catch (e: Exception) {
+                Log.e("PodcastListViewModel", "Error loading recents", e)
                 _uiState.postValue(
                     _uiState.value?.copy(
-                        isLoading = false, error = e.message
+                        isLoading = false, error = AppError.UnknownError
                     )
                 )
             }
@@ -58,8 +60,9 @@ class PodcastListViewModel(
                     )
                 )
             } catch (e: Exception) {
+                Log.e("PodcastListViewModel", "Error loading recommended", e)
                 _uiState.postValue(
-                    _uiState.value?.copy(error = e.message)
+                    _uiState.value?.copy(error = AppError.UnknownError)
                 )
             }
         }
@@ -79,10 +82,11 @@ class PodcastListViewModel(
                     )
                 )
             } catch (e: Exception) {
+                Log.e("PodcastViewModel", "Error loading categories", e)
                 _uiState.postValue(
                     _uiState.value?.copy(
                         isLoadingCategories = false,
-                        error = e.message ?: "Error al cargar las categorías"
+                        error = AppError.UnknownError
                     )
                 )
             }
@@ -93,7 +97,7 @@ class PodcastListViewModel(
         val isLoading: Boolean = false,
         val podcasts: List<Podcast> = emptyList(),
         val fullList: List<Podcast> = emptyList(),
-        val error: String? = null,
+        val error: AppError? = null,
         val categories: List<Category> = emptyList(),
         val isLoadingCategories: Boolean = false
     )

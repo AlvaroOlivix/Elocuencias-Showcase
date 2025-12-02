@@ -7,6 +7,7 @@ import androidx.lifecycle.ViewModel
 import androidx.lifecycle.viewModelScope
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.launch
+import org.dpg.flow_elocuencias_app.core.domain.model.AppError
 import org.dpg.flow_elocuencias_app.feature.comment.data.remote.NewComment
 import org.dpg.flow_elocuencias_app.feature.comment.domain.Comment
 import org.dpg.flow_elocuencias_app.feature.comment.domain.CreateCommentUseCase
@@ -33,7 +34,7 @@ class CommentListViewModel(
                 )
             } catch (e: Exception) {
                 Log.e("CommentListViewModel", "Error loading comments", e)
-                _uiState.postValue(UiState(error = "Error loading comments"))
+                _uiState.postValue(UiState(error = AppError.UnknownError))
             }
         }
     }
@@ -58,6 +59,6 @@ class CommentListViewModel(
     data class UiState(
         val comments: List<Comment> = emptyList(),
         val isLoading: Boolean = false,
-        val error: String? = null
+        val error: AppError? = null
     )
 }
