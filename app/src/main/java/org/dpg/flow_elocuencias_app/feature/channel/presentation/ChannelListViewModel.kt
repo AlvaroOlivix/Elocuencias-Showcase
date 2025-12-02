@@ -36,7 +36,8 @@ class ChannelListViewModel(
                     _uiState.postValue(UiState(channels = channels, isLoading = false))
                 }
             } catch (e: Exception) {
-                _uiState.postValue(UiState(isLoading = false, error = e.message))
+                Log.e("ChannelListViewModel", "Error loading channels", e)
+                _uiState.postValue(UiState(isLoading = false, error = AppError.UnknownError))
             }
         }
     }
