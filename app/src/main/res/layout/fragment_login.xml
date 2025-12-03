@@ -19,12 +19,12 @@
 
     <LinearLayout
         android:id="@+id/linearInputs"
-        android:layout_width="0dp"
+        android:layout_width="match_parent"
         android:layout_height="wrap_content"
         android:orientation="vertical"
         android:gravity="top"
         android:layout_marginTop="@dimen/image_l"
-        android:paddingTop="@dimen/spacing_xl"
+        android:paddingTop="@dimen/spacing_l"
         android:paddingBottom="@dimen/spacing_xl"
         app:layout_constraintTop_toBottomOf="@id/backButton"
         app:layout_constraintStart_toStartOf="parent"
