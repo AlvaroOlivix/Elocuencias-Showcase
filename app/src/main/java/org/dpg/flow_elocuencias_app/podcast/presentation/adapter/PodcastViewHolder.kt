@@ -1,6 +1,5 @@
 package org.dpg.flow_elocuencias_app.podcast.presentation.adapter
 
-import androidx.core.text.HtmlCompat
 import androidx.recyclerview.widget.RecyclerView
 import org.dpg.flow_elocuencias_app.core.extension.loadLogo
 import org.dpg.flow_elocuencias_app.databinding.ItemPodcastBinding
@@ -10,7 +9,8 @@ class PodcastViewHolder(private val binding: ItemPodcastBinding): RecyclerView.V
     fun bind(podcast: Podcast, setOnClickListener: (Podcast) -> Unit){
         binding.apply {
             tvTitle.text = podcast.title
-            tvDescription.text = HtmlCompat.fromHtml(podcast.content, HtmlCompat.FROM_HTML_MODE_LEGACY)
+
+            tvDescription.text = podcast.content
             imgPodcast.loadLogo(podcast.imageUrl)
             root.setOnClickListener { setOnClickListener(podcast) }
         }

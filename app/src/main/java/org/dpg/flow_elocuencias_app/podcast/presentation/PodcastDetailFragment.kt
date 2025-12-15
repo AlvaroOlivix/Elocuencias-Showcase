@@ -11,6 +11,7 @@ import android.widget.SeekBar
 import android.widget.Toast
 import androidx.appcompat.content.res.AppCompatResources.getDrawable
 import androidx.core.content.ContextCompat
+import androidx.core.text.HtmlCompat
 import androidx.core.view.isVisible
 import androidx.core.widget.NestedScrollView
 import androidx.lifecycle.Lifecycle
@@ -154,7 +155,7 @@ class PodcastDetailFragment : BottomSheetDialogFragment() {
 
         binding.apply {
             tvTitle.text = podcast.title
-            tvDescription.text = podcast.content
+            tvDescription.text = HtmlCompat.fromHtml(podcast.content, HtmlCompat.FROM_HTML_MODE_LEGACY)
             ivImage.loadLogo(podcast.imageUrl)
             tvDescription.post {
                 more.visibility = if (tvDescription.lineCount > 3) View.VISIBLE else View.GONE
