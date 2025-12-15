@@ -18,7 +18,7 @@ import org.koin.core.annotation.Single
 
 const val PAGE_SIZE_C = 50
 const val TABLE_KEY_CHANNELS = "channels"
-const val CACHE_DURATION_CHANNELS = 5 * 60 * 1000L
+const val CACHE_DURATION_CHANNELS = 60 * 60 * 1000L
 
 @Single
 class ChannelDataRepository(

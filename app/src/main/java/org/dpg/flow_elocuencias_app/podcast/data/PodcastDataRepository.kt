@@ -20,7 +20,8 @@ const val PAGE_SIZE = 100
 class PodcastDataRepository(
     private val remoteDataSource: PodcastDataSource,
     private val localDataSource: DbPodcastDataSource,
-    private val cacheInfoDataSource: CacheInfoDataSource) : PodcastRepository {
+    private val cacheInfoDataSource: CacheInfoDataSource
+) : PodcastRepository {
 
     private var cachedPodcasts: List<Podcast> = emptyList()
 
@@ -29,8 +30,9 @@ class PodcastDataRepository(
         cachedPodcasts = local
         val lastUpdate = cacheInfoDataSource.getLastUpdated("podcast_list") ?: 0L
         val now = System.currentTimeMillis()
-        val cacheExpiration = 30 * 60 * 1000L
+        val cacheExpiration = 15 * 60 * 1000L
         if (now - lastUpdate > cacheExpiration) {
+            Log.d("PodcastCache", "Cache EXPIRADO → cargando podcasts desde remoto")
             try {
                 val fetched = remoteDataSource.fetchAllPodcasts(page = 1, perPage = PAGE_SIZE)
                 val localIds = local.map { it.id }.toSet()
@@ -44,6 +46,8 @@ class PodcastDataRepository(
             } catch (e: Exception) {
                 Log.e("PodcastRepository", "Error fetching podcasts from remote", e)
             }
+        } else {
+            Log.d("PodcastCache", "Cache VÁLIDO → usando datos locales")
         }
         return cachedPodcasts
     }
