@@ -6,7 +6,7 @@ import org.dpg.flow_elocuencias_app.podcast.domain.Podcast
 
 fun WpPodcast.toPodcast(): Podcast {
     val mainAuthor = embedded?.author?.firstOrNull()?.name ?: "Desconocido"
-    val rawAudio = acf?.audio ?: acf?.mediaId
+    val rawAudio = acf?.audio ?: acf?.mp3
     val audioUrl = rawAudio?.extractAudioUrlJsoup() ?: rawAudio
     val imageUrl = embedded?.wpFeaturedmedia?.firstOrNull()?.sourceUrl ?: ""
     val description = content.rendered.replace(Regex("<[^>]*>"), "").trim()
@@ -38,7 +38,8 @@ fun WpPodcast.toPodcast(): Podcast {
         owner = owner,
         categories = categories,
         mediaUrl = mediaUrl,
-        channelIdList = acf?.channelIdList ?: emptyList()
+        channelIdList = acf?.channelIdList ?: emptyList(),
+        mp3 = acf?.mp3?.toIntOrNull()
     )
 }
 

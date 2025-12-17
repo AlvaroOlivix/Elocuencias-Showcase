@@ -1,5 +1,6 @@
 package org.dpg.flow_elocuencias_app.podcast.data.remote
 
+import org.dpg.flow_elocuencias_app.feature.channel.data.remote.WpMedia
 import org.koin.core.annotation.Single
 import retrofit2.Response
 
@@ -14,5 +15,7 @@ class PodcastDataSource(private val podcastApi: WordPressApi) {
     suspend fun fetchLatestPodcasts(limit: Int = 30): Response<List<WpPodcast>> {
         return podcastApi.getLatestPodcasts(limit)
     }
-
+    suspend fun fetchMedia(mediaId: Int): Response<WpMedia> {
+        return podcastApi.getMedia(mediaId)
+    }
 }

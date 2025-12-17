@@ -23,4 +23,6 @@ data class PodcastEntity(
     val isRecommended: Boolean = false,
     @ColumnInfo(name = "mediaUrl") val mediaUrl: String? = null,
     @ColumnInfo(name = "canal_relacion") val channelIdList: List<Int> = emptyList(),
+    @ColumnInfo(name = "mp3") val mp3: Int?,
+
 )

@@ -11,5 +11,6 @@ interface PodcastRepository {
     suspend fun getRecommendedPodcasts(): List<Podcast>
     suspend fun searchPodcasts(query: String): List<Podcast>
     suspend fun getPodcastByChannel(channelId: Int): List<Podcast>
+    suspend fun resolveAudioUrl(mediaId: Int): String?
 
 }

@@ -37,7 +37,7 @@ data class AcfPodcast(
     val name: String?,
     @SerializedName("Descripcion") val description: String?,
     val audio: String?,
-    @SerializedName("media_id") val mediaId: String?,
+    @SerializedName("archivo_mp3") val mp3: String?,
     @SerializedName("thumbail_id") val thumbnailId: String?,
     val owner: JsonElement,
     val date: String?,
