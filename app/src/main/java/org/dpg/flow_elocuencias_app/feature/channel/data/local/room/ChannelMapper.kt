@@ -10,7 +10,8 @@ fun Channel.toEntity(): ChannelEntity {
         link = this.link,
         backgroundUrl = this.backgroundUrl,
         logoUrl = this.logoUrl,
-        podcastsIds = podcastsIds
+        podcastsIds = podcastsIds,
+        date = date
     )
 }
 
@@ -22,6 +23,7 @@ fun ChannelEntity.toDomain(): Channel {
         link = this.link,
         backgroundUrl = this.backgroundUrl,
         logoUrl = this.logoUrl,
-        podcastsIds = podcastsIds
+        podcastsIds = podcastsIds,
+        date = date
     )
 }

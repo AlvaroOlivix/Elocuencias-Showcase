@@ -5,20 +5,20 @@
     android:id="@+id/layoutChannelDetail"
     android:layout_width="match_parent"
     android:layout_height="match_parent"
-    android:padding="@dimen/spacing_xl">
+    android:padding="@dimen/spacing_l">
 
     <include
         android:id="@+id/topBar"
-        layout="@layout/top_app_bar" />
+        layout="@layout/top_app_bar"
+        app:layout_constraintTop_toTopOf="parent" />
 
     <ImageView
         android:id="@+id/imageChannelLogo"
         android:layout_width="@dimen/image_xlms"
         android:layout_height="@dimen/image_xlms"
-        android:layout_marginTop="@dimen/spacing_xl"
-        android:contentDescription="@string/logo"
+        android:contentDescription="@string/download"
         android:scaleType="centerCrop"
-        app:layout_constraintEnd_toStartOf="@+id/textChannelTitle"
+        app:layout_constraintEnd_toStartOf="@id/textChannelTitle"
         app:layout_constraintStart_toStartOf="parent"
         app:layout_constraintTop_toBottomOf="@id/topBar" />
 
@@ -34,8 +34,7 @@
         android:textStyle="bold"
         app:layout_constraintEnd_toEndOf="parent"
         app:layout_constraintStart_toEndOf="@id/imageChannelLogo"
-        app:layout_constraintTop_toTopOf="@id/imageChannelLogo"
-        />
+        app:layout_constraintTop_toTopOf="@id/imageChannelLogo" />
 
     <TextView
         android:id="@+id/textChanneldescription"
@@ -43,27 +42,13 @@
         android:layout_height="0dp"
         android:layout_marginTop="@dimen/spacing_l"
         android:ellipsize="end"
-        android:maxLines="4"
         android:textColor="?attr/colorPrimary"
         android:textSize="@dimen/text_m"
-        app:layout_constraintBottom_toBottomOf="@id/imageChannelLogo"
         app:layout_constraintEnd_toEndOf="parent"
         app:layout_constraintStart_toStartOf="@id/textChannelTitle"
-        app:layout_constraintTop_toBottomOf="@id/textChannelTitle" />
+        app:layout_constraintTop_toBottomOf="@id/textChannelTitle"
+        app:layout_constraintBottom_toBottomOf="@id/imageChannelLogo"/>
 
-    <TextView
-        android:id="@+id/textChannelLink"
-        android:layout_width="0dp"
-        android:layout_height="wrap_content"
-        android:layout_marginTop="@dimen/spacing_l"
-        android:ellipsize="end"
-        android:maxLines="1"
-        android:textColor="?attr/colorPrimary"
-        android:textSize="@dimen/text_m"
-        app:layout_constraintEnd_toEndOf="parent"
-        app:layout_constraintStart_toStartOf="parent"
-        app:layout_constraintTop_toBottomOf="@id/imageChannelLogo"
-        />
 
     <View
         android:id="@+id/divider"
@@ -73,7 +58,7 @@
         android:background="?attr/colorOutline"
         app:layout_constraintEnd_toEndOf="parent"
         app:layout_constraintStart_toStartOf="parent"
-        app:layout_constraintTop_toBottomOf="@id/textChannelLink" />
+        app:layout_constraintTop_toBottomOf="@id/imageChannelLogo" />
 
     <TextView
         android:id="@+id/textPodcastsLabel"
@@ -93,7 +78,6 @@
         android:layout_marginTop="@dimen/spacing_l"
         android:clipToPadding="false"
         android:paddingBottom="@dimen/spacing_xl"
-        android:visibility="visible"
         app:layout_constraintBottom_toBottomOf="parent"
         app:layout_constraintEnd_toEndOf="parent"
         app:layout_constraintStart_toStartOf="parent"
@@ -105,12 +89,12 @@
         android:layout_width="wrap_content"
         android:layout_height="wrap_content"
         android:text="@string/preload_channels"
-        android:textSize="@dimen/text_l"
+        android:textSize="@dimen/text_m"
         android:textStyle="bold"
         android:visibility="gone"
         app:layout_constraintBottom_toBottomOf="@id/recyclerPodcasts"
         app:layout_constraintEnd_toEndOf="@id/recyclerPodcasts"
         app:layout_constraintStart_toStartOf="@id/recyclerPodcasts"
         app:layout_constraintTop_toTopOf="@id/recyclerPodcasts" />
-
 </androidx.constraintlayout.widget.ConstraintLayout>
+

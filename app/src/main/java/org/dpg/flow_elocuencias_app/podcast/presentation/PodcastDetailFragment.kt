@@ -1,5 +1,6 @@
 package org.dpg.flow_elocuencias_app.podcast.presentation
 
+import android.content.Intent
 import android.content.res.Resources
 import android.os.Bundle
 import android.util.Log
@@ -11,6 +12,7 @@ import android.widget.SeekBar
 import android.widget.Toast
 import androidx.appcompat.content.res.AppCompatResources.getDrawable
 import androidx.core.content.ContextCompat
+import androidx.core.text.HtmlCompat
 import androidx.core.view.isVisible
 import androidx.core.widget.NestedScrollView
 import androidx.lifecycle.Lifecycle
@@ -154,8 +156,7 @@ class PodcastDetailFragment : BottomSheetDialogFragment() {
 
         binding.apply {
             tvTitle.text = podcast.title
-            tvDescription.text = podcast.content
-            tvAutor.text = podcast.authorName
+            tvDescription.text = HtmlCompat.fromHtml(podcast.content, HtmlCompat.FROM_HTML_MODE_LEGACY)
             ivImage.loadLogo(podcast.imageUrl)
             tvDescription.post {
                 more.visibility = if (tvDescription.lineCount > 3) View.VISIBLE else View.GONE
@@ -262,14 +263,22 @@ class PodcastDetailFragment : BottomSheetDialogFragment() {
             setOnMenuItemClickListener { item ->
                 when (item.itemId) {
                     R.id.action_dowwnload -> {
-                        Toast.makeText(requireContext(), "Descargando...", Toast.LENGTH_SHORT)
-                            .show()
+                        Toast.makeText(requireContext(), "Descargando...", Toast.LENGTH_SHORT).show()
                         true
                     }
 
                     R.id.action_share -> {
-                        Toast.makeText(requireContext(), "Compartir con...", Toast.LENGTH_SHORT)
-                            .show()
+                        currentDetailPodcast?.link?.let { url ->
+                            val shareIntent = Intent(Intent.ACTION_SEND).apply {
+                                type = "text/plain"
+                                putExtra(Intent.EXTRA_SUBJECT, currentDetailPodcast?.title)
+                                putExtra(Intent.EXTRA_TEXT, url)
+                            }
+                            val chooser = Intent.createChooser(shareIntent, "Compartir podcast")
+                            startActivity(chooser)
+                        } ?: run {
+                            Toast.makeText(requireContext(), "No hay enlace para compartir", Toast.LENGTH_SHORT).show()
+                        }
                         true
                     }
 

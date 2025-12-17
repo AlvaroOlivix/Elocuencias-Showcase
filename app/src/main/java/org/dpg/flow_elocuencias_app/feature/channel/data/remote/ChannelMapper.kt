@@ -13,6 +13,7 @@ fun WpChannel.toDomain(
         link = this.link,
         logoUrl = logoUrl,
         backgroundUrl = backgroundUrl,
-        podcastsIds = emptyList()
+        podcastsIds = emptyList(),
+        date = modified
     )
 }

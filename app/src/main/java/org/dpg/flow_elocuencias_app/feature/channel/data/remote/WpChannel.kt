@@ -8,7 +8,8 @@ data class WpChannel(
     val title: Rendered,
     val content: Rendered,
     val link: String,
-    val acf: ChannelAcf? = null
+    val acf: ChannelAcf? = null,
+    val modified: String,
 )
 
 data class ChannelAcf(

@@ -9,10 +9,10 @@
     <com.google.android.material.progressindicator.CircularProgressIndicator
         android:id="@+id/circular_progress_indicator"
         style="@style/Widget.Material3Expressive.CircularProgressIndicator.Wavy"
-        android:layout_width="@dimen/image_l"
-        android:layout_height="@dimen/image_l"
+        android:layout_width="@dimen/tool_bar_height"
+        android:layout_height="@dimen/tool_bar_height"
         android:indeterminate="true"
-        app:indicatorSize="@dimen/image_l"
+        app:indicatorSize="@dimen/tool_bar_height"
         app:indeterminateAnimationType="contiguous"
         app:layout_constraintBottom_toBottomOf="parent"
         app:layout_constraintEnd_toEndOf="parent"
@@ -21,8 +21,8 @@
 
     <ImageView
         android:id="@+id/imgConstruction"
-        android:layout_width="@dimen/tool_bar_height"
-        android:layout_height="@dimen/tool_bar_height"
+        android:layout_width="@dimen/image_medium"
+        android:layout_height="@dimen/image_medium"
         android:layout_gravity="center"
         android:contentDescription="@string/app_name"
         android:src="@drawable/ic_construction"
@@ -35,9 +35,9 @@
         android:layout_width="wrap_content"
         android:layout_height="wrap_content"
         android:textStyle="bold"
-        android:layout_marginTop="@dimen/tool_bar_height"
+        android:layout_marginTop="@dimen/image_medium"
         android:text="@string/e_learning_c"
-        android:textSize="@dimen/text_xl"
+        android:textSize="@dimen/text_m"
         app:layout_constraintEnd_toEndOf="parent"
         app:layout_constraintStart_toStartOf="parent"
         app:layout_constraintTop_toBottomOf="@id/imgConstruction" />

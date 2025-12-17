@@ -2,16 +2,15 @@
 <androidx.constraintlayout.widget.ConstraintLayout xmlns:android="http://schemas.android.com/apk/res/android"
     xmlns:app="http://schemas.android.com/apk/res-auto"
     android:layout_width="match_parent"
-    android:layout_height="match_parent">
+    android:layout_height="match_parent"
+    android:padding="@dimen/spacing_xl">
 
+    <!-- Botón de volver -->
     <com.google.android.material.button.MaterialButton
         android:id="@+id/backButton"
         style="?attr/borderlessButtonStyle"
         android:layout_width="wrap_content"
         android:layout_height="wrap_content"
-        android:layout_margin="@dimen/spacing_l"
-        android:backgroundTint="@color/md_theme_background"
-        android:contentDescription="@string/atr_s"
         android:text="@string/atr_s"
         android:textColor="@color/md_theme_primary"
         android:textStyle="bold"
@@ -19,41 +18,51 @@
         app:layout_constraintTop_toTopOf="parent" />
 
     <LinearLayout
+        android:id="@+id/linearInputs"
         android:layout_width="match_parent"
         android:layout_height="wrap_content"
-        android:layout_marginTop="@dimen/image_l"
-        android:gravity="top"
         android:orientation="vertical"
-        android:padding="@dimen/spacing_xlmas"
-        app:layout_constraintTop_toBottomOf="@id/backButton">
+        android:gravity="top"
+        android:layout_marginTop="@dimen/image_l"
+        android:paddingTop="@dimen/spacing_l"
+        android:paddingBottom="@dimen/spacing_xl"
+        app:layout_constraintTop_toBottomOf="@id/backButton"
+        app:layout_constraintStart_toStartOf="parent"
+        app:layout_constraintEnd_toEndOf="parent">
 
-        <!-- EditText para usuario -->
-        <EditText
-            android:id="@+id/editTextUsername"
+        <com.google.android.material.textfield.TextInputLayout
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
-            android:layout_marginBottom="@dimen/spacing_xlmas"
-            android:autofillHints=""
-            android:hint="@string/log_In_start"
-            android:inputType="text" />
+            android:layout_marginBottom="@dimen/spacing_l"
+            android:hint="@string/log_In_start">
 
-        <EditText
-            android:id="@+id/editTextPassword"
+            <com.google.android.material.textfield.TextInputEditText
+                android:id="@+id/editTextUsername"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:inputType="textEmailAddress"/>
+        </com.google.android.material.textfield.TextInputLayout>
+
+        <com.google.android.material.textfield.TextInputLayout
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
-            android:layout_marginBottom="@dimen/spacing_xlmas"
-            android:autofillHints=""
             android:hint="@string/password"
-            android:inputType="textPassword" />
+            android:layout_marginBottom="@dimen/spacing_l"
+            app:endIconMode="password_toggle">
 
-        <!-- Botón para iniciar sesión -->
-        <Button
+            <com.google.android.material.textfield.TextInputEditText
+                android:id="@+id/editTextPassword"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:inputType="textPassword"/>
+        </com.google.android.material.textfield.TextInputLayout>
+
+        <com.google.android.material.button.MaterialButton
             android:id="@+id/buttonLogin"
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
             android:text="@string/log_in_write" />
-
-
     </LinearLayout>
 
 </androidx.constraintlayout.widget.ConstraintLayout>
+

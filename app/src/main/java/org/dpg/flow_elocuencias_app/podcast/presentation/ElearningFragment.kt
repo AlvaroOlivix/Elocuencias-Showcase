@@ -1,10 +1,11 @@
-package org.dpg.flow_elocuencias_app
+package org.dpg.flow_elocuencias_app.podcast.presentation
 
 import android.animation.ObjectAnimator
 import android.animation.ValueAnimator
 import android.os.Bundle
 import android.view.View
 import androidx.fragment.app.Fragment
+import org.dpg.flow_elocuencias_app.R
 import org.dpg.flow_elocuencias_app.databinding.Fragment2Binding
 
 class ElearningFragment : Fragment(R.layout.fragment_2) {

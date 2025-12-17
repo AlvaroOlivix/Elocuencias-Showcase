@@ -14,7 +14,6 @@ class ElocuenciasApp : Application() {
 
         startKoin {
             androidContext(this@ElocuenciasApp)
-            // Load modules
             modules(AppModule().module)
         }
     }

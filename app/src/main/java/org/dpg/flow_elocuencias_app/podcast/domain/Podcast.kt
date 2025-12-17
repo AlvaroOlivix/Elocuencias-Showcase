@@ -15,7 +15,8 @@ data class Podcast(
     val imageUrl: String?,
     val owner: List<Int> = emptyList(),
     val categories: List<Category> = emptyList(),
-    val channelIdList: List<Int> = emptyList()
+    val channelIdList: List<Int> = emptyList(),
+    val link: String
 )
 
 

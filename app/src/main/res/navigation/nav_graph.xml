@@ -20,7 +20,7 @@
 
     <fragment
         android:id="@+id/fragment2"
-        android:name="org.dpg.flow_elocuencias_app.ElearningFragment"
+        android:name="org.dpg.flow_elocuencias_app.podcast.presentation.ElearningFragment"
         android:label="Fragment2"
         tools:layout="@layout/fragment_2" />
 

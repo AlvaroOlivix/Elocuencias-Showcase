@@ -1,6 +1,7 @@
 package org.dpg.flow_elocuencias_app.podcast.data.remote
 
 import org.dpg.flow_elocuencias_app.core.extension.extractAudioUrlJsoup
+import org.dpg.flow_elocuencias_app.core.extension.htmlFormat
 import org.dpg.flow_elocuencias_app.feature.category.domain.Category
 import org.dpg.flow_elocuencias_app.podcast.domain.Podcast
 
@@ -24,13 +25,14 @@ fun WpPodcast.toPodcast(): Podcast {
         ?.map { Category(it.id, it.name) }
         ?: emptyList()
     val mediaUrl = acf?.videoUrl
+    val descriptionFormated = description.htmlFormat()
 
 
 
     return Podcast(
         id = id,
         title = title.rendered,
-        content = description,
+        content = descriptionFormated,
         audioUrl = audioUrl,
         imageUrl = imageUrl,
         authorName = mainAuthor,
@@ -39,7 +41,8 @@ fun WpPodcast.toPodcast(): Podcast {
         categories = categories,
         mediaUrl = mediaUrl,
         channelIdList = acf?.channelIdList ?: emptyList(),
-        mp3 = acf?.mp3?.toIntOrNull()
+        mp3 = acf?.mp3?.toIntOrNull(),
+        link = link
     )
 }
 

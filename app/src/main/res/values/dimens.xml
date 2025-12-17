@@ -5,11 +5,13 @@
     <dimen name="spacing_xl">16dp</dimen>
     <dimen name="spacing_l">8dp</dimen>
     <dimen name="spacing_m">4dp</dimen>
+    <dimen name="spacing_s">2dp</dimen>
     <dimen name="tool_bar_height">80dp</dimen>
     <dimen name="tool_bar_small">60dp</dimen>
     <dimen name="image_xxl">300dp</dimen>
     <dimen name="image_xl">200dp</dimen>
     <dimen name="image_xlmnos">180dp</dimen>
+    <dimen name="image_xlm">160dp</dimen>
     <dimen name="image_xlms">100dp</dimen>
     <dimen name="image_l">120dp</dimen>
     <dimen name="image_medium">48dp</dimen>

@@ -3,7 +3,6 @@ package org.dpg.flow_elocuencias_app.podcast.data.remote
 import com.google.gson.JsonElement
 import com.google.gson.annotations.JsonAdapter
 import com.google.gson.annotations.SerializedName
-
 data class WpPodcast(
     val id: Int,
     val title: Rendered,
@@ -14,7 +13,8 @@ data class WpPodcast(
     @SerializedName("_embedded") val embedded: Embedded?,
     @SerializedName("acf") val acf: AcfPodcast?,
     @SerializedName("categoria")
-    val category: List<Int> = emptyList()
+    val category: List<Int> = emptyList(),
+    val link: String
 )
 
 data class Term(

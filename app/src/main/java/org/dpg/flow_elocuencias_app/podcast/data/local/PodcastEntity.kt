@@ -24,5 +24,6 @@ data class PodcastEntity(
     @ColumnInfo(name = "mediaUrl") val mediaUrl: String? = null,
     @ColumnInfo(name = "canal_relacion") val channelIdList: List<Int> = emptyList(),
     @ColumnInfo(name = "mp3") val mp3: Int?,
+    @ColumnInfo(name = "link") val link: String
 
 )
