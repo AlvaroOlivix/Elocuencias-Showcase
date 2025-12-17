@@ -13,7 +13,7 @@ android {
         applicationId = "org.dpg.flow_elocuencias_app"
         minSdk = 28
         targetSdk = 36
-        versionCode = 2
+        versionCode = 3
         versionName = "1.1"
 
         testInstrumentationRunner = "androidx.test.runner.AndroidJUnitRunner"
