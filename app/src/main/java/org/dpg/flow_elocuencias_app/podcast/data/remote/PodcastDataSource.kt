@@ -1,7 +1,10 @@
 package org.dpg.flow_elocuencias_app.podcast.data.remote
 
 import org.dpg.flow_elocuencias_app.podcast.domain.Podcast
+import org.dpg.flow_elocuencias_app.feature.channel.data.remote.WpMedia
 import org.koin.core.annotation.Single
+import retrofit2.Response
+
 
 @Single
 class PodcastDataSource(private val podcastApi: WordPressApi) {
@@ -13,5 +16,8 @@ class PodcastDataSource(private val podcastApi: WordPressApi) {
         } else {
             throw Exception("Error fetching podcasts: ${response.code()} - ${response.message()}")
         }
+    }
+    suspend fun fetchMedia(mediaId: Int): Response<WpMedia> {
+        return podcastApi.getMedia(mediaId)
     }
 }

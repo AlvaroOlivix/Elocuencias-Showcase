@@ -102,5 +102,13 @@ class PodcastDataRepository(
         val all = localDataSource.getAll()
         return all.filter { it.channelIdList.contains(channelId) }
     }
+
+    override suspend fun resolveAudioUrl(mediaId: Int): String? {
+        return getAudioUrl(mediaId)
+    }
+    suspend fun getAudioUrl(mediaId: Int): String? {
+        val response = remoteDataSource.fetchMedia(mediaId)
+        return response.body()?.sourceUrl
+    }
 }
 

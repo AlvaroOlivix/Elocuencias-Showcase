@@ -2,6 +2,7 @@ package org.dpg.flow_elocuencias_app.podcast.presentation
 
 
 import android.media.MediaPlayer
+import android.util.Log
 import androidx.lifecycle.ViewModel
 import androidx.lifecycle.viewModelScope
 import kotlinx.coroutines.Job
@@ -12,10 +13,13 @@ import kotlinx.coroutines.flow.update
 import kotlinx.coroutines.launch
 import org.dpg.flow_elocuencias_app.core.domain.model.AppError
 import org.dpg.flow_elocuencias_app.podcast.domain.Podcast
+import org.dpg.flow_elocuencias_app.podcast.domain.ResolveAudioUrlUseCase
 import org.koin.android.annotation.KoinViewModel
 
 @KoinViewModel
-class PodcastMiniPlayerViewModel : ViewModel() {
+class PodcastMiniPlayerViewModel(
+    private val resolveAudioUrlUseCase: ResolveAudioUrlUseCase
+) : ViewModel() {
 
     private val _uiState = MutableStateFlow(PlayerUiState())
     val uiState: StateFlow<PlayerUiState> = _uiState
@@ -166,6 +170,26 @@ class PodcastMiniPlayerViewModel : ViewModel() {
             )
         }
     }
+
+    fun onPlayClicked(podcast: Podcast) {
+        viewModelScope.launch {
+            when {
+                !podcast.audioUrl.isNullOrBlank() -> {
+                    playPodcast(podcast)
+                }
+                podcast.mp3 != null -> {
+                    val url = resolveAudioUrlUseCase(podcast.mp3)
+                    if (!url.isNullOrBlank()) {
+                        playPodcast(podcast.copy(audioUrl = url))
+                    } else {
+                        Log.w("PodcastVM", "Audio no disponible para podcast ${podcast.id}")
+                    }
+                }
+                else -> Log.w("PodcastVM", "Audio no disponible para podcast ${podcast.id}")
+            }
+        }
+    }
+
 
     data class PlayerUiState(
         val currentPodcast: Podcast? = null,

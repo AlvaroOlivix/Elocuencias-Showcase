@@ -3,6 +3,7 @@ package org.dpg.flow_elocuencias_app.podcast.presentation
 import android.content.Intent
 import android.content.res.Resources
 import android.os.Bundle
+import android.util.Log
 import android.view.LayoutInflater
 import android.view.View
 import android.view.ViewGroup
@@ -168,16 +169,11 @@ class PodcastDetailFragment : BottomSheetDialogFragment() {
             }
             playPause.setOnClickListener {
                 podcast.let {
-                    val audioUrl = it.audioUrl
-                    if (audioUrl.isNullOrEmpty()) {
-                        Toast.makeText(requireContext(), "Audio no disponible", Toast.LENGTH_SHORT).show()
-                    } else {
-                        if (globalViewModel.uiState.value.currentPodcast?.id == it.id) {
-                            globalViewModel.togglePlayPause()
-                        } else {
-                            globalViewModel.playPodcast(it)
-                        }
-                    }
+                    Log.d(
+                        "PodcastDetailFragment",
+                        "Reproduciendo podcast id=${it.id}, audioUrl=${it.audioUrl}, mediaAudioId=${it.mp3}"
+                    )
+                    globalViewModel.onPlayClicked(it)
                 }
             }
 
@@ -197,7 +193,6 @@ class PodcastDetailFragment : BottomSheetDialogFragment() {
                     } else {
                         showYoutubeVideo(podcastUrl)
                         globalViewModel.toggleVideo(podcast)
-
                         videoYoutube.setIconResource(R.drawable.ic_music)
                         change.text = getString(R.string.change_audio)
                     }
@@ -205,7 +200,6 @@ class PodcastDetailFragment : BottomSheetDialogFragment() {
             } else {
                 cardYoutube.visibility = View.GONE
             }
-
         }
     }
 

@@ -15,6 +15,7 @@ fun Podcast.toEntity() = PodcastEntity(
     categories = categories,
     mediaUrl = mediaUrl,
     channelIdList = channelIdList,
+    mp3 = mp3,
     link = link
 
 )
@@ -31,5 +32,6 @@ fun PodcastEntity.toDomain() = Podcast(
     categories = categories,
     mediaUrl = mediaUrl,
     channelIdList = channelIdList,
-    link = link
+    link = link,
+    mp3 = mp3,
 )
