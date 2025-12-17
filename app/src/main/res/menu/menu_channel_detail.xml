@@ -5,5 +5,5 @@
         android:id="@+id/action_web"
         android:icon="@drawable/ic_web"
         app:showAsAction="always"
-        android:title="@string/p_gina_web" />
+        android:title="@string/password" />
 </menu>

@@ -1,5 +1,7 @@
 <resources>
-    <string name="admob_banner_id">ca-app-pub-3940256099942544/6300978111</string>
+    <string name="admob_banner_canales">ca-app-pub-5096362727827379/2176531769</string>
+    <string name="admob_banner_podcasts">ca-app-pub-5096362727827379/3098731195</string>
+    <string name="admob_banner_detail">ca-app-pub-5096362727827379/8276580845</string>
     <string name="app_name">Elocuencias</string>
     <string name="fragment_1_podcast">PODCASTS</string>
     <string name="categorias">CATEGORIAS</string>
@@ -64,6 +66,4 @@
     <string name="channel_podcasts">Podcasts del canal</string>
     <string name="error_de_servidor">Error de Servidor, porfavor intentelo más tarde</string>
     <string name="reintentar">Reintentar</string>
-    <string name="p_gina_web">PÁGINA WEB</string>
-    <string name="error_server">Error de Servidor, porfavor intentelo más tarde</string>
 </resources>
